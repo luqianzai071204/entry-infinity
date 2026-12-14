@@ -4,24 +4,32 @@
 
 - **对外 Release 版本号：`1.0.0`**（首个公开研究发布版），包内 `versionName` 即 `1.0.0`，`versionCode = 100001`。
 - `versionCode` 另立 `100001` 段，与本地内部迭代 `1–59` 区分开；历史迭代基线 `4.5.3（versionCode 59）` 仅作迭代记录，不随公开包分发。
-- 本地调试侧载仍可用 debug 构建（`applicationIdSuffix = .debug`）；正式签名包在本地签名环境出包后挂到 Release `1.0.0`。
+- 本地调试侧载仍可用 debug 构建（`applicationIdSuffix = .debug`）；正式签名包挂到 Release `1.0.0`。
+
+## 1.0.0 构建指纹（本次出包）
+
+- 包名：`xyz.entryinfinity.one`
+- `versionCode = 100001` / `versionName = 1.0.0`；minSdk `26` / targetSdk `35`
+- ABI：`arm64-v8a`、`x86_64`
+- 构件：`app-release.apk`，**100,142,515 字节**
+- 文件 SHA-256：
+  `7A19C6B1C061E11E98EFB699EFCE8EC04818BA0BC0D7CEABEC1A5DF5BE1F087C`
+- 签名方案：APK Signature Scheme **v2**（v1/v3/v3.1/v4 未启用）
+- 签名证书 DN：`CN=Entry Infinity, OU=Edge, O=Entry Infinity, L=Sanya, ST=Hainan, C=CN`
+- 证书 SHA-256：
+  `75bbfcf859d3803153edaeb2c35d2f9708e43af9c7e54001706dd7749557695e`
+- 构建工具链：SDK `android-35`、NDK `27.3.13750724`、CMake `3.22.1`、build-tools `35.0.0`、JDK 21（Temurin）
 
 ## 构件与分发
 
 - 签名 keystore、签名口令、`local.properties`（端侧令牌）均**不入库**；本仓无法直接复现正式签名包。
-- 正式签名 APK 在本地签名环境构建后，作为 Release `1.0.0` 的资产上传；发布时在 Release 说明中登记包名、大小、SHA-256 与 `apksigner` 证书指纹。
+- 正式签名 APK 在本地签名环境出包后，作为 Release `1.0.0` 的资产上传；发布说明登记包名、大小、SHA-256 与 `apksigner` 证书指纹（见上）。
 - 历史迭代 APK（0.1.0–4.5.3）仅在本目录 `docs/` 留存实测记录与校验指纹，**不随公开 Release 分发**。
 
-## 本地构建缺口（截至归档）
+## 构建备注
 
-构建工具链已具备：SDK `android-35`、NDK `27.2.12479018`、build-tools `35.0.0`、JDK 21。当前本机/服务器归档尚缺以下项，无法直接出 `1.0.0` 签名包：
-
-1. **`app/libs/sherpa.aar`**：端侧朗读预编译库，本机与服务器归档均未留存；缺它 `files(...)` 依赖解析失败。需找回原 aar，或按 sherpa-onnx 官方 Android 预编译包对齐 ABI（arm64-v8a / x86_64）与 Kotlin API 后补齐。
-2. **签名口令**：keystore 本体不入库，store/key 口令未取得；release 走 `edge` signingConfig，无口令不能签名。可选：提供现有 keystore 口令，或在签名环境新建一套签名证书（证书指纹将与历史包不同）。
-3. **原生工程副本**：本机现存工程为 `4.0.0（vc44）`，仓内源码基线为 `4.5.3`（已标 `1.0.0/vc100001`）；本机 `cpp/llama.cpp` 上游可作参考，与仓内 JNI 包装的兼容性需编译验证。
-4. **`local.properties`**：端侧令牌 `EI_SERVER_KEY` 不入库；出包时按需从签名环境注入，缺省为空。
-
-补齐上述项后，在签名环境执行 `gradlew assembleRelease`，产物登记包名、大小、SHA-256 与 `apksigner` 证书指纹后挂到 Release `1.0.0`。
+- native 工程需在**纯 ASCII 路径**下配置；工程置于中文路径（如 `E:\个人资产库\...`）时，CMake/NDK 工具链解析工具路径会触发 `cmake_policy PUSH without matching POP` 原生异常，configure 阶段即失败。构建现场先复制到 ASCII 短路径再出包。
+- 依赖 `app/libs/sherpa.aar`（端侧朗读预编译库）、内嵌 `cpp/llama.cpp/` 上游源码、签名材料均不入库；复现正式签名包需在签名环境补齐上述项。
 
 ## 校验方式
 
