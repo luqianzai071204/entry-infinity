@@ -5,6 +5,7 @@
 - **对外 Release 版本号：`1.0.0`**（首个公开研究发布版），包内 `versionName` 即 `1.0.0`，`versionCode = 100001`。
 - `versionCode` 另立 `100001` 段，与本地内部迭代 `1–59` 区分开；历史迭代基线 `4.5.3（versionCode 59）` 仅作迭代记录，不随公开包分发。
 - 本地调试侧载仍可用 debug 构建（`applicationIdSuffix = .debug`）；正式签名包挂到 Release `1.0.0`。
+- 发布标签（git ref）为 `v1.0.0`，Release 展示名与对外版本号为 `1.0.0`；下载地址 `releases/download/v1.0.0/entry-infinity-1.0.0.apk`。
 
 ## 1.0.0 构建指纹（本次出包）
 
