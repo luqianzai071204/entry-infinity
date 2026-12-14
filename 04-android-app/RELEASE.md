@@ -13,11 +13,12 @@
 - ABI：`arm64-v8a`、`x86_64`
 - 构件：`app-release.apk`，**100,142,515 字节**
 - 文件 SHA-256：
-  `7A19C6B1C061E11E98EFB699EFCE8EC04818BA0BC0D7CEABEC1A5DF5BE1F087C`
+  `AAC23B390210F0EBBE145C22CF2F7247A934295921D17A5E3A5BBE4594F18D17`
 - 签名方案：APK Signature Scheme **v2**（v1/v3/v3.1/v4 未启用）
 - 签名证书 DN：`CN=Entry Infinity, OU=Edge, O=Entry Infinity, L=Sanya, ST=Hainan, C=CN`
 - 证书 SHA-256：
   `75bbfcf859d3803153edaeb2c35d2f9708e43af9c7e54001706dd7749557695e`
+- 端侧凭证：公开包内 `EI_SERVER_KEY`（`X-EI-Edge`）**置空**，不含后端访问凭证；端侧身份由首次启动 Android Keystore 随机生成。
 - 构建工具链：SDK `android-35`、NDK `27.3.13750724`、CMake `3.22.1`、build-tools `35.0.0`、JDK 21（Temurin）
 
 ## 构件与分发
