@@ -22,6 +22,13 @@
 | `10-architecture/` | 架构约定、鉴权契约与路由说明、服务注册表 |
 | `11-ops-config/` | 运维注册表、核验记录与部署历史快照 |
 
+## Release
+
+- 首个公开研究发布版：对外版本号 `1.0.0`，git 标签 `v1.0.0`。
+- Android 签名包 `entry-infinity-1.0.0.apk` 挂在 Release `v1.0.0`；包名 `xyz.entryinfinity.one`，versionCode `100001` / versionName `1.0.0`，支持 `arm64-v8a`、`x86_64`。
+- 包名、大小、SHA-256 与证书指纹见 `04-android-app/RELEASE.md`；公开下载无需登录。
+- 仓内源码不直接复现正式签名包（缺 keystore / 口令 / 预编译依赖）；密钥材料、运行态数据与模型不入库。
+
 ## 本地开发
 
 - 各子目录独立成工程，按其自身 `README` / 构建配置运行。
