@@ -1,0 +1,32 @@
+[
+  {
+    "name": "1984.pdf",
+    "original": "<local-documents>\\1984.pdf",
+    "bytes": 336443,
+    "sha256": "19486262BA9CD2AA1FCCF399A0D30EC54F208E54783691D67C09B8C4A56F2EB5"
+  },
+  {
+    "name": "arknights_artbook_extra.pdf",
+    "original": "<local-documents>\\Arknights Artbook Vol.1 Extra (spread).pdf",
+    "bytes": 7086186,
+    "sha256": "58818261B27A875582BE61563BD5E13876FB92871F1BFD948993B1BD2DEB7CF0"
+  },
+  {
+    "name": "jung_analytical_psychology.pdf",
+    "original": "<local-documents>\\Introduction to Analytical Psychology (Jung).pdf",
+    "bytes": 3270063,
+    "sha256": "CC2D0B05D6F1E1A1D85B9BC6379CC06459ED08AAE940FE8E92512837F332CFA7"
+  },
+  {
+    "name": "skunk_works.pdf",
+    "original": "<local-documents>\\Skunk Works (Ben Rich).pdf",
+    "bytes": 21260335,
+    "sha256": "B1638A20E10F787FA53088C5F2984F5432E05A4A7564D5DC59398E0C433731AC"
+  },
+  {
+    "name": "writing_revision.pdf",
+    "original": "<local-documents>\\他写下的_改稿排版.pdf",
+    "bytes": 765129,
+    "sha256": "0229CE0FEC6E5B8CA43808341FEE41DA1CEA8826F69518E3396C93624225D220"
+  }
+]

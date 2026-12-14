@@ -1,0 +1,85 @@
+/* ============================================================================
+   Entry Infinity · ei-type.css
+   统一排版层：字体族、字号阶梯、字重、行高、字距。
+   日间=终末地 / 夜间=罗德岛 共用；Web 主站、DSH、书库、PDLM 都 @import 此文件。
+   只定义 token 与基础角色，不绑定任何第三方 DOM。
+   ========================================================================== */
+
+@font-face{
+  font-family:"MiSans";
+  src:url("/fonts/MiSansVF.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+
+:root{
+  /* 字族：界面与正文统一 MiSans；数字/代码用等宽 */
+  --ei-font-ui:"MiSans","PingFang SC","Noto Sans SC",-apple-system,"Segoe UI",sans-serif;
+  --ei-font-text:"MiSans","PingFang SC","Noto Sans SC",-apple-system,sans-serif;
+  --ei-font-mono:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;
+
+  /* 字号阶梯（桌面 → 手机由 clamp 收敛） */
+  --ei-fs-display:clamp(36px,4.8vw,72px);
+  --ei-fs-h1:clamp(26px,2.4vw,34px);
+  --ei-fs-h2:22px;
+  --ei-fs-h3:17px;
+  --ei-fs-body:15px;
+  --ei-fs-small:13px;
+  --ei-fs-label:11px;
+  --ei-fs-num:13px;
+  --ei-fs-btn:13px;
+
+  /* 行高 */
+  --ei-lh-display:1.04;
+  --ei-lh-h1:1.18;
+  --ei-lh-h2:1.35;
+  --ei-lh-h3:1.45;
+  --ei-lh-body:1.68;
+  --ei-lh-small:1.55;
+
+  /* 字重（可变字体 100–900） */
+  --ei-fw-display:700;
+  --ei-fw-h1:650;
+  --ei-fw-h2:600;
+  --ei-fw-h3:600;
+  --ei-fw-body:400;
+  --ei-fw-label:600;
+  --ei-fw-num:600;
+  --ei-fw-btn:600;
+
+  /* 字距 */
+  --ei-ls-display:-.036em;
+  --ei-ls-h1:-.02em;
+  --ei-ls-h2:-.012em;
+  --ei-ls-body:0;
+  --ei-ls-label:.16em;
+  --ei-ls-btn:.01em;
+}
+
+/* 基础角色类：各端可直接套用，也可只取变量 */
+.ei-display{
+  font-family:var(--ei-font-text);
+  font-size:var(--ei-fs-display);
+  line-height:var(--ei-lh-display);
+  font-weight:var(--ei-fw-display);
+  letter-spacing:var(--ei-ls-display);
+  font-feature-settings:"ss01" 1,"cv01" 1;
+}
+.ei-h1{ font-family:var(--ei-font-text); font-size:var(--ei-fs-h1); line-height:var(--ei-lh-h1); font-weight:var(--ei-fw-h1); letter-spacing:var(--ei-ls-h1); }
+.ei-h2{ font-family:var(--ei-font-ui); font-size:var(--ei-fs-h2); line-height:var(--ei-lh-h2); font-weight:var(--ei-fw-h2); letter-spacing:var(--ei-ls-h2); }
+.ei-h3{ font-family:var(--ei-font-ui); font-size:var(--ei-fs-h3); line-height:var(--ei-lh-h3); font-weight:var(--ei-fw-h3); }
+.ei-body{ font-family:var(--ei-font-text); font-size:var(--ei-fs-body); line-height:var(--ei-lh-body); font-weight:var(--ei-fw-body); letter-spacing:var(--ei-ls-body); }
+.ei-small{ font-family:var(--ei-font-ui); font-size:var(--ei-fs-small); line-height:var(--ei-lh-small); font-weight:400; }
+.ei-label{ font-family:var(--ei-font-ui); font-size:var(--ei-fs-label); line-height:1.2; font-weight:var(--ei-fw-label); letter-spacing:var(--ei-ls-label); text-transform:uppercase; }
+.ei-num{ font-family:var(--ei-font-ui); font-size:var(--ei-fs-num); font-weight:var(--ei-fw-num); font-variant-numeric:tabular-nums; }
+.ei-mono{ font-family:var(--ei-font-mono); font-size:12px; line-height:1.6; font-variant-ligatures:none; }
+.ei-btn{ font-family:var(--ei-font-ui); font-size:var(--ei-fs-btn); font-weight:var(--ei-fw-btn); letter-spacing:var(--ei-ls-btn); }
+
+/* 阅读器正文：长文用系统字更耐读，提供 opt-in 关闭 MiSans */
+[data-ei-reader="system"]{
+  font-family:"Source Han Serif SC","Noto Serif SC","Songti SC",Georgia,serif !important;
+  font-size:17px !important;
+  line-height:1.9 !important;
+  letter-spacing:.01em !important;
+}

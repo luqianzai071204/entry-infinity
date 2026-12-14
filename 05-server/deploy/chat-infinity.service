@@ -1,0 +1,40 @@
+[Unit]
+Description=Chat Infinity v0.1 · DeepSeek proxy and static chat UI
+After=network.target entry-infinity.service
+Wants=entry-infinity.service
+
+[Service]
+Type=simple
+User=ei-web
+Group=ei-web
+WorkingDirectory=<srv-dir>/chat-infinity
+EnvironmentFile=-/etc/entry-infinity-ai.env
+Environment=NODE_ENV=production
+Environment=PORT=8097
+Environment=CHAT_DIST=<srv-dir>/chat-infinity/dist
+Environment=CHAT_LOGIN_PAGE=<srv-dir>/chat-infinity/server/login.html
+Environment=ENTRY_BASE_URL=http://127.0.0.1:8090
+Environment=DEEPSEEK_BASE_URL=https://api.deepseek.com
+Environment=CHAT_RATE_MAX=60
+Environment=CHAT_RATE_WINDOW_MS=600000
+Environment=CHAT_MAX_BODY=41943040
+ExecStart=/usr/bin/node <srv-dir>/chat-infinity/server/server.mjs
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=512M
+CPUQuota=50%
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

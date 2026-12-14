@@ -1,0 +1,367 @@
+{
+  "current": "20261124-website-v23",
+  "previous": "20261124-website-v22",
+  "updated": "2026-11-24T16:29:59.885604+00:00",
+  "history": [
+    {
+      "time": "2026-10-28T06:56:52.537258+00:00",
+      "action": "deploy",
+      "from": "codex-traffic-ui-20261027T165719Z",
+      "to": "codex-traffic-ui-20261027T165918Z",
+      "result": "failed",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-10-28T06:57:22.801405+00:00",
+      "action": "deploy",
+      "from": "codex-traffic-ui-20261027T165918Z",
+      "to": "codex-traffic-ui-20261027T165719Z",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-10-28T06:57:24.681107+00:00",
+      "action": "rollback",
+      "from": "codex-traffic-ui-20261027T165918Z",
+      "to": "codex-traffic-ui-20261027T165918Z",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-10-28T06:57:38.075898+00:00",
+      "action": "deploy",
+      "from": "codex-traffic-ui-20261027T165918Z",
+      "to": "codex-traffic-ui-20261027T165719Z",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-10-28T06:57:39.765947+00:00",
+      "action": "rollback",
+      "from": "codex-traffic-ui-20261027T165719Z",
+      "to": "codex-traffic-ui-20261027T165918Z",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-10-28T07:33:16.199867+00:00",
+      "action": "deploy",
+      "from": "codex-traffic-ui-20261027T165918Z",
+      "to": "codex-ops-20261028T073310Z",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-10-28T07:34:35.147769+00:00",
+      "action": "deploy",
+      "from": "codex-ops-20261028T073310Z",
+      "to": "codex-ops-20261028T073429Z",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-10-28T07:34:57.364829+00:00",
+      "action": "deploy",
+      "from": "codex-ops-20261028T073429Z",
+      "to": "codex-ops-20261028T073451Z",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-10-28T07:55:09.625210+00:00",
+      "action": "deploy",
+      "from": "codex-ops-20261028T073451Z",
+      "to": "codex-roles-20261028T075504Z",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-10-29T02:14:05.431035+00:00",
+      "action": "deploy",
+      "from": "codex-services-refined-20261028T133902Z",
+      "to": "codex-personal-space-20261029T0214Z",
+      "result": "ok",
+      "actor": "root"
+    },
+    {
+      "time": "2026-10-29T02:47:48.371503+00:00",
+      "action": "deploy",
+      "from": "codex-personal-space-20261029T0214Z",
+      "to": "codex-personal-space-20261029T0247Z",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-10-29T03:11:00.093514+00:00",
+      "action": "deploy",
+      "from": "codex-personal-space-20261029T0247Z",
+      "to": "codex-personal-space-20261029T0310Z",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-10-31T17:23:21.258583+00:00",
+      "action": "deploy",
+      "from": "codex-personal-space-20261029T0310Z",
+      "to": "codex-dsh-auth-20261101-v1",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-10-31T17:23:23.257875+00:00",
+      "action": "rollback",
+      "from": "codex-dsh-auth-20261101-v1",
+      "to": "codex-personal-space-20261029T0310Z",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-10-31T17:26:12.394601+00:00",
+      "action": "deploy",
+      "from": "codex-personal-space-20261029T0310Z",
+      "to": "codex-dsh-auth-20261101-v1",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-10-31T17:42:30.032281+00:00",
+      "action": "deploy",
+      "from": "codex-dsh-auth-20261101-v1",
+      "to": "codex-dsh-entry-20261101-v2",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-10-31T18:01:29.760518+00:00",
+      "action": "deploy",
+      "from": "codex-dsh-entry-20261101-v2",
+      "to": "codex-overview-layout-20261101-v3",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T11:01:35.056364+00:00",
+      "action": "deploy",
+      "from": "codex-overview-layout-20261101-v3",
+      "to": "20261115-baseline-v1",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T11:02:26.221454+00:00",
+      "action": "rollback",
+      "from": "20261115-baseline-v1",
+      "to": "codex-overview-layout-20261101-v3",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T11:02:28.399597+00:00",
+      "action": "deploy",
+      "from": "codex-overview-layout-20261101-v3",
+      "to": "20261115-baseline-v1",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T11:29:58.976268+00:00",
+      "action": "deploy",
+      "from": "20261115-baseline-v1",
+      "to": "20261116-website-v1",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T11:39:35.591154+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v1",
+      "to": "20261116-website-v2",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T11:49:34.621213+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v2",
+      "to": "20261116-website-v3",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T12:01:34.830333+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v3",
+      "to": "20261116-website-v4",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T12:05:44.915660+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v4",
+      "to": "20261116-website-v5",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T12:06:42.753993+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v5",
+      "to": "20261116-website-v6",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T12:07:50.200462+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v6",
+      "to": "20261116-website-v7",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T12:09:40.542290+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v7",
+      "to": "20261116-website-v8",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T12:16:40.728916+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v8",
+      "to": "20261116-website-v9",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T12:26:29.108820+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v9",
+      "to": "20261116-website-v10",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T12:34:18.397471+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v10",
+      "to": "20261116-website-v11",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T12:39:55.855893+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v11",
+      "to": "20261116-website-v12",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T15:00:54.938012+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v12",
+      "to": "20261116-website-v13",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T15:51:26.798208+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v13",
+      "to": "20261116-website-v14",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T15:59:32.449434+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v14",
+      "to": "20261116-website-v15",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T16:17:26.268274+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v15",
+      "to": "20261116-website-v16",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-15T16:19:35.801535+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v16",
+      "to": "20261116-website-v17",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-24T04:13:22.438525+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v17",
+      "to": "20261116-website-v18",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-24T04:18:50.371878+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v18",
+      "to": "20261116-website-v19",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-24T04:21:25.740078+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v19",
+      "to": "20261116-website-v20",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-24T11:43:10.325779+00:00",
+      "action": "deploy",
+      "from": "20261116-website-v20",
+      "to": "20261124-website-v21",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-24T13:37:13.808031+00:00",
+      "action": "deploy",
+      "from": "20261124-website-v21",
+      "to": "20261124-website-v22",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-24T16:27:56.677971+00:00",
+      "action": "deploy",
+      "from": "20261124-website-v22",
+      "to": "20261124-website-v23",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-24T16:29:31.664653+00:00",
+      "action": "rollback",
+      "from": "20261124-website-v23",
+      "to": "20261124-website-v22",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-11-24T16:29:59.885604+00:00",
+      "action": "deploy",
+      "from": "20261124-website-v22",
+      "to": "20261124-website-v23",
+      "result": "ok",
+      "actor": "owner"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "verified_at": "2026-10-25T10:55:19.651671+00:00",
+  "backup": {
+    "time": "2026-10-25T10:55:07.957441+00:00",
+    "snapshot": "20261025T105458Z",
+    "files": 325,
+    "archive_bytes": 2564814,
+    "duration_seconds": 9.5,
+    "file_restore_verified": true
+  },
+  "restore": {
+    "time": "2026-10-25T10:55:18.849987+00:00",
+    "snapshot": "20261025T105458Z",
+    "runtime_restore_verified": true,
+    "network_isolated": true,
+    "production_home_hidden": true,
+    "session_archives": 4,
+    "files_verified": 325,
+    "duration_seconds": 9.9
+  },
+  "mail": {
+    "time": "2026-10-25T10:55:19.370368+00:00",
+    "configured": false,
+    "pending": 0,
+    "sent": 0
+  },
+  "health": {
+    "time": "2026-10-25T10:55:19.574008+00:00",
+    "dsh_active": true,
+    "http_status": 401,
+    "memory_available_mb": 947,
+    "disk_used_percent": 36.3,
+    "load_1m": 0.45361328125,
+    "backup_age_hours": 0.0,
+    "restore_age_hours": 0.0,
+    "alerts": [],
+    "maintenance": false,
+    "email_enabled": false
+  },
+  "tests": [
+    "startup_refuses_missing_tailnet",
+    "retention_preserves_manual_points",
+    "alert_debounce_and_recovery",
+    "smtp_disabled_without_network",
+    "partial_recipient_retry_without_resending_accepted_addresses"
+  ],
+  "pending_user_input": [
+    "SMTP accounts and real delivery verification",
+    "offsite encrypted backup destination",
+    "external heartbeat destination",
+    "whole-server reboot and rescue drill"
+  ]
+}

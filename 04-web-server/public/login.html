@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN" data-entry-ui="login">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F4F1E8">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>登录 · Web Infinity</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/login.css?v=20261204-wi6">
+<script src="/login.js" defer></script>
+<link rel="stylesheet" href="/entry-ui.css?v=20261204-wi6"><script src="/entry-ui.js?v=20261204-wi6" defer></script><link rel="stylesheet" href="/ei-type.css">
+<link rel="stylesheet" href="/ei-palette.css?v=20261209-mg4">
+</head>
+<body>
+<main class="login-shell">
+  <section class="intro" aria-label="Web Infinity">
+    <div class="mark" aria-hidden="true">∞</div>
+    <p class="eyebrow">WEB INFINITY · PERSONAL WEB DESK</p>
+    <h1>你的私人工作台</h1>
+    <p class="lede">服务器状态、资料与对话，在一个安静的地方集中查看。</p>
+    <ul class="points">
+      <li>服务器指标与资料库直接由本机读取</li>
+      <li>独立账户，不依赖 DSH 登录态</li>
+      <li>聊天模式与工作模式共用同一入口</li>
+    </ul>
+    <p class="fineprint">WEB INFINITY · PRIVATE WORKSPACE</p>
+  </section>
+
+  <section class="login-card">
+    <div class="card-head">
+      <span class="mini-mark" aria-hidden="true">∞</span>
+      <div>
+        <h2>登录</h2>
+        <p>使用分配给你的账户进入 Web Infinity</p>
+      </div>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <label for="username">账号</label>
+      <input id="username" name="username" type="text" autocomplete="username" placeholder="请输入账号" autocapitalize="none" spellcheck="false" required autofocus>
+
+      <label for="password">密码</label>
+      <div class="password-row">
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button id="togglePassword" class="toggle" type="button" aria-label="显示密码">显示</button>
+      </div>
+
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <button id="submit" class="submit" type="submit">进入工作台</button>
+    </form>
+
+    <p class="foot">仅限授权用户 · 登录会话 30 天</p>
+  </section>
+</main>
+<div class="entry-filing">
+<p class="entry-font-credit entry-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备2026018042号</a></p>
+<p class="entry-font-credit entry-gongan"><img src="/beian-gongan.png" alt="公安备案图标" width="20" height="22"><a href="https://beian.mps.gov.cn/#/query/webSearch?code=14042902000023" rel="noreferrer" target="_blank">晋公网安备14042902000023号</a></p>
+<p class="entry-font-credit">界面使用 <a href="/harmonyos-sans-license.txt">MiSans</a></p>
+</div><style>html[data-entry-ui="login"] .login-card *{border-radius:0}</style>
+</body>
+</html>

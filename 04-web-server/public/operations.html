@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-entry-ui="operations">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>运维状态 · Web Infinity</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/operations.css?v=20261204-wi6">
+<link rel="stylesheet" href="/entry-ui.css?v=20261204-wi6"><script src="/entry-ui.js?v=20261204-wi6" defer></script><link rel="stylesheet" href="/ei-type.css">
+<link rel="stylesheet" href="/ei-palette.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-left">
+    <a class="back" href="/">← 返回工作空间</a>
+    <h1>运维状态</h1>
+  </div>
+  <div class="bar-right">
+    <span id="stamp" class="stamp">正在读取…</span>
+    <a class="entry-export" href="/api/ops/logs?download=1">导出日志 ↓</a>
+    <button id="refresh" type="button">刷新</button>
+  </div>
+</header>
+
+<nav class="entry-services" aria-label="服务"><a href="/">首页</a><a href="/pdlm/">文档库</a><a href="/share/">分享</a><a href="/dsh" data-external="dsh" target="_blank" rel="noopener noreferrer">DSH</a><a href="/calibre/" data-external="calibre" target="_blank" rel="noopener noreferrer">书库</a></nav><main class="grid">
+  <section class="card wide" data-card="services">
+    <h2>关键服务 <small id="svc-summary"></small></h2>
+    <ul id="services" class="rows"><li class="loading">读取中…</li></ul>
+  </section>
+
+  <section class="card" data-card="backup">
+    <h2>备份与恢复验证</h2>
+    <div id="backup" class="body loading">读取中…</div>
+  </section>
+
+  <section class="card" data-card="host">
+    <h2>主机</h2>
+    <div id="host" class="body loading">读取中…</div>
+  </section>
+
+  <section class="card" data-card="mail">
+    <h2>告警邮件</h2>
+    <div id="mail" class="body loading">读取中…</div>
+  </section>
+
+  <section class="card" data-card="monitor">
+    <h2>巡检告警</h2>
+    <div id="monitor" class="body loading">读取中…</div>
+  </section>
+
+  <section class="card" data-card="ports">
+    <h2>本地端口</h2>
+    <ul id="ports" class="portlist"><li class="loading">读取中…</li></ul>
+  </section>
+</main>
+
+<p class="foot">数据来自服务器本地巡检快照与只读探测，每 30 秒刷新；此页不写入任何状态。</p>
+
+<script src="/operations.js"></script>
+<div class="entry-filing">
+<p class="entry-font-credit entry-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备2026018042号</a></p>
+<p class="entry-font-credit entry-gongan"><img src="/beian-gongan.png" alt="公安备案图标" width="20" height="22"><a href="https://beian.mps.gov.cn/#/query/webSearch?code=14042902000023" rel="noreferrer" target="_blank">晋公网安备14042902000023号</a></p><p class="entry-font-credit">界面使用 <a href="/harmonyos-sans-license.txt">MiSans</a></p>
+</div></body>
+</html>

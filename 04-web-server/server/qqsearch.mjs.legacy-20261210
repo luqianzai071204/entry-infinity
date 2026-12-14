@@ -1,0 +1,243 @@
+// Entry Infinity · corpus search over the new QQ archive (qq-archive.sqlite)
+// plus the legacy ChatGPT archive (archive.sqlite), read-only.
+//
+// Why this module exists
+//   `knowledge/archive.sqlite` was mounted into the unit via EI_KNOW_ARCHIVE_DB
+//   but no code read it, and `unified.sqlite` (the old archive index) does not
+//   exist on this host, so the "档案" group of /api/search/unified has been
+//   silently empty. Meanwhile qq-archive.sqlite (17,020 chunks, 2-gram FTS) had
+//   no server-side reader at all.
+//
+// Routing rule (see _HANDOFF.md §4.4)
+//   archive_fts is built with tokenize='trigram', so FTS5 requires a query of
+//   at least 3 characters; a two-character name returns 0 rows without any
+//   error. qq_fts is 2-gram over a `seg` column and handles 1–2 characters.
+//   Therefore: >= 3 chars -> archive_fts MATCH + qq_fts MATCH
+//               < 3 chars -> qq_fts MATCH + archive_docs LIKE / instr
+//
+// Derived judgements (duplicates, hash families, undated) live in
+// corpus-meta.sqlite and are applied here, not written into the archives.
+import fs from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+
+const ARCHIVE_DB = process.env.EI_KNOW_ARCHIVE_DB || '<data-dir>/knowledge/archive.sqlite';
+const QQ_DB = process.env.EI_QQ_DB || '<data-dir>/knowledge/qq/qq-archive.sqlite';
+const QQ_META_DB = process.env.EI_QQ_META_DB || '<data-dir>/knowledge/qq/corpus-meta.sqlite';
+const ARCHIVE_ROLES = new Set(['owner', 'admin']);
+
+const TRACK_LABEL = { A: '我说的', B: '对方说的' };
+
+function clip(value, limit) {
+  return String(value || '').replace(/\s+/g, ' ').trim().slice(0, limit);
+}
+
+// qq_fts indexes the 2-gram `seg` column, so snippet() would hand back the
+// segmented text ("耀 夜 A 阿瓦"). Build the excerpt from the original body.
+function excerptAround(text, needle, width = 240) {
+  const body = String(text || '').replace(/\r/g, '');
+  const at = needle ? body.indexOf(needle) : -1;
+  if (at < 0) return clip(body, width);
+  const start = Math.max(0, at - 60);
+  const piece = clip(body.slice(start, start + width), width);
+  return (start > 0 ? '… ' : '') + piece + ' …';
+}
+
+// FTS5 over `seg` needs the same 2-gram segmentation used at ingest time.
+function bigrams(text) {
+  const chars = [...text];
+  if (chars.length < 2) return [];
+  const out = [];
+  for (let i = 0; i < chars.length - 1; i += 1) out.push(chars[i] + chars[i + 1]);
+  return out;
+}
+
+function qqMatch(query) {
+  const grams = bigrams(query);
+  if (!grams.length) return '';
+  return grams.map((g) => '"' + g.replaceAll('"', '""') + '"').join(' AND ');
+}
+
+function archiveMatch(query) {
+  return '"' + String(query).replaceAll('"', '""') + '"';
+}
+
+let metaCache = null;
+// Tiny (5 + 558 + 41 rows); re-read when the file's mtime changes.
+function loadMeta() {
+  try {
+    const stat = fs.statSync(QQ_META_DB);
+    if (metaCache && metaCache.mtimeMs === stat.mtimeMs) return metaCache;
+    const db = new DatabaseSync(QQ_META_DB, { readOnly: true });
+    try {
+      const dup = new Set(db.prepare("SELECT doc_id FROM dup_map WHERE source_db='archive'").all().map((r) => r.doc_id));
+      const canonical = new Map(db.prepare('SELECT sha256, canonical_doc_id FROM hash_dedup').all().map((r) => [r.sha256, r.canonical_doc_id]));
+      const undated = new Set(db.prepare("SELECT doc_id FROM undated WHERE source_db='archive'").all().map((r) => r.doc_id));
+      metaCache = { mtimeMs: stat.mtimeMs, dup, canonical, undated };
+      return metaCache;
+    } finally {
+      try { db.close(); } catch { /* noop */ }
+    }
+  } catch {
+    metaCache = { mtimeMs: -1, dup: new Set(), canonical: new Map(), undated: new Set() };
+    return metaCache;
+  }
+}
+
+function openReadOnly(file) {
+  return new DatabaseSync(file, { readOnly: true });
+}
+
+function searchQq(db, query, limit) {
+  const chars = [...query];
+  const rows = [];
+  if (chars.length >= 2) {
+    const expr = qqMatch(query);
+    if (!expr) return rows;
+    rows.push(...db.prepare(`
+      SELECT f.chunk_id, f.conv_key, f.track, f.level,
+             c.text AS body,
+             bm25(qq_fts) AS rank,
+             c.conv_name, c.ts_start, c.ts_end, c.ordinal
+      FROM qq_fts f
+      JOIN qq_chunks c ON c.id = f.chunk_id
+      WHERE qq_fts MATCH ?
+      ORDER BY rank
+      LIMIT ?`).all(expr, limit));
+  } else {
+    // Single character: the 2-gram index cannot cover it, scan with instr.
+    rows.push(...db.prepare(`
+      SELECT c.id AS chunk_id, c.conv_key, c.track, c.level,
+             c.text AS body,
+             0 AS rank,
+             c.conv_name, c.ts_start, c.ts_end, c.ordinal
+      FROM qq_chunks c
+      WHERE instr(c.text, ?) > 0
+      ORDER BY c.ts_start DESC
+      LIMIT ?`).all(query, limit));
+  }
+  return rows;
+}
+
+function searchArchive(db, query, limit, short) {
+  if (short) {
+    // Two characters or fewer: LIKE/instr scan. Only fires for short queries,
+    // which is acceptable on a 237 MB file.
+    return db.prepare(`
+      SELECT d.id, d.title, d.doc_type, d.doc_date, d.chars, d.hash,
+             substr(d.text, max(1, instr(lower(d.text), lower(?)) - 60), 240) AS snip,
+             0 AS rank
+      FROM archive_docs d
+      WHERE instr(lower(d.text), lower(?)) > 0 OR instr(lower(d.title), lower(?)) > 0
+      ORDER BY length(d.text) ASC
+      LIMIT ?`).all(query, query, query, limit);
+  }
+  return db.prepare(`
+    SELECT d.id, d.title, d.doc_type, d.doc_date, d.chars, d.hash,
+           snippet(archive_fts, 0, '[', ']', ' … ', 32) AS snip,
+           bm25(archive_fts, 1.0, 8.0) AS rank
+    FROM archive_fts
+    JOIN archive_docs d ON d.id = archive_fts.doc_id
+    WHERE archive_fts MATCH ?
+    ORDER BY rank
+    LIMIT ?`).all(archiveMatch(query), limit);
+}
+
+function isoFromMs(ms) {
+  const n = Number(ms);
+  if (!Number.isFinite(n) || n <= 0) return '';
+  return new Date(n).toISOString();
+}
+
+// 服务器存 UTC；人看的是 +08。两列都给，前端不必猜。
+function localDate(ms) {
+  const n = Number(ms);
+  if (!Number.isFinite(n) || n <= 0) return { day: '', local: '' };
+  const d = new Date(n);
+  return {
+    day: d.toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' }),
+    local: d.toLocaleString('sv-SE', { timeZone: 'Asia/Shanghai' }).replace(' ', 'T') + '+08:00',
+  };
+}
+
+/**
+ * Search both corpora with the length-based routing rule.
+ * @returns {{available:boolean, route:string, results:Array, error?:string}}
+ */
+export function searchCorpus(user, query, limit = 12) {
+  const q = String(query || '').trim();
+  if (!q || q.length > 100 || !user) return { available: true, route: '', results: [] };
+  if (!ARCHIVE_ROLES.has(String(user.role || ''))) return { available: true, route: '', results: [] };
+  const n = Math.max(1, Math.min(30, Number(limit) || 12));
+  const short = [...q].length < 3;
+  const route = short ? 'qq_fts+like' : 'archive_fts+qq_fts';
+  const meta = loadMeta();
+  const results = [];
+  let available = false;
+
+  try {
+    const qq = openReadOnly(QQ_DB);
+    try {
+      for (const row of searchQq(qq, q, n)) {
+        if (String(row.level || '') === 'L3') continue; // 仅本地：不出服务器
+        const when = localDate(row.ts_start);
+        const body = String(row.body || '');
+        const needle = body.includes(q) ? q : ([...q].length >= 2 ? [...q].slice(0, 2).join('') : q);
+        results.push({
+          id: 'qq:' + row.chunk_id,
+          type: 'qq',
+          title: clip(`${row.conv_name || row.conv_key} · ${when.day}`, 60),
+          excerpt: excerptAround(body, needle),
+          url: '/dsh',
+          ref: row.chunk_id,
+          meta: {
+            track: row.track || '',
+            trackLabel: TRACK_LABEL[row.track] || '',
+            conv: row.conv_name || row.conv_key,
+            date: when.local,
+            level: row.level || '',
+          },
+          score: row.rank ? -Number(row.rank) : 0,
+          updatedAt: isoFromMs(row.ts_end || row.ts_start),
+        });
+      }
+      available = true;
+    } finally {
+      try { qq.close(); } catch { /* noop */ }
+    }
+  } catch (error) {
+    return { available: false, route, results, error: String(error?.message || error) };
+  }
+
+  try {
+    const arch = openReadOnly(ARCHIVE_DB);
+    try {
+      for (const row of searchArchive(arch, q, n, short)) {
+        if (meta.dup.has(row.id)) continue;                       // 与 QQ 新库重复
+        const canon = meta.canonical.get(String(row.hash || ''));
+        if (canon && canon !== row.id) continue;                  // 同 hash 的非 canonical 副本
+        results.push({
+          id: 'archive:' + row.id,
+          type: 'archive',
+          title: clip(row.title || row.doc_type || '档案', 60),
+          excerpt: clip(row.snip, 240),
+          url: '',
+          ref: row.id,
+          meta: {
+            docType: row.doc_type,
+            chars: row.chars,
+            date: row.doc_date || '',
+            undated: meta.undated.has(row.id),
+          },
+          score: row.rank ? -Number(row.rank) : 0,
+        });
+      }
+      available = true;
+    } finally {
+      try { arch.close(); } catch { /* noop */ }
+    }
+  } catch (error) {
+    return { available, route, results, error: String(error?.message || error) };
+  }
+
+  return { available, route, results: results.slice(0, n * 2) };
+}

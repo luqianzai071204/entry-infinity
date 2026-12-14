@@ -1,0 +1,164 @@
+[
+  {
+    "item_id": "ATT-0021",
+    "title": "压缩.zip",
+    "source_status": "ok_partial",
+    "chunks": 5,
+    "text_chars": 2859,
+    "prompt_chars": 3649,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0022",
+    "title": "66be1aaf41a5931b3b8792e4.zip",
+    "source_status": "ok_partial",
+    "chunks": 5,
+    "text_chars": 3139,
+    "prompt_chars": 3995,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0023",
+    "title": "64d9d13ad9c7c42c15019a3b.zip",
+    "source_status": "ok_partial",
+    "chunks": 5,
+    "text_chars": 3222,
+    "prompt_chars": 4078,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0024",
+    "title": "mbti.zip",
+    "source_status": "ok_partial",
+    "chunks": 3,
+    "text_chars": 1533,
+    "prompt_chars": 2329,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0025",
+    "title": "mmexport1795053815826.zip",
+    "source_status": "ok_partial",
+    "chunks": 1,
+    "text_chars": 315,
+    "prompt_chars": 1162,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0026",
+    "title": "usage_data_2026-10-11_2026-11-09.zip",
+    "source_status": "ok_partial",
+    "chunks": 1,
+    "text_chars": 361,
+    "prompt_chars": 1241,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0027",
+    "title": "usage_data_2026-09-22_2026-10-21.zip",
+    "source_status": "ok_partial",
+    "chunks": 1,
+    "text_chars": 361,
+    "prompt_chars": 1241,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0028",
+    "title": "usage_data_2026-09-09_2026-10-09.zip",
+    "source_status": "ok_partial",
+    "chunks": 1,
+    "text_chars": 361,
+    "prompt_chars": 1241,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0029",
+    "title": "Screenshot_2026-11-09-01-41-27-67.zip",
+    "source_status": "ok_partial",
+    "chunks": 3,
+    "text_chars": 2046,
+    "prompt_chars": 2929,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0030",
+    "title": "Screenshot_2026-10-22-01-06-39-87.zip",
+    "source_status": "ok_partial",
+    "chunks": 1,
+    "text_chars": 417,
+    "prompt_chars": 1300,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0031",
+    "title": "Screenshot_2026-11-09-00-44-35-76.zip",
+    "source_status": "ok_partial",
+    "chunks": 1,
+    "text_chars": 417,
+    "prompt_chars": 1300,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0032",
+    "title": "Screenshots.zip",
+    "source_status": "ok_partial",
+    "chunks": 1,
+    "text_chars": 387,
+    "prompt_chars": 1204,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0033",
+    "title": "Screenshot_2026-11-01-01-25-35-62.zip",
+    "source_status": "ok_partial",
+    "chunks": 1,
+    "text_chars": 377,
+    "prompt_chars": 1260,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0296",
+    "title": "2026转专业各学院方案.zip",
+    "source_status": "ok_partial",
+    "chunks": 2,
+    "text_chars": 1262,
+    "prompt_chars": 2082,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0297",
+    "title": "entry-infinity-audit.rar",
+    "source_status": "ok_partial",
+    "chunks": 2,
+    "text_chars": 872,
+    "prompt_chars": 1716,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0366",
+    "title": "极光の粗粮8Gen3设备一键解锁bl.rar",
+    "source_status": "ok_partial",
+    "chunks": 9,
+    "text_chars": 5632,
+    "prompt_chars": 6470,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0367",
+    "title": "酸菜鱼大气层整合包1.10.1-v1.1.zip",
+    "source_status": "ok_partial",
+    "chunks": 14,
+    "text_chars": 6016,
+    "prompt_chars": 6860,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0368",
+    "title": "极光の粗粮8Gen3设备一键解锁bl.7z",
+    "source_status": "ok_partial",
+    "chunks": 5,
+    "text_chars": 3215,
+    "prompt_chars": 4050,
+    "truncated": false
+  }
+]

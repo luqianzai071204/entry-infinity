@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "xyz.entryinfinity.app",
+      "sha256_cert_fingerprints": [
+        "B0:F7:6F:33:D3:3B:FF:DA:F3:04:6C:3C:0C:90:1F:5D:CC:A1:38:9C:74:72:84:59:B3:D2:CD:6D:84:37:C2:F8"
+      ]
+    }
+  }
+]

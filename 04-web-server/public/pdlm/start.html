@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Entry Infinity</title>
+<style>
+  :root{
+    --bg:#0d1015; --card:#151a22; --line:#232a35; --text:#e8ecf3; --muted:#8b96a7;
+    --accent:#5b8cff; --ok:#3ecf8e; --warn:#f5a524;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f6f7f9; --card:#ffffff; --line:#e5e8ee; --text:#15181d; --muted:#6b7480; }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"HarmonyOS Sans SC","Segoe UI",system-ui,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 16px 40px}
+  header{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),#8f6bff);color:#fff;font-weight:700}
+  h1{font-size:17px;margin:0;font-weight:600;letter-spacing:.01em}
+  .sub{font-size:12px;color:var(--muted)}
+  form{display:flex;gap:8px;margin-bottom:18px}
+  input[type=search]{flex:1;padding:13px 15px;border-radius:12px;border:1px solid var(--line);
+    background:var(--card);color:var(--text);font-size:15px;outline:none}
+  input[type=search]:focus{border-color:var(--accent)}
+  button{ padding:0 18px;border-radius:12px;border:0;background:var(--accent);color:#fff;
+    font-size:14px;font-weight:600;cursor:pointer}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  a.card{display:block;padding:14px;border-radius:14px;background:var(--card);
+    border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .15s}
+  a.card:active{border-color:var(--accent)}
+  .card b{display:block;font-size:14px;font-weight:600;margin-bottom:3px}
+  .card span{font-size:12px;color:var(--muted)}
+  .card .ico{font-size:16px;color:var(--accent);margin-bottom:8px;display:block}
+  .status{margin-top:22px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+    background:var(--card);font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:6px}
+  .dot.ok{background:var(--ok)} .dot.warn{background:var(--warn)}
+  footer{margin-top:26px;text-align:center;font-size:11px;color:var(--muted)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+  .chip{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;
+    color:var(--muted);font-size:12px;cursor:pointer}
+  .chip:hover{color:var(--text);border-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark">∞</div>
+    <div>
+      <h1>Entry Infinity</h1>
+      <div class="sub" id="ver">私有档案 · 检索 · 服务器</div>
+    </div>
+  </header>
+
+  <form id="f" action="/pdlm/" method="get">
+    <input id="q" type="search" name="q" placeholder="搜索档案、会话、记忆" autocomplete="off">
+    <input type="hidden" name="mode" value="all">
+    <button type="submit">搜索</button>
+  </form>
+
+  <div class="chips">
+    <button class="chip" data-q="服务器">服务器</button>
+    <button class="chip" data-q="备份">备份</button>
+    <button class="chip" data-q="规划">规划</button>
+    <button class="chip" data-q="收件箱">收件箱</button>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="/pdlm/">
+      <span class="ico">∞</span><b>知识库</b><span>档案 / 会话 / 记忆统一检索</span>
+    </a>
+    <a class="card" href="/pdlm/?mode=chat&q=">
+      <span class="ico">▤</span><b>会话档案</b><span>按会话回看历史讨论</span>
+    </a>
+    <a class="card" href="/dsh">
+      <span class="ico">◈</span><b>服务器</b><span>状态、日志与只读命令</span>
+    </a>
+    <a class="card" href="/api/app/update.json">
+      <span class="ico">⟳</span><b>应用更新</b><span>当前版本与最新安装包</span>
+    </a>
+  </div>
+
+  <div class="status" id="status">
+    <span><i class="dot" id="dot"></i><span id="health">正在检查服务器…</span></span>
+    <span id="load"></span>
+  </div>
+
+  <footer>Entry Infinity · 只读入口</footer>
+</div>
+<script>
+(function(){
+  var f = document.getElementById('f'), q = document.getElementById('q');
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(c){
+    c.addEventListener('click', function(){ q.value = c.dataset.q || ''; f.submit(); });
+  });
+  fetch('/api/app/update.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+    if(d && d.versionName) document.getElementById('ver').textContent = '版本 ' + d.versionName + ' · 私有档案 · 检索 · 服务器';
+  }).catch(function(){});
+  fetch('/api/overview', {credentials:'same-origin', cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  }).then(function(d){
+    var cpu = d.cpu || {}, mem = d.memory || {}, disk = d.disk || {};
+    document.getElementById('dot').className = 'dot ok';
+    document.getElementById('health').textContent = '服务器在线';
+    document.getElementById('load').textContent =
+      'CPU ' + (cpu.percent != null ? Math.round(cpu.percent) + '%' : '—') +
+      ' · 内存 ' + (mem.percent != null ? Math.round(mem.percent) + '%' : '—') +
+      ' · 磁盘 ' + (disk.percent != null ? Math.round(disk.percent) + '%' : '—');
+  }).catch(function(){
+    document.getElementById('dot').className = 'dot warn';
+    document.getElementById('health').textContent = '状态不可用（可能需要登录）';
+  });
+})();
+</script>
+</body>
+</html>

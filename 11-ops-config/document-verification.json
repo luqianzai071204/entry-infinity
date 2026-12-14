@@ -1,0 +1,22 @@
+{
+  ".docx": {
+    "upload_download_hash_match": true,
+    "converted_as_dsh": true,
+    "marker_found": true
+  },
+  ".pdf": {
+    "upload_download_hash_match": true,
+    "converted_as_dsh": true,
+    "marker_found": true
+  },
+  ".xlsx": {
+    "upload_download_hash_match": true,
+    "converted_as_dsh": true,
+    "marker_found": true
+  },
+  ".pptx": {
+    "upload_download_hash_match": true,
+    "converted_as_dsh": true,
+    "marker_found": true
+  }
+}

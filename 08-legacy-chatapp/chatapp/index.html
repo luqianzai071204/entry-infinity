@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#0E0F12">
+<title>Entry Infinity</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="mask" class="mask"></div>
+
+<aside id="drawer" class="drawer" aria-label="侧边栏">
+  <section class="d-services">
+    <div class="d-head">
+      <span class="brand">Entry <em>Infinity</em></span>
+      <button id="refreshServices" class="mini" title="刷新服务">⟳</button>
+    </div>
+    <div id="serviceList" class="service-list"></div>
+  </section>
+
+  <section class="d-history">
+    <div class="d-search">
+      <input id="searchInput" type="search" placeholder="搜索对话" autocomplete="off">
+    </div>
+    <div id="historyList" class="history-list"></div>
+  </section>
+
+  <footer class="d-account">
+    <div class="avatar" id="avatar">E</div>
+    <div class="who">
+      <b id="userName">未登录</b>
+      <span id="userRole" class="muted">点此登录</span>
+    </div>
+    <button id="settingsBtn" class="mini" title="设置">⚙</button>
+  </footer>
+</aside>
+
+<main id="main" class="main">
+  <header class="topbar">
+    <button id="openDrawer" class="icon-btn" aria-label="菜单">☰</button>
+    <div class="modes" role="tablist">
+      <button class="mode active" data-mode="chat">Chat</button>
+      <button class="mode" data-mode="work">Work</button>
+    </div>
+    <button id="newChat" class="icon-btn" aria-label="新对话">＋</button>
+  </header>
+
+  <section id="thread" class="thread">
+    <div class="hint">
+      <h1>开始对话</h1>
+      <p id="modeHint">Chat：只读。可以问、可以查，不会改服务器上的任何东西。</p>
+    </div>
+  </section>
+
+  <footer class="composer">
+    <div class="model-row">
+      <button id="modelBtn" class="model-btn">
+        <span id="modelName">deepseek-v4-pro</span><span class="caret">▾</span>
+      </button>
+      <span id="routeBadge" class="badge">DSH · 只读</span>
+      <button id="scanBtn" class="mini-tool" title="扫描图片/文档">📷 扫描</button>
+      <button id="scanModeBtn" class="mini-tool" title="切换扫描档位">OCR 直读</button>
+      <button id="effortBtn" class="mini-tool" title="思考度">思考 低</button>
+      <button id="archiveBtn" class="mini-tool" title="档案馆">▤ 档案</button>
+      <input id="scanFile" type="file" accept="image/*,application/pdf" hidden>
+    </div>
+    <div class="input-row">
+      <textarea id="input" rows="1" placeholder="发消息…" enterkeyhint="send"></textarea>
+      <button id="stop" class="send stop" aria-label="停止" hidden>■</button>
+      <button id="send" class="send" aria-label="发送">↑</button>
+    </div>
+  </footer>
+</main>
+
+<div id="modelSheet" class="sheet">
+  <div class="sheet-card">
+    <h3>模型</h3>
+    <div id="modelOptions"></div>
+  </div>
+</div>
+
+<div id="settingsSheet" class="sheet">
+  <div class="sheet-card">
+    <h3>语音 · 扫描</h3>
+    <div class="s-row"><span>朗读音色</span>
+      <select id="voiceSel">
+        <option value="baya">baya（女声）</option>
+        <option value="kseniya">kseniya（女声）</option>
+        <option value="xenia">xenia（女声）</option>
+        <option value="aidar">aidar（男声）</option>
+        <option value="eugene">eugene（男声）</option>
+      </select>
+    </div>
+    <div class="s-row"><span>语速 <i id="speedVal">1.00</i></span>
+      <input id="speedRange" type="range" min="0.7" max="1.4" step="0.05" value="1">
+    </div>
+    <div class="s-row"><span>扫描档位</span>
+      <select id="scanModeSel">
+        <option value="ocr">OCR 直读（快，不存文件）</option>
+        <option value="files">Files API（落盘，可复用/检索）</option>
+      </select>
+    </div>
+    <div class="s-row"><span>自动朗读回复</span>
+      <input id="autoRead" type="checkbox">
+    </div>
+    <div class="s-row"><span>档案注入</span>
+      <input id="archiveInject" type="checkbox">
+    </div>
+    <div class="s-row"><span>当前对话</span>
+      <span><button id="exportConvo" class="mini">导出本地</button> <button id="uploadConvo" class="mini">上传邮袋</button></span>
+    </div>
+    <p class="muted small" id="archCount">还没有本地快照</p>
+    <p class="muted small">俄语朗读由服务器 Silero v5 合成（48k），首句约 1–3 秒，之后走缓存。</p>
+    <button id="closeSettings" class="mini" style="margin-top:10px">关闭</button>
+  </div>
+</div>
+
+<div id="archiveSheet" class="sheet">
+  <div class="sheet-card wide">
+    <h3>档案馆 <span id="archStats" class="muted small"></span></h3>
+    <div class="arc-search">
+      <input id="arcQ" type="search" placeholder="全文检索（3 字以上走 FTS）" autocomplete="off">
+      <button id="arcGo" class="mini">检索</button>
+    </div>
+    <div id="arcResults" class="arc-list"></div>
+    <div id="arcDoc" class="arc-doc"></div>
+    <button id="closeArchive" class="mini" style="margin-top:10px">关闭</button>
+  </div>
+</div>
+
+<script src="app.js?v=20261202-p1"></script>
+</body>
+</html>
+
+

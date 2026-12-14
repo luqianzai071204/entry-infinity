@@ -1,0 +1,28 @@
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "MiSans", "PingFang SC", system-ui, sans-serif; background: #f6f7f9; color: #1b1d21; }
+@media (prefers-color-scheme: dark) { body { background: #14161a; color: #e6e8ec; } }
+main { max-width: 960px; margin: 0 auto; padding: 24px 18px 56px; }
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+header a { text-decoration: none; font-weight: 600; color: inherit; }
+#identity { font-size: 13px; opacity: .7; }
+nav.entry-services { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; margin-bottom: 20px; }
+nav.entry-services a { text-decoration: none; color: inherit; opacity: .75; padding: 4px 10px; border: 1px solid rgba(127,127,127,.28); border-radius: 999px; }
+h1 { font-size: 22px; margin: 0 0 8px; }
+.summary { font-size: 13px; opacity: .72; margin: 0 0 14px; }
+.banner { background: #fff3cd; color: #6b4e00; border: 1px solid #e8c56b; border-radius: 10px; padding: 10px 14px; font-size: 13px; margin: 0 0 16px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.card { border: 1px solid rgba(127,127,127,.22); border-radius: 14px; padding: 14px; background: rgba(127,127,127,.05); }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card h2 { font-size: 16px; margin: 0; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.badge.ok, .card.ok .badge { color: #16803c; }
+.badge.idle, .card.idle .badge { color: #9a6a00; }
+.badge.bad, .card.bad .badge { color: #b3261e; }
+.badge.off, .card.off .badge { color: #6b7280; }
+.unit { font-family: ui-monospace, monospace; font-size: 12px; opacity: .65; margin: 8px 0 4px; }
+.meta, .note { font-size: 12.5px; opacity: .78; margin: 4px 0 0; }
+.actions { margin-top: 12px; }
+.open { display: inline-block; font-size: 13px; text-decoration: none; color: inherit; padding: 6px 12px; border-radius: 9px; border: 1px solid rgba(127,127,127,.35); }
+.legend { font-size: 12.5px; opacity: .62; margin-top: 18px; }
+footer { font-size: 12px; opacity: .55; margin-top: 28px; }

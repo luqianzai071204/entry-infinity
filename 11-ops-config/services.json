@@ -1,0 +1,87 @@
+{
+  "idle_seconds": 1800,
+  "note": "主网页 + 子进程的唯一服务清单。新增/下线服务只改这里，再补一条 nginx location。",
+  "services": [
+    {
+      "name": "site",
+      "label": "主站",
+      "prefix": "/",
+      "unit": "web-entryinfinity.service",
+      "port": 8090,
+      "activation": "always",
+      "auth": "ei",
+      "note": "门面：登录、导航、状态、资料库、笔记页"
+    },
+    {
+      "name": "dsh",
+      "label": "DSH",
+      "prefix": "/harness/",
+      "unit": "dsh-web.service",
+      "port": 3000,
+      "activation": "always",
+      "auth": "ei",
+      "note": "唯一重内存常驻；备份窗口会短暂降级为维护页"
+    },
+    {
+      "name": "monitor",
+      "label": "监控",
+      "prefix": "/monitor/",
+      "unit": "entry-monitor-shim.service",
+      "port": 19998,
+      "activation": "always",
+      "auth": "ei",
+      "note": "自渲染监控页，只读"
+    },
+    {
+      "name": "calibre",
+      "label": "书库",
+      "prefix": "/calibre/",
+      "unit": "calibre-web.service",
+      "port": 8083,
+      "wakePort": 8091,
+      "activation": "socket",
+      "auth": "ei",
+      "note": "socket 8091 唤醒，空闲 30 分钟回收"
+    },
+    {
+      "name": "pdlm",
+      "label": "文档库",
+      "prefix": "/pdlm/",
+      "unit": "pdlm-gateway.service",
+      "port": 8100,
+      "activation": "always",
+      "auth": "ei",
+      "note": "PDLM 检索网关；/api/pdlm/* 直连 8100，不经过 8090"
+    },
+    {
+      "name": "share",
+      "label": "分享",
+      "prefix": "/share/",
+      "unit": "share-entryinfinity.service",
+      "port": 8110,
+      "activation": "always",
+      "auth": "ei",
+      "note": "公开分享阅读器；token 页不读主站 Cookie"
+    },
+    {
+      "name": "agent-gate",
+      "label": "Agent 门禁",
+      "prefix": null,
+      "unit": "agent-gate.service",
+      "port": 8095,
+      "activation": "always",
+      "auth": "internal",
+      "note": "DSH 单活租户门禁，仅 127.0.0.1"
+    },
+    {
+      "name": "cli-bridge",
+      "label": "CLI 桥",
+      "prefix": null,
+      "unit": "ei-cli-bridge.service",
+      "port": 8096,
+      "activation": "always",
+      "auth": "internal",
+      "note": "Doubao CLI → SSE 桥，仅 127.0.0.1，无 nginx 入口"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+/* Web Infinity · polish.css — 补齐 wi-skin 没盖到的零件（第三轮界面优化）
+   目标只有一个：把 app.css 里残留的圆角胶囊、彩色渐变、硬编码底色，收回皮肤
+   的直角纸面语言（--radius:0、1px 发丝线、实心色块、无投影）。
+   不改布局、不改 token、不改任何 DOM 契约，纯样式覆写。 */
+
+/* ---------- 1. 弹窗提示 ---------- */
+/* 原样式是 #111827 深蓝黑 + 12px 圆角 + 蓝色大投影，和纸面完全不搭 */
+html[data-entry-ui="workbench"] #toast .body{
+  border-radius:0;background:var(--ink);color:var(--bg);
+  border:1px solid var(--ink);box-shadow:none;
+  padding:10px 15px;font-size:11.5px;letter-spacing:.02em;
+}
+html[data-entry-ui="workbench"] #toast .body.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+html[data-entry-ui="workbench"] #toast .body.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+
+/* ---------- 2. 小图标框：圆角块 → 直角发丝框 ---------- */
+/* 资料库/检索的 .item-icon、顶栏快捷卡的 .quick-icon 都还是 11–12px 圆角 + 灰底 */
+html[data-entry-ui="workbench"] .item .icon,
+html[data-entry-ui="workbench"] .item-icon,
+html[data-entry-ui="workbench"] .quick-icon{
+  border-radius:0;background:transparent;border:1px solid var(--line);color:var(--faint);
+}
+
+/* ---------- 3. 进度条：圆角渐变胶囊 → 直角实色 ---------- */
+html[data-entry-ui="workbench"] .rcard .progress .bar{border-radius:0;background:var(--line)}
+html[data-entry-ui="workbench"] .rcard .progress .bar i{border-radius:0;background:var(--accent)}
+html[data-entry-ui="workbench"] .reader .rprogress i{background:var(--accent)}
+
+/* ---------- 4. 备份卡：还是 18px 圆角 ---------- */
+html[data-entry-ui="workbench"] .backup-slot .card{border-radius:0}
+
+/* ---------- 5. 手机顶栏徽标：与桌面 sidebar 同一枚实心方块 ---------- */
+html[data-entry-ui="workbench"] .mobile-brand .mark{
+  border-radius:0;background:var(--ink);background-image:none;color:var(--bg);
+  box-shadow:none;font-family:"DejaVu Sans",sans-serif;
+}
+
+/* ---------- 6. 阅读器内的正文块 ---------- */
+html[data-entry-ui="workbench"] .reader .rtext pre{
+  border-radius:0;border-left:3px solid var(--accent-line);
+}
+html[data-entry-ui="workbench"] .reader .rtext code{border-radius:0}
+html[data-entry-ui="workbench"] .reader .rtext img{border-radius:0;border:1px solid var(--line)}
+html[data-entry-ui="workbench"] .reader .rpage canvas{border-radius:0}
+
+/* ---------- 7. 骨架屏：横向流光 → 纸面呼吸 ---------- */
+html[data-entry-ui="workbench"] .skeleton{
+  background:var(--surface-3);background-image:none;
+  animation:polish-pulse 1.3s ease-in-out infinite;
+}
+@keyframes polish-pulse{0%,100%{opacity:.45}50%{opacity:.9}}
+
+/* ---------- 8. 系统级观感：选中、滚动条、键盘焦点 ---------- */
+::selection{background:var(--signal);color:var(--signal-ink)}
+
+html{scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line-strong);border:0;border-radius:0}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+::-webkit-scrollbar-corner{background:transparent}
+
+html{-webkit-tap-highlight-color:transparent}
+
+/* 键盘可达性：输入框自己已有 focus 边框，这里只补链接与按钮 */
+a:focus-visible,button:focus-visible,[role="button"]:focus-visible,
+.nav a:focus-visible,.mobile-nav a:focus-visible,.quick-card:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;
+}

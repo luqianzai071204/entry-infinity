@@ -1,0 +1,37 @@
+[
+  {
+    "type": "PROCESS-NAME",
+    "value": "Gemini.exe",
+    "dest": "PROXY"
+  },
+  {
+    "type": "PROCESS-NAME",
+    "value": "Antigravity.exe",
+    "dest": "PROXY"
+  },
+  {
+    "type": "PROCESS-NAME",
+    "value": "codex.exe",
+    "dest": "PROXY"
+  },
+  {
+    "type": "PROCESS-NAME",
+    "value": "codex-core-command-runner.exe",
+    "dest": "PROXY"
+  },
+  {
+    "type": "PROCESS-NAME",
+    "value": "codex-chrome-native-host.exe",
+    "dest": "PROXY"
+  },
+  {
+    "type": "PROCESS-NAME",
+    "value": "extension-host.exe",
+    "dest": "PROXY"
+  },
+  {
+    "type": "PROCESS-NAME",
+    "value": "Z-Library.exe",
+    "dest": "PROXY"
+  }
+]

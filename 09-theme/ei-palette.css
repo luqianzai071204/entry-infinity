@@ -1,0 +1,173 @@
+/* Entry Infinity · 唯一色板来源
+   供登录页与二级页（服务/状态/运维/PDLM 之外的静态页）统一取色。
+   workbench 主站仍由 wi-skin.css 定义同一组值；两边必须一致。 */
+
+:root {
+  color-scheme: light;
+  --bg: #F4F1E8;
+  --surface: #FAF8F1;
+  --surface-2: #EFEBDD;
+  --surface-3: #E4DFCE;
+  --ink: #0A0A0A;
+  --ink-2: #24241F;
+  --muted: #6E6A5C;
+  --faint: #9C9788;
+  --line: rgba(10, 10, 10, .14);
+  --line-strong: rgba(10, 10, 10, .28);
+  --accent: #1D4E6F;
+  --accent-2: #3A6B8C;
+  --accent-strong: #17405B;
+  --accent-ink: #F8F6EE;
+  --accent-soft: #E7E3D3;
+  --accent-line: #C9C3AE;
+  --ok: #3C6B4A;
+  --ok-soft: #E6EFE6;
+  --warn: #A8641E;
+  --warn-soft: #F5E9D8;
+  --bad: #C1352C;
+  --bad-soft: #F6E3DF;
+  --error: #C1352C;
+  --signal: #E4EF00;
+  --signal-ink: #0A0A0A;
+  --radius: 0px;
+  --radius-sm: 0px;
+  --radius-lg: 0px;
+  --shadow: none;
+  --shadow-sm: none;
+  --entry-ui-accent: #1D4E6F;
+  --entry-ui-selected: #E4EF00;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0A1119;
+  --surface: #0B141C;
+  --surface-2: #0E1A24;
+  --surface-3: #122230;
+  --ink: #E7EDF3;
+  --ink-2: #B6C4D0;
+  --muted: #6C8092;
+  --faint: #445465;
+  --line: rgba(150, 195, 230, .14);
+  --line-strong: rgba(150, 195, 230, .28);
+  --accent: #3E9BD6;
+  --accent-2: #7FB9DD;
+  --accent-strong: #2E7FB2;
+  --accent-ink: #05090E;
+  --accent-soft: #0F2233;
+  --accent-line: #1C4A6B;
+  --ok: #5FB98A;
+  --ok-soft: #0E2A25;
+  --warn: #D9A05B;
+  --warn-soft: #2A2110;
+  --bad: #D9534F;
+  --bad-soft: #2A1218;
+  --error: #FB7185;
+  --signal: #3E9BD6;
+  --signal-ink: #05090E;
+  --entry-ui-accent: #3E9BD6;
+  --entry-ui-selected: #3E9BD6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0A1119;
+    --surface: #0B141C;
+    --surface-2: #0E1A24;
+    --surface-3: #122230;
+    --ink: #E7EDF3;
+    --ink-2: #B6C4D0;
+    --muted: #6C8092;
+    --faint: #445465;
+    --line: rgba(150, 195, 230, .14);
+    --line-strong: rgba(150, 195, 230, .28);
+    --accent: #3E9BD6;
+    --accent-2: #7FB9DD;
+    --accent-strong: #2E7FB2;
+    --accent-ink: #05090E;
+    --accent-soft: #0F2233;
+    --accent-line: #1C4A6B;
+    --ok: #5FB98A;
+    --ok-soft: #0E2A25;
+    --warn: #D9A05B;
+    --warn-soft: #2A2110;
+    --bad: #D9534F;
+    --bad-soft: #2A1218;
+    --error: #FB7185;
+    --signal: #3E9BD6;
+    --signal-ink: #05090E;
+    --entry-ui-accent: #3E9BD6;
+    --entry-ui-selected: #3E9BD6;
+  }
+}
+
+/* ---------- 字体与形状：与 workbench 皮肤对齐 ---------- */
+html[data-entry-ui], html[data-entry-ui] body{
+  font-family:"MiSans","PingFang SC","Noto Sans SC",-apple-system,"Segoe UI",sans-serif;
+}
+html[data-entry-ui] h1, html[data-entry-ui] h2, html[data-entry-ui] h3,
+html[data-entry-ui] h4, html[data-entry-ui] button,
+html[data-entry-ui] input, html[data-entry-ui] select, html[data-entry-ui] textarea{
+  font-family:inherit;
+}
+html[data-entry-ui="login"] .login-card,
+html[data-entry-ui="login"] .login-card input,
+html[data-entry-ui="login"] .login-card button,
+html[data-entry-ui="login"] .mark{border-radius:0}
+/* ---------- 形状收口：二级页与登录页去掉圆角/阴影 ---------- */
+html[data-entry-ui] body{font-family:"MiSans","PingFang SC","Noto Sans SC",-apple-system,"Segoe UI",sans-serif!important}
+html[data-entry-ui] :is(.card,.panel,.surface,.box,.notice,.search,.searchbox,.input,button,input,select,textarea,table,.nav,.tab,.pill,.chip,.badge,.entry-services,.entry-services a,.modal,.toast,.login-card,.mark){border-radius:0!important;box-shadow:none!important}
+html[data-entry-ui] :is(.card,.panel,.surface,.box,.notice,.searchbox){border-color:var(--line-strong,var(--line))!important}
+/* 页面底色与文字色统一（覆盖二级页自带的浅灰底） */
+html[data-entry-ui] body{background:var(--bg)!important;color:var(--ink)!important}
+
+/* ---------- 登录页形状收口（2026-12-09 · 与 workbench 皮肤同一套几何） ---------- */
+/* 色板已统一，剩下的只有形状：渐变徽标、渐变主按钮、蓝色焦点光晕、圆角错误条。 */
+html[data-entry-ui="login"] body{background-image:none!important}
+
+html[data-entry-ui="login"] .login-card{
+  box-shadow:none!important;border:1px solid var(--line-strong);
+}
+html[data-entry-ui="login"] .login-card::before{
+  inset:0 0 auto 0;height:3px;background:var(--ink);opacity:1;
+}
+
+html[data-entry-ui="login"] .mark{
+  background:var(--ink);background-image:none;color:var(--bg);
+  border:0;box-shadow:none;font-family:"DejaVu Sans",sans-serif;
+}
+html[data-entry-ui="login"] .mini-mark{
+  background:var(--surface-2);background-image:none;color:var(--ink);
+  border:1px solid var(--line);
+}
+
+html[data-entry-ui="login"] .submit{
+  background:var(--ink);background-image:none;color:var(--bg);
+  box-shadow:none!important;font-weight:600;letter-spacing:.04em;
+}
+html[data-entry-ui="login"] .submit:hover{background:var(--signal);color:var(--signal-ink);filter:none}
+html[data-entry-ui="login"] .submit:active{transform:none}
+html[data-entry-ui="login"][data-entry-theme="dark"] .submit{
+  background:var(--accent);color:var(--accent-ink);
+}
+html[data-entry-ui="login"][data-entry-theme="dark"] .submit:hover{
+  background:var(--signal);color:var(--signal-ink);
+}
+
+html[data-entry-ui="login"] input:focus{border-color:var(--ink);box-shadow:none}
+html[data-entry-ui="login"] .error{
+  border:1px solid color-mix(in srgb,var(--error) 32%,transparent);
+  background:var(--surface);
+}
+html[data-entry-ui="login"] .toggle{color:var(--muted)}
+html[data-entry-ui="login"] .toggle:hover{background:var(--surface-2);color:var(--ink)}
+html[data-entry-ui="login"] .points li::before{
+  width:5px;height:5px;border-radius:0;background:var(--ink);opacity:1;
+}
+
+/* 键盘焦点：与主站同一圈深色描边 */
+html[data-entry-ui="login"] a:focus-visible,
+html[data-entry-ui="login"] button:focus-visible{
+  outline:2px solid var(--ink);outline-offset:2px;
+}

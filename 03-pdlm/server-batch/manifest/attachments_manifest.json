@@ -1,0 +1,3215 @@
+[
+  {
+    "item_id": "ATT-0001",
+    "title": "耀夜（详细）我的全部发言整理.md",
+    "source_status": "ok",
+    "chunks": 349,
+    "text_chars": 8016,
+    "prompt_chars": 8818,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0002",
+    "title": "耀夜我的全部发言整理.md",
+    "source_status": "ok",
+    "chunks": 159,
+    "text_chars": 8016,
+    "prompt_chars": 8806,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0003",
+    "title": "Specialbuilding_近现代历史与国际关系_V0.8.md",
+    "source_status": "ok",
+    "chunks": 29,
+    "text_chars": 8016,
+    "prompt_chars": 8869,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0004",
+    "title": "Specialbuilding_世界观国家与地理设定_V0.7 (1).md",
+    "source_status": "ok",
+    "chunks": 17,
+    "text_chars": 8016,
+    "prompt_chars": 8881,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0005",
+    "title": "阿瓦隆帝国与耀夜·阿瓦隆 · 完整设定概述.docx",
+    "source_status": "ok",
+    "chunks": 9,
+    "text_chars": 5738,
+    "prompt_chars": 6567,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0006",
+    "title": "阿瓦隆帝国与耀夜·阿瓦隆 · 完整设定概述.docx",
+    "source_status": "ok",
+    "chunks": 9,
+    "text_chars": 5738,
+    "prompt_chars": 6567,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0007",
+    "title": "阿瓦隆帝国联合工业集团（A.E.U.I）完整设定.docx",
+    "source_status": "ok",
+    "chunks": 9,
+    "text_chars": 5540,
+    "prompt_chars": 6378,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0008",
+    "title": "阿瓦隆帝国联合工业集团（A.E.U.I）完整设定.docx",
+    "source_status": "ok",
+    "chunks": 9,
+    "text_chars": 5540,
+    "prompt_chars": 6378,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0009",
+    "title": "他写下的_改稿排版(1).pdf",
+    "source_status": "ok",
+    "chunks": 54,
+    "text_chars": 8016,
+    "prompt_chars": 8815,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0010",
+    "title": "他写下的_重新排版.docx",
+    "source_status": "ok",
+    "chunks": 43,
+    "text_chars": 8016,
+    "prompt_chars": 8809,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0011",
+    "title": "他写下的_重新排版.docx",
+    "source_status": "ok",
+    "chunks": 43,
+    "text_chars": 8016,
+    "prompt_chars": 8809,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0012",
+    "title": "臭鼬工厂回忆录 (本杰明·罗伯特·里奇) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "source_status": "ok_ocr",
+    "chunks": 426,
+    "text_chars": 8016,
+    "prompt_chars": 8941,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0013",
+    "title": "Skunk Works A Personal Memoir of My Years at Lockheed (Ben R. Rich, Leo Janos) (z-library.sk, 1lib.sk, z-lib.sk).epub",
+    "source_status": "ok",
+    "chunks": 387,
+    "text_chars": 8016,
+    "prompt_chars": 9118,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0014",
+    "title": "明日方舟：但爱是真的 - 且游.txt",
+    "source_status": "ok",
+    "chunks": 357,
+    "text_chars": 8016,
+    "prompt_chars": 8824,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0015",
+    "title": "同人.pdf",
+    "source_status": "ok",
+    "chunks": 29,
+    "text_chars": 8016,
+    "prompt_chars": 8785,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0016",
+    "title": "同人.pdf",
+    "source_status": "ok",
+    "chunks": 29,
+    "text_chars": 8016,
+    "prompt_chars": 8785,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0017",
+    "title": "同人.pdf",
+    "source_status": "ok",
+    "chunks": 29,
+    "text_chars": 8016,
+    "prompt_chars": 8785,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0018",
+    "title": "粘贴的文本 (1).txt",
+    "source_status": "ok",
+    "chunks": 315,
+    "text_chars": 8016,
+    "prompt_chars": 8806,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0019",
+    "title": "sms-20261123203943.xml",
+    "source_status": "ok",
+    "chunks": 251,
+    "text_chars": 8016,
+    "prompt_chars": 8833,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0020",
+    "title": "sms.xsl",
+    "source_status": "ok",
+    "chunks": 5,
+    "text_chars": 3299,
+    "prompt_chars": 4071,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0034",
+    "title": "1000037544.png",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 301,
+    "prompt_chars": 1094,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0035",
+    "title": "256d1094-32eb-4eed-aaad-1821a5680c3a197441657244257162.png",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 629,
+    "prompt_chars": 1554,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0036",
+    "title": "1000032148.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 3,
+    "text_chars": 1531,
+    "prompt_chars": 2324,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0037",
+    "title": "1793972603891.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 217,
+    "prompt_chars": 1019,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0038",
+    "title": "IMG20260917195007.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1008,
+    "prompt_chars": 1822,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0039",
+    "title": "1793972604005.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 217,
+    "prompt_chars": 1019,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0040",
+    "title": "1793972603952.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 284,
+    "prompt_chars": 1086,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0041",
+    "title": "1793972604110.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 256,
+    "prompt_chars": 1058,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0042",
+    "title": "1793972604061.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 232,
+    "prompt_chars": 1034,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0043",
+    "title": "1000036557.png",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 617,
+    "prompt_chars": 1410,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0044",
+    "title": "1000036557.png",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 617,
+    "prompt_chars": 1410,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0045",
+    "title": "IMG_0164.JPG",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 517,
+    "prompt_chars": 1304,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0046",
+    "title": "1793972604170.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 337,
+    "prompt_chars": 1139,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0047",
+    "title": "1793972604225.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 255,
+    "prompt_chars": 1057,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0048",
+    "title": "Screenshot_2026-10-20-14-28-05-38_b783bf344239542886fee7b48fa4b892.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 303,
+    "prompt_chars": 1264,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0049",
+    "title": "1793972603834.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 224,
+    "prompt_chars": 1026,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0050",
+    "title": "1000033624.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 204,
+    "prompt_chars": 997,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0051",
+    "title": "IMG_0115-1.JPG",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 390,
+    "prompt_chars": 1183,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0052",
+    "title": "Screenshot_2026-10-20-14-28-03-04_b783bf344239542886fee7b48fa4b892.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 294,
+    "prompt_chars": 1255,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0053",
+    "title": "1000032190.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 202,
+    "prompt_chars": 995,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0054",
+    "title": "1000036684.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 329,
+    "prompt_chars": 1122,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0055",
+    "title": "image-1792666581978.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 964,
+    "prompt_chars": 1784,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0056",
+    "title": "1793972603779.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 254,
+    "prompt_chars": 1056,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0057",
+    "title": "IMG20251112165316.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 3,
+    "text_chars": 1744,
+    "prompt_chars": 2558,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0058",
+    "title": "image-1792918130058.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1152,
+    "prompt_chars": 1972,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0059",
+    "title": "IMG_0116.JPG",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 225,
+    "prompt_chars": 1012,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0060",
+    "title": "1000036201.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 3,
+    "text_chars": 1912,
+    "prompt_chars": 2705,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0061",
+    "title": "1000036664.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 184,
+    "prompt_chars": 977,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0062",
+    "title": "1000032164.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 886,
+    "prompt_chars": 1679,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0063",
+    "title": "1000038042.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1082,
+    "prompt_chars": 1875,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0064",
+    "title": "1000032165.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 919,
+    "prompt_chars": 1712,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0065",
+    "title": "image-1792919790683.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1294,
+    "prompt_chars": 2114,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0066",
+    "title": "image-1792919801153.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1280,
+    "prompt_chars": 2100,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0067",
+    "title": "image-1794849914111.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 325,
+    "prompt_chars": 1145,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0068",
+    "title": "IMG20251112165309.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 994,
+    "prompt_chars": 1808,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0069",
+    "title": "1000032203.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 156,
+    "prompt_chars": 949,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0070",
+    "title": "image-1793211573969.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 5,
+    "text_chars": 3230,
+    "prompt_chars": 4050,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0071",
+    "title": "1000032163.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 847,
+    "prompt_chars": 1640,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0072",
+    "title": "5079.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 196,
+    "prompt_chars": 971,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0073",
+    "title": "1000032189.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 235,
+    "prompt_chars": 1028,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0074",
+    "title": "image-1792666431844.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 534,
+    "prompt_chars": 1354,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0075",
+    "title": "image-1793515448099.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1032,
+    "prompt_chars": 1852,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0076",
+    "title": "5078.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 150,
+    "prompt_chars": 925,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0077",
+    "title": "1000038040.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1263,
+    "prompt_chars": 2056,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0078",
+    "title": "image-1792666493055.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 495,
+    "prompt_chars": 1315,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0079",
+    "title": "1000036659.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 576,
+    "prompt_chars": 1369,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0080",
+    "title": "1000036658.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 642,
+    "prompt_chars": 1435,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0081",
+    "title": "image-1792666484649.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 465,
+    "prompt_chars": 1285,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0082",
+    "title": "1000036665.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 156,
+    "prompt_chars": 949,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0083",
+    "title": "1000038041.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 3,
+    "text_chars": 1622,
+    "prompt_chars": 2415,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0084",
+    "title": "1000032191.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 202,
+    "prompt_chars": 995,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0085",
+    "title": "1000032194.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 198,
+    "prompt_chars": 991,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0086",
+    "title": "5080.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 195,
+    "prompt_chars": 970,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0087",
+    "title": "1000006618.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 607,
+    "prompt_chars": 1400,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0088",
+    "title": "1000038045.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 454,
+    "prompt_chars": 1247,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0089",
+    "title": "IMG20251112165328.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 690,
+    "prompt_chars": 1504,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0090",
+    "title": "image-1794526654478.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 425,
+    "prompt_chars": 1245,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0091",
+    "title": "image-1792985953923.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 291,
+    "prompt_chars": 1111,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0092",
+    "title": "1000038044.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 869,
+    "prompt_chars": 1662,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0093",
+    "title": "image-1793517246199.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 515,
+    "prompt_chars": 1335,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0094",
+    "title": "1000038043.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1310,
+    "prompt_chars": 2103,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0095",
+    "title": "image-1793210773189.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1200,
+    "prompt_chars": 2020,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0096",
+    "title": "image-1793075915575.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 252,
+    "prompt_chars": 1072,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0097",
+    "title": "image-1792985139108.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1251,
+    "prompt_chars": 2071,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0098",
+    "title": "image-1795846019648.webp",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 932,
+    "prompt_chars": 1755,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0099",
+    "title": "IMG20251112165334.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 460,
+    "prompt_chars": 1274,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0100",
+    "title": "image-1794375994520.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 165,
+    "prompt_chars": 985,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0101",
+    "title": "image-1794849863227.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 386,
+    "prompt_chars": 1206,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0102",
+    "title": "image-1794375989179.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 195,
+    "prompt_chars": 1015,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0103",
+    "title": "IMG20251112165341.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 450,
+    "prompt_chars": 1264,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0104",
+    "title": "1000037001.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 156,
+    "prompt_chars": 949,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0105",
+    "title": "1000037621.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 622,
+    "prompt_chars": 1415,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0106",
+    "title": "1795366263567.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 308,
+    "prompt_chars": 1110,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0107",
+    "title": "1000036556.png",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 425,
+    "prompt_chars": 1218,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0108",
+    "title": "1000036556.png",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 425,
+    "prompt_chars": 1218,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0109",
+    "title": "image-1792734549625.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 165,
+    "prompt_chars": 985,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0110",
+    "title": "image-1794502932223.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 451,
+    "prompt_chars": 1271,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0111",
+    "title": "1000032193.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 217,
+    "prompt_chars": 1010,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0112",
+    "title": "image-1794376006898.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 165,
+    "prompt_chars": 985,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0113",
+    "title": "1000036771.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 836,
+    "prompt_chars": 1629,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0114",
+    "title": "image-1794376011359.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 165,
+    "prompt_chars": 985,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0115",
+    "title": "image-1793172167016.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1121,
+    "prompt_chars": 1941,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0116",
+    "title": "1000037300.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 286,
+    "prompt_chars": 1079,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0117",
+    "title": "1793075924246.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 265,
+    "prompt_chars": 1067,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0118",
+    "title": "1795366263492.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 333,
+    "prompt_chars": 1135,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0119",
+    "title": "image-1794375999954.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 165,
+    "prompt_chars": 985,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0120",
+    "title": "1000006043.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 221,
+    "prompt_chars": 1014,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0121",
+    "title": "1000006042.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 211,
+    "prompt_chars": 1004,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0122",
+    "title": "1000006114.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 288,
+    "prompt_chars": 1081,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0123",
+    "title": "1795366263648.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 299,
+    "prompt_chars": 1101,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0124",
+    "title": "1000037624.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1026,
+    "prompt_chars": 1819,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0125",
+    "title": "1000035938.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 4,
+    "text_chars": 2331,
+    "prompt_chars": 3124,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0126",
+    "title": "1000037299.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 296,
+    "prompt_chars": 1089,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0127",
+    "title": "1795366332778.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 325,
+    "prompt_chars": 1127,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0128",
+    "title": "1795366263782.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 325,
+    "prompt_chars": 1127,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0129",
+    "title": "1000006113.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 287,
+    "prompt_chars": 1080,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0130",
+    "title": "1795366263984.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 222,
+    "prompt_chars": 1024,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0131",
+    "title": "1795366332713.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 222,
+    "prompt_chars": 1024,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0132",
+    "title": "image-1795366079707.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 228,
+    "prompt_chars": 1048,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0133",
+    "title": "1795366263845.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 338,
+    "prompt_chars": 1140,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0134",
+    "title": "1795366332825.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 338,
+    "prompt_chars": 1140,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0135",
+    "title": "1795366263716.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 301,
+    "prompt_chars": 1103,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0136",
+    "title": "image-1795366061552.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 191,
+    "prompt_chars": 1011,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0137",
+    "title": "1795366332624.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 185,
+    "prompt_chars": 987,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0138",
+    "title": "image-1793521342032.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 429,
+    "prompt_chars": 1249,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0139",
+    "title": "1000035942.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 4,
+    "text_chars": 2739,
+    "prompt_chars": 3532,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0140",
+    "title": "1000038123.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 155,
+    "prompt_chars": 948,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0141",
+    "title": "1000037620.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 690,
+    "prompt_chars": 1483,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0142",
+    "title": "1795366332566.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 198,
+    "prompt_chars": 1000,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0143",
+    "title": "image-1795366049061.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 204,
+    "prompt_chars": 1024,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0144",
+    "title": "1000036683.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 511,
+    "prompt_chars": 1304,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0145",
+    "title": "1000036683.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 511,
+    "prompt_chars": 1304,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0146",
+    "title": "image-1795366067429.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 197,
+    "prompt_chars": 1017,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0147",
+    "title": "1795366332655.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 191,
+    "prompt_chars": 993,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0148",
+    "title": "1795366332745.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 247,
+    "prompt_chars": 1049,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0149",
+    "title": "image-1795366222042.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 253,
+    "prompt_chars": 1073,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0150",
+    "title": "1795366263908.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 247,
+    "prompt_chars": 1049,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0151",
+    "title": "1795341092017.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 683,
+    "prompt_chars": 1485,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0152",
+    "title": "1795341091869.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 3,
+    "text_chars": 1659,
+    "prompt_chars": 2461,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0153",
+    "title": "1795366332682.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 200,
+    "prompt_chars": 1002,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0154",
+    "title": "image-1795366074026.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 206,
+    "prompt_chars": 1026,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0155",
+    "title": "1795366332532.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 209,
+    "prompt_chars": 1011,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0156",
+    "title": "image-1795366040864.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 215,
+    "prompt_chars": 1035,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0157",
+    "title": "image-1795428937518.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 581,
+    "prompt_chars": 1401,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0158",
+    "title": "1000006115.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 288,
+    "prompt_chars": 1081,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0159",
+    "title": "1795366332595.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 184,
+    "prompt_chars": 986,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0160",
+    "title": "image-1795366055669.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 190,
+    "prompt_chars": 1010,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0161",
+    "title": "image-1792984962443.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 437,
+    "prompt_chars": 1257,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0162",
+    "title": "1000035939.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 4,
+    "text_chars": 2227,
+    "prompt_chars": 3020,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0163",
+    "title": "image-1792985085459.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 486,
+    "prompt_chars": 1306,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0164",
+    "title": "1000037929.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 513,
+    "prompt_chars": 1306,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0165",
+    "title": "1000038130.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 155,
+    "prompt_chars": 948,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0166",
+    "title": "1000036641.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 392,
+    "prompt_chars": 1185,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0167",
+    "title": "image-1795055142906.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1230,
+    "prompt_chars": 2050,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0168",
+    "title": "image-1795366085605.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 250,
+    "prompt_chars": 1070,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0169",
+    "title": "1795366263947.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 244,
+    "prompt_chars": 1046,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0170",
+    "title": "5604.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1282,
+    "prompt_chars": 2057,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0171",
+    "title": "1795341091812.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 643,
+    "prompt_chars": 1445,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0172",
+    "title": "1000038133.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 155,
+    "prompt_chars": 948,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0173",
+    "title": "image-1793557632680.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 315,
+    "prompt_chars": 1135,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0174",
+    "title": "1795341091917.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1314,
+    "prompt_chars": 2116,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0175",
+    "title": "1000036202.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 494,
+    "prompt_chars": 1287,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0176",
+    "title": "5605.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1174,
+    "prompt_chars": 1949,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0177",
+    "title": "1795341091971.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1143,
+    "prompt_chars": 1945,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0178",
+    "title": "1000038138.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 155,
+    "prompt_chars": 948,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0179",
+    "title": "image-1793557643168.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 165,
+    "prompt_chars": 985,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0180",
+    "title": "1000035941.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 4,
+    "text_chars": 2290,
+    "prompt_chars": 3083,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0181",
+    "title": "1000006325.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 414,
+    "prompt_chars": 1207,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0182",
+    "title": "1000006325.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 414,
+    "prompt_chars": 1207,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0183",
+    "title": "1795341092065.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 942,
+    "prompt_chars": 1744,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0184",
+    "title": "image-1795486367508.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 634,
+    "prompt_chars": 1454,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0185",
+    "title": "1000036772.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 932,
+    "prompt_chars": 1725,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0186",
+    "title": "1000006324.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 409,
+    "prompt_chars": 1202,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0187",
+    "title": "1000006324.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 409,
+    "prompt_chars": 1202,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0188",
+    "title": "image-1795709526650.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1111,
+    "prompt_chars": 1931,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0189",
+    "title": "1000038121.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 156,
+    "prompt_chars": 949,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0190",
+    "title": "1000038121.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 156,
+    "prompt_chars": 949,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0191",
+    "title": "1000037623.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 861,
+    "prompt_chars": 1654,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0192",
+    "title": "image-1795403761875.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 449,
+    "prompt_chars": 1269,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0193",
+    "title": "1000035940.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 3,
+    "text_chars": 1661,
+    "prompt_chars": 2454,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0194",
+    "title": "1000035943.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 578,
+    "prompt_chars": 1371,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0195",
+    "title": "1793897044230.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 433,
+    "prompt_chars": 1235,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0196",
+    "title": "image-1795783734666.webp",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1304,
+    "prompt_chars": 2127,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0197",
+    "title": "1000036640.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 347,
+    "prompt_chars": 1140,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0198",
+    "title": "1000038128.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 155,
+    "prompt_chars": 948,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0199",
+    "title": "1000036203.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 436,
+    "prompt_chars": 1229,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0200",
+    "title": "image-1793521207914.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 318,
+    "prompt_chars": 1138,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0201",
+    "title": "image-1795616635603.webp",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 916,
+    "prompt_chars": 1739,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0202",
+    "title": "IMG20251112165322.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 361,
+    "prompt_chars": 1175,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0203",
+    "title": "5606.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1123,
+    "prompt_chars": 1898,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0204",
+    "title": "1000037622.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 637,
+    "prompt_chars": 1430,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0205",
+    "title": "1000035920.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 457,
+    "prompt_chars": 1250,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0206",
+    "title": "1000038127.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 156,
+    "prompt_chars": 949,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0207",
+    "title": "1000032105.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 485,
+    "prompt_chars": 1278,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0208",
+    "title": "1000038136.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 155,
+    "prompt_chars": 948,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0209",
+    "title": "1000036660.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 404,
+    "prompt_chars": 1197,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0210",
+    "title": "image-1795055152064.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 584,
+    "prompt_chars": 1404,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0211",
+    "title": "image-1795616644903.webp",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 606,
+    "prompt_chars": 1429,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0212",
+    "title": "1795341092116.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 399,
+    "prompt_chars": 1201,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0213",
+    "title": "1000035971.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 225,
+    "prompt_chars": 1018,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0214",
+    "title": "1000036661.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 423,
+    "prompt_chars": 1216,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0215",
+    "title": "1000032107.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 479,
+    "prompt_chars": 1272,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0216",
+    "title": "5603.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 841,
+    "prompt_chars": 1616,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0217",
+    "title": "1000038129.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 155,
+    "prompt_chars": 948,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0218",
+    "title": "1000035968.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 499,
+    "prompt_chars": 1292,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0219",
+    "title": "image-1795745880976.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 523,
+    "prompt_chars": 1343,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0220",
+    "title": "1000036630.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 280,
+    "prompt_chars": 1073,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0221",
+    "title": "1000032111.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 460,
+    "prompt_chars": 1253,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0222",
+    "title": "Screenshot_2025-10-16-11-37-50-186_mark.via.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 405,
+    "prompt_chars": 1297,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0223",
+    "title": "1000037615.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 932,
+    "prompt_chars": 1725,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0224",
+    "title": "1000038137.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 155,
+    "prompt_chars": 948,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0225",
+    "title": "1000032109.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 436,
+    "prompt_chars": 1229,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0226",
+    "title": "1000036183.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 505,
+    "prompt_chars": 1298,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0227",
+    "title": "image-1795055163526.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 846,
+    "prompt_chars": 1666,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0228",
+    "title": "1000038132.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 155,
+    "prompt_chars": 948,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0229",
+    "title": "1000032110.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 447,
+    "prompt_chars": 1240,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0230",
+    "title": "1000036805.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 393,
+    "prompt_chars": 1186,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0231",
+    "title": "image-1795617954210.webp",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 633,
+    "prompt_chars": 1456,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0232",
+    "title": "image-1795745876270.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 358,
+    "prompt_chars": 1178,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0233",
+    "title": "1000036624.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 824,
+    "prompt_chars": 1617,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0234",
+    "title": "1000032108.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 413,
+    "prompt_chars": 1206,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0235",
+    "title": "1000032104.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 425,
+    "prompt_chars": 1218,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0236",
+    "title": "1000032106.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 413,
+    "prompt_chars": 1206,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0237",
+    "title": "1000035945.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 374,
+    "prompt_chars": 1167,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0238",
+    "title": "1000037582.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 156,
+    "prompt_chars": 949,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0239",
+    "title": "1000038122.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 155,
+    "prompt_chars": 948,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0240",
+    "title": "1000038122.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 155,
+    "prompt_chars": 948,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0241",
+    "title": "1000035949.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 316,
+    "prompt_chars": 1109,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0242",
+    "title": "1000006525.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 329,
+    "prompt_chars": 1122,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0243",
+    "title": "1000038124.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 155,
+    "prompt_chars": 948,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0244",
+    "title": "1000038131.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 155,
+    "prompt_chars": 948,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0245",
+    "title": "1000035903.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 952,
+    "prompt_chars": 1745,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0246",
+    "title": "1000037000.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 155,
+    "prompt_chars": 948,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0247",
+    "title": "1000038126.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 154,
+    "prompt_chars": 947,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0248",
+    "title": "1000036129.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 286,
+    "prompt_chars": 1079,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0249",
+    "title": "1000038125.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 155,
+    "prompt_chars": 948,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0250",
+    "title": "5245.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 163,
+    "prompt_chars": 938,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0251",
+    "title": "1000006108.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 310,
+    "prompt_chars": 1103,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0252",
+    "title": "1000038134.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 155,
+    "prompt_chars": 948,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0253",
+    "title": "1000035922.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1098,
+    "prompt_chars": 1891,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0254",
+    "title": "image-1795616628939.webp",
+    "source_status": "ok_ocr",
+    "chunks": 2,
+    "text_chars": 1065,
+    "prompt_chars": 1888,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0255",
+    "title": "1000035921.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 379,
+    "prompt_chars": 1172,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0256",
+    "title": "1000035921.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 379,
+    "prompt_chars": 1172,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0257",
+    "title": "Screenshot_2026-10-22-15-12-24-42.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 178,
+    "prompt_chars": 1040,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0258",
+    "title": "1000035937.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 155,
+    "prompt_chars": 948,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0259",
+    "title": "1000036623.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 163,
+    "prompt_chars": 956,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0260",
+    "title": "1000035946.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 278,
+    "prompt_chars": 1071,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0261",
+    "title": "1000037668.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 356,
+    "prompt_chars": 1149,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0262",
+    "title": "1000035947.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 291,
+    "prompt_chars": 1084,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0263",
+    "title": "1000037580.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 177,
+    "prompt_chars": 970,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0264",
+    "title": "1000006842.webp",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 574,
+    "prompt_chars": 1370,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0265",
+    "title": "1000036582.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 258,
+    "prompt_chars": 1051,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0266",
+    "title": "1000006652.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 157,
+    "prompt_chars": 950,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0267",
+    "title": "1000006841.webp",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 505,
+    "prompt_chars": 1301,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0268",
+    "title": "1000036583.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 265,
+    "prompt_chars": 1058,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0269",
+    "title": "1000006527.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 287,
+    "prompt_chars": 1080,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0270",
+    "title": "1000006627.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 221,
+    "prompt_chars": 1014,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0271",
+    "title": "1000037650.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 487,
+    "prompt_chars": 1280,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0272",
+    "title": "1000006350.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 269,
+    "prompt_chars": 1062,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0273",
+    "title": "1000006353.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 289,
+    "prompt_chars": 1082,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0274",
+    "title": "1000006353.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 289,
+    "prompt_chars": 1082,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0275",
+    "title": "1000006352.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 250,
+    "prompt_chars": 1043,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0276",
+    "title": "1000037761.heif",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 156,
+    "prompt_chars": 952,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0277",
+    "title": "1000006528.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 273,
+    "prompt_chars": 1066,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0278",
+    "title": "1000035944.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 207,
+    "prompt_chars": 1000,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0279",
+    "title": "1000035948.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 209,
+    "prompt_chars": 1002,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0280",
+    "title": "1000006351.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 261,
+    "prompt_chars": 1054,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0281",
+    "title": "image-1795664108248.webp",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 321,
+    "prompt_chars": 1144,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0282",
+    "title": "1000006713.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 295,
+    "prompt_chars": 1088,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0283",
+    "title": "1000006677.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 242,
+    "prompt_chars": 1035,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0284",
+    "title": "Screenshot_2026-10-22-01-04-36-91.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 177,
+    "prompt_chars": 1039,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0285",
+    "title": "1000035924.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 154,
+    "prompt_chars": 947,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0286",
+    "title": "Screenshot_2026-10-22-01-02-43-09.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 177,
+    "prompt_chars": 1039,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0287",
+    "title": "1000035923.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 154,
+    "prompt_chars": 947,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0288",
+    "title": "1000035925.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 151,
+    "prompt_chars": 944,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0289",
+    "title": "Screenshot_2026-10-22-01-06-39-87.jpg",
+    "source_status": "ok_ocr",
+    "chunks": 1,
+    "text_chars": 174,
+    "prompt_chars": 1036,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0290",
+    "title": "Endfield.pptx",
+    "source_status": "ok",
+    "chunks": 3,
+    "text_chars": 1633,
+    "prompt_chars": 2423,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0291",
+    "title": "Skunk_Works_B_V10_16x9_宽屏版.pptx",
+    "source_status": "ok",
+    "chunks": 6,
+    "text_chars": 3359,
+    "prompt_chars": 4203,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0292",
+    "title": "Skunk_Works_B_V10_4x3_报告厅版.pptx",
+    "source_status": "ok",
+    "chunks": 6,
+    "text_chars": 3359,
+    "prompt_chars": 4203,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0293",
+    "title": "Skunk_Works_B_V9_文本优化版.pptx",
+    "source_status": "ok",
+    "chunks": 6,
+    "text_chars": 3832,
+    "prompt_chars": 4664,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0294",
+    "title": "Skunk_Works_B_V9_文本优化版.pptx",
+    "source_status": "ok",
+    "chunks": 6,
+    "text_chars": 3832,
+    "prompt_chars": 4664,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0295",
+    "title": "Skunk_Works_B_V9_文本优化版.pptx",
+    "source_status": "ok",
+    "chunks": 6,
+    "text_chars": 3832,
+    "prompt_chars": 4664,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0298",
+    "title": "Switch部署综合总报告.md",
+    "source_status": "ok",
+    "chunks": 40,
+    "text_chars": 8016,
+    "prompt_chars": 8815,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0299",
+    "title": "25-PH-7a备份链变更实施方案.md",
+    "source_status": "ok",
+    "chunks": 37,
+    "text_chars": 8016,
+    "prompt_chars": 8827,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0300",
+    "title": "33-第三阶段实施总结.md",
+    "source_status": "ok",
+    "chunks": 27,
+    "text_chars": 8016,
+    "prompt_chars": 8809,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0301",
+    "title": "20-总体设计评审报告.md",
+    "source_status": "ok",
+    "chunks": 19,
+    "text_chars": 8016,
+    "prompt_chars": 8809,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0302",
+    "title": "19-系统运行与维护规范.md",
+    "source_status": "ok",
+    "chunks": 24,
+    "text_chars": 8016,
+    "prompt_chars": 8812,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0303",
+    "title": "16-架构决策记录.md",
+    "source_status": "ok",
+    "chunks": 15,
+    "text_chars": 8016,
+    "prompt_chars": 8803,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0304",
+    "title": "14-可靠性与FMEA分析.md",
+    "source_status": "ok",
+    "chunks": 15,
+    "text_chars": 8016,
+    "prompt_chars": 8815,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0305",
+    "title": "17-需求追踪与验证矩阵.md",
+    "source_status": "ok",
+    "chunks": 17,
+    "text_chars": 8016,
+    "prompt_chars": 8812,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0306",
+    "title": "28-PH-0及PH-7a授权范围清单.md",
+    "source_status": "ok",
+    "chunks": 17,
+    "text_chars": 8016,
+    "prompt_chars": 8833,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0307",
+    "title": "26-PH-7a风险与回滚计划.md",
+    "source_status": "ok",
+    "chunks": 18,
+    "text_chars": 8016,
+    "prompt_chars": 8821,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0308",
+    "title": "32-界面与架构整合方案.md",
+    "source_status": "ok",
+    "chunks": 16,
+    "text_chars": 8016,
+    "prompt_chars": 8812,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0309",
+    "title": "18-系统工程实施路线图.md",
+    "source_status": "ok",
+    "chunks": 13,
+    "text_chars": 7909,
+    "prompt_chars": 8705,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0310",
+    "title": "21-Gate-PRE1-只读预检报告.md",
+    "source_status": "ok",
+    "chunks": 17,
+    "text_chars": 8016,
+    "prompt_chars": 8833,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0311",
+    "title": "30-PH-0基线固化记录.md",
+    "source_status": "ok",
+    "chunks": 17,
+    "text_chars": 8016,
+    "prompt_chars": 8815,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0312",
+    "title": "01-当前系统架构报告.md",
+    "source_status": "ok",
+    "chunks": 16,
+    "text_chars": 8016,
+    "prompt_chars": 8809,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0313",
+    "title": "22-文档差异报告-CR-DOC-002.md",
+    "source_status": "ok",
+    "chunks": 12,
+    "text_chars": 7453,
+    "prompt_chars": 8273,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0314",
+    "title": "31-第三阶段产品开发实施方案.md",
+    "source_status": "ok",
+    "chunks": 13,
+    "text_chars": 7822,
+    "prompt_chars": 8627,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0315",
+    "title": "27-PH-7a测试与验收计划.md",
+    "source_status": "ok",
+    "chunks": 12,
+    "text_chars": 7682,
+    "prompt_chars": 8487,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0316",
+    "title": "15-安全威胁模型与防护方案.md",
+    "source_status": "ok",
+    "chunks": 12,
+    "text_chars": 7518,
+    "prompt_chars": 8320,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0317",
+    "title": "02-前后端功能清单.md",
+    "source_status": "ok",
+    "chunks": 14,
+    "text_chars": 8016,
+    "prompt_chars": 8806,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0318",
+    "title": "23-SAER-1.2-总体设计评审意见.md",
+    "source_status": "ok",
+    "chunks": 10,
+    "text_chars": 5687,
+    "prompt_chars": 6507,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0319",
+    "title": "24-PH-1设计冻结检查报告.md",
+    "source_status": "ok",
+    "chunks": 11,
+    "text_chars": 6044,
+    "prompt_chars": 6849,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0320",
+    "title": "04-文件系统与在线阅读改造方案.md",
+    "source_status": "ok",
+    "chunks": 12,
+    "text_chars": 6882,
+    "prompt_chars": 7690,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0321",
+    "title": "03-数据库结构与复用建议.md",
+    "source_status": "ok",
+    "chunks": 12,
+    "text_chars": 6930,
+    "prompt_chars": 7729,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0322",
+    "title": "06-MVP开发任务清单.md",
+    "source_status": "ok",
+    "chunks": 9,
+    "text_chars": 5243,
+    "prompt_chars": 6039,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0323",
+    "title": "29-PH-7a实施记录.md",
+    "source_status": "ok",
+    "chunks": 10,
+    "text_chars": 5867,
+    "prompt_chars": 6663,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0324",
+    "title": "07-风险与安全检查清单.md",
+    "source_status": "ok",
+    "chunks": 9,
+    "text_chars": 5110,
+    "prompt_chars": 5906,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0325",
+    "title": "08-开发顺序与工作量估算.md",
+    "source_status": "ok",
+    "chunks": 8,
+    "text_chars": 4523,
+    "prompt_chars": 5322,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0326",
+    "title": "05-目标架构图.md",
+    "source_status": "ok",
+    "chunks": 8,
+    "text_chars": 4778,
+    "prompt_chars": 5562,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0327",
+    "title": "00-README.md",
+    "source_status": "ok",
+    "chunks": 4,
+    "text_chars": 2613,
+    "prompt_chars": 3400,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0328",
+    "title": "04-故障影响关系.mmd",
+    "source_status": "ok",
+    "chunks": 2,
+    "text_chars": 1200,
+    "prompt_chars": 1990,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0329",
+    "title": "01-系统总体架构.mmd",
+    "source_status": "ok",
+    "chunks": 3,
+    "text_chars": 1533,
+    "prompt_chars": 2323,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0330",
+    "title": "03-核心数据流.mmd",
+    "source_status": "ok",
+    "chunks": 3,
+    "text_chars": 1481,
+    "prompt_chars": 2268,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0331",
+    "title": "02-系统功能分解.mmd",
+    "source_status": "ok",
+    "chunks": 2,
+    "text_chars": 998,
+    "prompt_chars": 1788,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0332",
+    "title": "05-阶段依赖关系.mmd",
+    "source_status": "ok",
+    "chunks": 1,
+    "text_chars": 539,
+    "prompt_chars": 1329,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0333",
+    "title": "friend_我想食三文鱼_3237656155_20261109_213327974.json",
+    "source_status": "ok",
+    "chunks": 421,
+    "text_chars": 8016,
+    "prompt_chars": 8911,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0334",
+    "title": "friend_沈秦颜_2996849214_20261109_213306126.json",
+    "source_status": "ok",
+    "chunks": 433,
+    "text_chars": 8016,
+    "prompt_chars": 8902,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0335",
+    "title": "friend_薇_2950147614_20261109_213349650.json",
+    "source_status": "ok",
+    "chunks": 476,
+    "text_chars": 8016,
+    "prompt_chars": 8896,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0336",
+    "title": "friend_✨_1247757250_20261109_213250320.json",
+    "source_status": "ok",
+    "chunks": 451,
+    "text_chars": 8016,
+    "prompt_chars": 8896,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0337",
+    "title": "friend_节制天下兵马_2728501829_20261109_212932622.txt",
+    "source_status": "ok",
+    "chunks": 71,
+    "text_chars": 8016,
+    "prompt_chars": 8908,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0338",
+    "title": "share_9c5ef3ac1d618021a14567ef592f84811794075057631.mp4",
+    "source_status": "skipped_type",
+    "chunks": 1,
+    "text_chars": 80,
+    "prompt_chars": 996,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0339",
+    "title": "share_643e1656b7033810023eb19443576a591794075041105.mp4",
+    "source_status": "skipped_type",
+    "chunks": 1,
+    "text_chars": 80,
+    "prompt_chars": 996,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0340",
+    "title": "share_ccbd3192f3c373902d608944b68cdfd71794075025063.mp4",
+    "source_status": "skipped_type",
+    "chunks": 1,
+    "text_chars": 80,
+    "prompt_chars": 996,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0341",
+    "title": "《俄语视听说基础教程2》听力答案.pdf",
+    "source_status": "ok",
+    "chunks": 285,
+    "text_chars": 8016,
+    "prompt_chars": 8827,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0342",
+    "title": "我的全部发言整理.docx",
+    "source_status": "ok",
+    "chunks": 193,
+    "text_chars": 8016,
+    "prompt_chars": 8806,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0343",
+    "title": "我的全部发言整理.docx",
+    "source_status": "ok",
+    "chunks": 193,
+    "text_chars": 8016,
+    "prompt_chars": 8806,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0344",
+    "title": "我的全部发言整理.docx",
+    "source_status": "ok",
+    "chunks": 193,
+    "text_chars": 8016,
+    "prompt_chars": 8806,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0345",
+    "title": "Занятие 2 Разговорная речь 2 курс.doc",
+    "source_status": "ok_partial",
+    "chunks": 14,
+    "text_chars": 8016,
+    "prompt_chars": 8878,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0346",
+    "title": "Занятие 1 разговорная речь 2 курс.docx",
+    "source_status": "ok",
+    "chunks": 15,
+    "text_chars": 8016,
+    "prompt_chars": 8881,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0347",
+    "title": "02_观后感.docx",
+    "source_status": "ok",
+    "chunks": 11,
+    "text_chars": 6487,
+    "prompt_chars": 7271,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0348",
+    "title": "02_观后感.docx",
+    "source_status": "ok",
+    "chunks": 10,
+    "text_chars": 6239,
+    "prompt_chars": 7023,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0349",
+    "title": "01_内容分类与摘要.docx",
+    "source_status": "ok",
+    "chunks": 9,
+    "text_chars": 5186,
+    "prompt_chars": 5982,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0350",
+    "title": "03_阅读时的思考与问题.docx",
+    "source_status": "ok",
+    "chunks": 7,
+    "text_chars": 4410,
+    "prompt_chars": 5212,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0351",
+    "title": "03_阅读时的思考与问题.docx",
+    "source_status": "ok",
+    "chunks": 6,
+    "text_chars": 3795,
+    "prompt_chars": 4597,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0352",
+    "title": "01_内容分类与摘要.docx",
+    "source_status": "ok",
+    "chunks": 7,
+    "text_chars": 3950,
+    "prompt_chars": 4746,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0353",
+    "title": "Занятие 1-2 промежуточній єкзамен.docx",
+    "source_status": "ok",
+    "chunks": 13,
+    "text_chars": 8016,
+    "prompt_chars": 8881,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0354",
+    "title": "臭鼬工厂回忆录_最终演讲稿.md",
+    "source_status": "ok",
+    "chunks": 9,
+    "text_chars": 5684,
+    "prompt_chars": 6483,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0355",
+    "title": "微信支付交易明细证明(20260823-20261123)_20261123201523.pdf",
+    "source_status": "ok",
+    "chunks": 59,
+    "text_chars": 8016,
+    "prompt_chars": 8911,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0356",
+    "title": "微信支付交易明细证明(20260823-20261123)_20261123201646.pdf",
+    "source_status": "ok",
+    "chunks": 15,
+    "text_chars": 8016,
+    "prompt_chars": 8911,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0357",
+    "title": "支付宝交易明细(20251021-20261020).csv",
+    "source_status": "ok",
+    "chunks": 312,
+    "text_chars": 8016,
+    "prompt_chars": 8857,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0358",
+    "title": "1143892907982549-20261029025151_202610_consumedetailbillv2.csv",
+    "source_status": "ok",
+    "chunks": 174,
+    "text_chars": 8016,
+    "prompt_chars": 8953,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0359",
+    "title": "微信支付账单流水文件(20251020-20261020)_20261020111251.xlsx",
+    "source_status": "ok",
+    "chunks": 248,
+    "text_chars": 8016,
+    "prompt_chars": 8914,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0360",
+    "title": "微信支付账单流水文件(20251020-20261020)_20261020111251.xlsx",
+    "source_status": "ok",
+    "chunks": 248,
+    "text_chars": 8016,
+    "prompt_chars": 8914,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0361",
+    "title": "微信支付账单流水文件(20251020-20261020)_20261020110038.xlsx",
+    "source_status": "ok",
+    "chunks": 233,
+    "text_chars": 8016,
+    "prompt_chars": 8914,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0362",
+    "title": "微信支付账单流水文件(20251020-20261020)_20261020110038.xlsx",
+    "source_status": "ok",
+    "chunks": 233,
+    "text_chars": 8016,
+    "prompt_chars": 8914,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0363",
+    "title": "微信支付账单流水文件(20260823-20261123)_20261123201547.xlsx",
+    "source_status": "error",
+    "chunks": 1,
+    "text_chars": 98,
+    "prompt_chars": 996,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0364",
+    "title": "支付宝交易明细(20260823-20261123).csv",
+    "source_status": "ok",
+    "chunks": 85,
+    "text_chars": 8016,
+    "prompt_chars": 8857,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0365",
+    "title": "微信支付账单流水文件(20260823-20261123)_20261123201706.xlsx",
+    "source_status": "ok",
+    "chunks": 21,
+    "text_chars": 8016,
+    "prompt_chars": 8914,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0369",
+    "title": "RAR完整文件清单.csv",
+    "source_status": "ok",
+    "chunks": 83,
+    "text_chars": 8016,
+    "prompt_chars": 8806,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0370",
+    "title": "Aurora_GPT_Analysis.md",
+    "source_status": "ok",
+    "chunks": 26,
+    "text_chars": 8016,
+    "prompt_chars": 8833,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0371",
+    "title": "BL工具包静态审计与设备适配报告.md",
+    "source_status": "ok",
+    "chunks": 18,
+    "text_chars": 8016,
+    "prompt_chars": 8824,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0372",
+    "title": "Aurora_Exploit_Analysis.md",
+    "source_status": "ok",
+    "chunks": 16,
+    "text_chars": 8016,
+    "prompt_chars": 8845,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0373",
+    "title": "Aurora-GPT分区表.csv",
+    "source_status": "ok",
+    "chunks": 17,
+    "text_chars": 8016,
+    "prompt_chars": 8818,
+    "truncated": true
+  },
+  {
+    "item_id": "ATT-0374",
+    "title": "Aurora_7z_RAR_Diff.md",
+    "source_status": "ok",
+    "chunks": 2,
+    "text_chars": 1148,
+    "prompt_chars": 1962,
+    "truncated": false
+  },
+  {
+    "item_id": "ATT-0375",
+    "title": "あずき IA - Shangri-La (IA Ver.).ncm",
+    "source_status": "skipped_type",
+    "chunks": 1,
+    "text_chars": 60,
+    "prompt_chars": 910,
+    "truncated": false
+  }
+]

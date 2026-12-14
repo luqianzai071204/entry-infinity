@@ -1,0 +1,21 @@
+# 统一文本行尾为 LF，避免跨平台产生纯行尾噪音
+* text=auto eol=lf
+
+# 二进制 / 预编译素材：不做行尾归一，不做 diff
+*.jar binary
+*.aar binary
+*.apk binary
+*.so binary
+*.dll binary
+*.exe binary
+*.gguf binary
+*.bin binary
+*.wasm binary
+*.npy binary
+*.bcmap binary
+*.p7m binary
+*.woff2 binary
+*.ttf binary
+*.pfb binary
+*.woff binary
+*.otf binary

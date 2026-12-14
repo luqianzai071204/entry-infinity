@@ -1,0 +1,16 @@
+[Unit]
+Description=PDLM gateway token rotation and Nginx reload
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=<home>/pdlm/pdlm_rotate_token.sh
+User=root
+Group=root
+Nice=10
+IOSchedulingClass=best-effort
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ReadWritePaths=<home>/.pdlm <data-dir>/.pdlm /etc/pdlm /etc/nginx/snippets /var/log/pdlm

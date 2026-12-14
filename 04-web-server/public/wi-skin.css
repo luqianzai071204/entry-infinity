@@ -1,0 +1,653 @@
+@import url("/ei-type.css");
+
+/* ============================================================================
+   Entry Infinity · wi-skin.css
+   在 app.css 之后加载，覆盖 Web Infinity 的视觉层。
+   原则：不动 DOM 契约（id/class 保持），只换颜色、形状、密度与总览页分栏。
+   日间 = 终末地（纸 + 黑 + 实心黄块）
+   夜间 = 罗德岛（深蓝黑 + 钴蓝线框 + 冷白）
+   ========================================================================== */
+
+/* ---------- 1. Token 覆盖 ---------- */
+:root{
+  --bg:#F4F1E8; --surface:#FAF8F1; --surface-2:#EFEBDD; --surface-3:#E4DFCE;
+  --line:rgba(10,10,10,.14); --line-strong:rgba(10,10,10,.28);
+  --ink:#0A0A0A; --ink-2:#24241F; --muted:#6E6A5C; --faint:#9C9788;
+  --accent:#1D4E6F; --accent-2:#3A6B8C; --accent-ink:#F8F6EE;
+  --accent-soft:#E7E3D3; --accent-line:#C9C3AE;
+  --ok:#3C6B4A; --ok-soft:#E6EFE6;
+  --warn:#A8641E; --warn-soft:#F5E9D8;
+  --bad:#C1352C; --bad-soft:#F6E3DF;
+  --radius:0px; --radius-sm:0px; --radius-lg:0px;
+  --shadow:none; --shadow-sm:none;
+  --nav-w:214px; --content-max:1600px;
+  --signal:#E4EF00; --signal-ink:#0A0A0A;
+  --console-bg:#E8E3D2;
+  --grid-c:rgba(10,10,10,.045);
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+:root[data-theme="dark"]{
+  --bg:#0A1119; --surface:#0B141C; --surface-2:#0E1A24; --surface-3:#122230;
+  --line:rgba(150,195,230,.14); --line-strong:rgba(150,195,230,.28);
+  --ink:#E7EDF3; --ink-2:#B6C4D0; --muted:#6C8092; --faint:#445465;
+  --accent:#3E9BD6; --accent-2:#7FB9DD; --accent-ink:#05090E;
+  --accent-soft:#0F2233; --accent-line:#1C4A6B;
+  --ok:#5FB98A; --ok-soft:#0E2A25;
+  --warn:#D9A05B; --warn-soft:#2A2110;
+  --bad:#D9534F; --bad-soft:#2A1218;
+  --radius:0px; --radius-sm:0px; --radius-lg:0px;
+  --shadow:none; --shadow-sm:none;
+  --signal:#3E9BD6; --signal-ink:#05090E;
+  --console-bg:#05090D;
+  --grid-c:rgba(140,190,225,.05);
+}
+:root[data-density="compact"]{--radius:0px;--radius-lg:0px}
+
+/* ---------- 2. 全局形状与字体 ---------- */
+html[data-entry-ui]{font-feature-settings:"tnum" 0}
+html[data-entry-ui] body{
+  background:var(--bg);
+  background-image:
+    linear-gradient(var(--grid-c) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-c) 1px,transparent 1px);
+  background-size:24px 24px;
+  font-size:13.5px;
+}
+html[data-entry-ui] .layout{grid-template-columns:var(--nav-w) minmax(0,1fr);background:transparent}
+html[data-entry-ui] a{color:var(--accent)}
+
+/* ---------- 3. 侧栏 ---------- */
+html[data-entry-ui="workbench"] .sidebar{
+  background:var(--bg);border-right:1px solid var(--line-strong);
+  padding:0 0 12px;gap:0;box-shadow:none;
+}
+html[data-entry-ui="workbench"] .brand{
+  padding:16px 16px 15px;gap:10px;border-bottom:1px solid var(--line-strong);margin-bottom:5px;
+}
+html[data-entry-ui="workbench"] .brand .mark{
+  width:30px;height:30px;border-radius:0;background:var(--ink);background-image:none;
+  color:var(--bg);font-size:17px;box-shadow:none;font-family:"DejaVu Sans",sans-serif;
+}
+html[data-entry-ui="workbench"] .brand-copy b{font-size:12.5px;letter-spacing:.10em;font-weight:700}
+html[data-entry-ui="workbench"] .brand-copy small{font-size:7.5px;letter-spacing:.16em;color:var(--muted);margin-top:4px}
+html[data-entry-ui="workbench"] .side-compose{
+  border-radius:0;margin:10px 12px 12px;background:var(--ink);color:var(--bg);
+  box-shadow:none;font-size:11.5px;letter-spacing:.05em;min-height:38px;
+}
+html[data-entry-ui="workbench"] .side-compose:hover{filter:none;transform:none;background:var(--accent)}
+html[data-entry-ui="workbench"] .side-compose kbd{display:none}
+html[data-entry-ui="workbench"] .nav{padding:0;gap:0}
+html[data-entry-ui="workbench"] .nav .nav-label{
+  padding:12px 16px 7px;font-size:7px;letter-spacing:.22em;color:var(--faint);
+  font-family:"DejaVu Sans Mono",monospace;text-transform:uppercase;
+}
+html[data-entry-ui="workbench"] .nav a{
+  border-radius:0;padding:9px 16px;font-size:11.5px;letter-spacing:.04em;
+  border-left:2px solid transparent;color:var(--ink-2);gap:9px;
+}
+html[data-entry-ui="workbench"] .nav a[aria-current="page"]{
+  background:var(--signal);color:var(--signal-ink);border-left-color:var(--signal);font-weight:700;
+}
+html[data-entry-ui="workbench"] .nav a:hover:not([aria-current="page"]){background:var(--surface-2)}
+html[data-entry-ui="workbench"] .nav a .ico{width:15px;height:15px;opacity:.7}
+html[data-entry-ui="workbench"] .nav a[aria-current="page"] .ico{opacity:1}
+html[data-entry-ui="workbench"] .side-foot{
+  border-top:1px solid var(--line);margin-top:auto;padding:12px 14px 0;gap:10px;
+}
+html[data-entry-ui="workbench"] .user .avatar{
+  border-radius:0;background:var(--surface-2);color:var(--ink);font-size:10px;
+  width:28px;height:28px;letter-spacing:.05em;
+}
+html[data-entry-ui="workbench"] .quota .bar{height:3px;border-radius:0;background:var(--surface-3)}
+html[data-entry-ui="workbench"] .quota .bar i{border-radius:0;background:var(--accent)}
+
+/* ---------- 4. 顶栏 ---------- */
+html[data-entry-ui="workbench"] .topbar{
+  border-bottom:1px solid var(--line-strong);background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(8px);border-radius:0;
+}
+html[data-entry-ui="workbench"] .page-heading h1{font-size:15px;letter-spacing:.02em;font-weight:700}
+html[data-entry-ui="workbench"] .page-heading .sub{font-family:"DejaVu Sans Mono",monospace;font-size:8px;letter-spacing:.14em;color:var(--faint)}
+html[data-entry-ui="workbench"] .icon-btn{border-radius:0}
+
+/* ---------- 5. 总览：双栏 ---------- */
+html[data-entry-ui="workbench"] .content{padding:0;max-width:none;width:100%;margin:0}
+html[data-entry-ui="workbench"] .content > .page:not(#page-overview){
+  padding:20px clamp(16px,2.4vw,32px) 48px;
+}
+html[data-entry-ui="workbench"] #page-overview{
+  display:none;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);
+  align-items:stretch;min-height:calc(100vh - 57px);width:100%;
+}
+html[data-entry-ui="workbench"] #page-overview.active{display:grid}
+html[data-entry-ui="workbench"] .wi-archive{
+  padding:26px clamp(20px,3vw,46px) 22px;display:flex;flex-direction:column;min-width:0;
+}
+html[data-entry-ui="workbench"] .wi-console{
+  background:var(--console-bg);border-left:1px solid var(--line-strong);
+  display:flex;flex-direction:column;min-width:0;overflow:hidden;padding-bottom:16px;
+}
+
+/* ---------- 6. Hero ---------- */
+html[data-entry-ui="workbench"] .hero{
+  display:block;margin:0 0 16px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;
+}
+html[data-entry-ui="workbench"] .hero::after{display:none}
+html[data-entry-ui="workbench"] .hero-art{display:none}
+html[data-entry-ui="workbench"] .hero-eyebrow{
+  margin-bottom:12px;color:var(--accent);font-family:"DejaVu Sans Mono",monospace;
+  font-size:7.5px;letter-spacing:.2em;font-weight:400;
+}
+html[data-entry-ui="workbench"] .hero-eyebrow::before{
+  content:"";width:22px;height:1.5px;background:var(--accent);display:inline-block;margin-right:2px;
+}
+html[data-entry-ui="workbench"] .live-dot{border-radius:0;width:5px;height:5px;box-shadow:none;background:var(--accent);transform:rotate(45deg)}
+html[data-entry-ui="workbench"] .hero h1{
+  font-size:clamp(36px,4.2vw,64px);line-height:.94;letter-spacing:-.045em;font-weight:700;
+  max-width:none;font-family:"DejaVu Sans","HarmonyOS Sans SC",sans-serif;
+}
+html[data-entry-ui="workbench"] .hero-lede{
+  margin:12px 0 0;font-size:10.8px;line-height:1.9;max-width:62ch;color:var(--muted);
+}
+html[data-entry-ui="workbench"] .hero-actions{margin-top:16px;gap:8px}
+html[data-entry-ui="workbench"] .hero-actions .btn{
+  height:36px;padding:0 15px;border-radius:0;font-size:10.5px;letter-spacing:.14em;font-weight:400;
+}
+
+/* ---------- 7. 区块标题 ---------- */
+html[data-entry-ui="workbench"] .section-head{
+  margin:18px 0 9px;min-height:0;padding-bottom:6px;border-bottom:1px solid var(--line-strong);
+}
+html[data-entry-ui="workbench"] .section-head h2{
+  font-size:9.5px;letter-spacing:.18em;font-weight:400;color:var(--ink-2);
+  font-family:"DejaVu Sans Mono",monospace;
+}
+html[data-entry-ui="workbench"] .section-head h2::before{content:"[ ";color:var(--faint)}
+html[data-entry-ui="workbench"] .section-head h2::after{content:" ]";color:var(--faint)}
+html[data-entry-ui="workbench"] .section-head .more{
+  font-family:"DejaVu Sans Mono",monospace;font-size:7.5px;letter-spacing:.12em;color:var(--muted);
+}
+
+/* ---------- 8. 按钮 / 输入 ---------- */
+html[data-entry-ui="workbench"] .btn{
+  border-radius:0;border-color:var(--line-strong);background:transparent;height:34px;
+  font-size:10px;letter-spacing:.12em;font-weight:400;
+}
+html[data-entry-ui="workbench"] .btn:hover{background:var(--surface-2);border-color:var(--ink)}
+html[data-entry-ui="workbench"] .btn-primary{
+  background:var(--ink);border-color:var(--ink);color:var(--bg);box-shadow:none;font-weight:400;
+}
+:root[data-theme="dark"] .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+html[data-entry-ui="workbench"] .btn-primary:hover{background:var(--signal);border-color:var(--signal);color:var(--signal-ink)}
+:root[data-theme="dark"] .side-compose{background:var(--surface-3);color:var(--ink);border:1px solid var(--line-strong)}
+html[data-entry-ui="workbench"] .input{border-radius:0;background:var(--surface);height:38px;font-size:12px}
+html[data-entry-ui="workbench"] .input:focus{border-color:var(--ink);box-shadow:none}
+html[data-entry-ui="workbench"] .search .input{padding-left:34px}
+html[data-entry-ui="workbench"] .tabs button{border-radius:0;font-size:10px;letter-spacing:.08em}
+html[data-entry-ui="workbench"] .card{border-radius:0;background:var(--surface);box-shadow:none}
+
+/* ---------- 9. 状态卡 → 终端读数 ---------- */
+html[data-entry-ui="workbench"] .stats{
+  grid-template-columns:1fr;gap:0;border-top:1px solid var(--line);
+}
+html[data-entry-ui="workbench"] .stat{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:10px 16px 9px;
+  background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;
+  transition:none;
+}
+html[data-entry-ui="workbench"] .stat:hover{transform:none;border-color:var(--line)}
+html[data-entry-ui="workbench"] .stat .k{
+  flex:1 1 auto;min-width:0;font-size:7px;letter-spacing:.2em;color:var(--muted);
+  font-family:"DejaVu Sans Mono",monospace;font-weight:400;gap:0;
+}
+html[data-entry-ui="workbench"] .stat .k .ico{display:none}
+html[data-entry-ui="workbench"] .stat .v{
+  flex:0 1 auto;max-width:70%;text-align:right;font-family:"DejaVu Sans",sans-serif;
+  font-size:20px;font-weight:700;margin:0;letter-spacing:-.01em;line-height:1.1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+html[data-entry-ui="workbench"] .stat .v small{font-size:8px;color:var(--muted);margin-left:1px;letter-spacing:.02em;font-weight:400}
+html[data-entry-ui="workbench"] #stat-up .v{font-size:12px;letter-spacing:0}
+html[data-entry-ui="workbench"] .stat .meter{
+  flex:0 0 100%;height:2px;border-radius:0;background:var(--line);margin-top:6px;
+}
+html[data-entry-ui="workbench"] .stat .meter i{border-radius:0;background:var(--accent)}
+html[data-entry-ui="workbench"] .stat .meter i.warn{background:var(--warn)}
+html[data-entry-ui="workbench"] .stat .meter i.bad{background:var(--bad)}
+html[data-entry-ui="workbench"] .stat .foot{
+  flex:0 0 100%;font-family:"DejaVu Sans Mono",monospace;font-size:6.5px;
+  letter-spacing:.06em;color:var(--faint);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* ---------- 10. 阅读卡 / 文件行 / 快捷入口 ---------- */
+html[data-entry-ui="workbench"] .rcard{
+  border-radius:0;border:1px solid var(--line);background:var(--surface);box-shadow:none;
+  min-height:0;padding:10px 13px 9px;gap:3px;
+}
+html[data-entry-ui="workbench"] .rcard:hover{transform:none;box-shadow:none;border-color:var(--ink)}
+html[data-entry-ui="workbench"] .rcard .top{margin-bottom:1px}
+html[data-entry-ui="workbench"] .rcard .kind{border-radius:0;font-size:8px;height:16px;padding:0 5px}
+html[data-entry-ui="workbench"] .rcard b{
+  font-size:12.5px;line-height:1.35;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+html[data-entry-ui="workbench"] .rcard .by{font-size:9.5px;margin-top:-1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-entry-ui="workbench"] .rcard .progress{margin-top:3px}
+html[data-entry-ui="workbench"] #readingCards{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:9px}
+html[data-entry-ui="workbench"] .item{
+  border-radius:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 2px;
+}
+html[data-entry-ui="workbench"] .item:hover{background:var(--surface-2)}
+html[data-entry-ui="workbench"] .quick-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:transparent;
+  border:0;border-top:1px solid var(--line);margin-top:0;
+}
+html[data-entry-ui="workbench"] .wi-console .quick-grid{margin:0 16px}
+html[data-entry-ui="workbench"] .quick-card{
+  border-radius:0;background:var(--surface);box-shadow:none;
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:10px 13px;min-height:58px;gap:9px;
+}
+html[data-entry-ui="workbench"] .quick-card:nth-child(2n){border-right:0}
+html[data-entry-ui="workbench"] .quick-card:hover{background:var(--surface-2);transform:none;box-shadow:none}
+html[data-entry-ui="workbench"] .quick-card .quick-icon{
+  width:26px;height:26px;border-radius:0 !important;background:var(--surface-2) !important;
+  color:var(--muted) !important;box-shadow:none !important;background-image:none !important;
+}
+html[data-entry-ui="workbench"] .quick-card .quick-icon .ico{width:15px;height:15px}
+html[data-entry-ui="workbench"] .quick-copy b{font-size:10.5px;font-weight:700;letter-spacing:.02em}
+html[data-entry-ui="workbench"] .quick-copy span{
+  font-size:6.5px;letter-spacing:.04em;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:22ch;
+}
+
+/* ---------- 11. 右栏控制台 ---------- */
+html[data-entry-ui="workbench"] .wi-console-head{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--ink);color:var(--signal);padding:8px 16px;font-size:10px;letter-spacing:.16em;
+}
+:root[data-theme="dark"] .wi-console-head{
+  background:transparent;color:var(--accent);border-bottom:1px solid var(--line-strong);padding:9px 16px;
+}
+html[data-entry-ui="workbench"] .wi-console-head em{
+  font-style:normal;font-family:"DejaVu Sans Mono",monospace;font-size:6.5px;letter-spacing:.18em;
+  opacity:.68;
+}
+html[data-entry-ui="workbench"] .wi-console-head .live{
+  display:flex;align-items:center;gap:5px;font-size:6.5px;letter-spacing:.16em;
+  font-family:"DejaVu Sans Mono",monospace;
+}
+html[data-entry-ui="workbench"] .wi-console-head .live i{
+  width:4px;height:4px;background:currentColor;border-radius:50%;display:block;
+}
+html[data-entry-ui="workbench"] .wi-block{
+  background:var(--signal);color:var(--signal-ink);margin:12px 16px 0;padding:11px 15px 12px;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);
+}
+:root[data-theme="dark"] .wi-block{
+  background:rgba(62,155,214,.085);color:var(--accent);
+  box-shadow:inset 0 -1px 0 rgba(62,155,214,.38);border-left:3px solid var(--accent);clip-path:none;
+  margin-left:16px;
+}
+html[data-entry-ui="workbench"] .wi-block h2{
+  font-family:"DejaVu Sans",sans-serif;font-size:44px;line-height:.84;letter-spacing:-.02em;
+  font-weight:700;margin:0;
+}
+html[data-entry-ui="workbench"] .wi-block .cn{font-size:8.5px;letter-spacing:.18em;margin-top:6px;opacity:.75}
+html[data-entry-ui="workbench"] .wi-console .section-head{
+  margin:14px 16px 0;padding-bottom:5px;border-bottom:1px solid var(--line);
+}
+html[data-entry-ui="workbench"] .wi-console .section-head h2{font-size:8px;letter-spacing:.2em;color:var(--muted)}
+html[data-entry-ui="workbench"] .wi-console .section-head h2::before,
+html[data-entry-ui="workbench"] .wi-console .section-head h2::after{content:""}
+html[data-entry-ui="workbench"] .wi-console .stats{border-top:0;margin-top:0}
+
+/* 右栏页脚读数 */
+html[data-entry-ui="workbench"] .wi-meta{
+  margin-top:auto;padding:10px 16px 0;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:flex-end;
+  font-family:"DejaVu Sans Mono",monospace;font-size:6px;letter-spacing:.12em;color:var(--faint);
+}
+html[data-entry-ui="workbench"] .wi-meta b{
+  font-family:"DejaVu Sans",sans-serif;font-size:22px;line-height:.8;color:var(--accent);letter-spacing:.01em;
+}
+html[data-entry-ui="workbench"] .wi-meta b i{font-style:normal;font-size:7px;color:var(--faint)}
+
+/* ---------- 12. 日志 ---------- */
+html[data-entry-ui="workbench"] .wi-log{margin:13px 16px 0;flex:0 0 auto;max-height:260px;overflow:hidden;display:flex;flex-direction:column}
+html[data-entry-ui="workbench"] .wi-log-head{
+  display:flex;justify-content:space-between;
+  font-family:"DejaVu Sans Mono",monospace;font-size:7.5px;letter-spacing:.18em;
+  color:var(--muted);padding-bottom:5px;border-bottom:1px solid var(--line-strong);
+}
+html[data-entry-ui="workbench"] .wi-log-head b{color:var(--accent);font-weight:400}
+html[data-entry-ui="workbench"] .wi-log-list{flex:1;display:flex;flex-direction:column;justify-content:flex-start}
+html[data-entry-ui="workbench"] .wi-log-row{
+  display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);
+  font-family:"DejaVu Sans Mono",monospace;font-size:8px;letter-spacing:.02em;color:var(--muted);
+}
+html[data-entry-ui="workbench"] .wi-log-row .t{width:34px;flex:0 0 auto;color:var(--faint)}
+html[data-entry-ui="workbench"] .wi-log-row .d{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+html[data-entry-ui="workbench"] .wi-log-row .s{flex:0 0 auto;font-size:6.5px;letter-spacing:.1em;color:var(--faint)}
+html[data-entry-ui="workbench"] .wi-log-row .s.ok{color:var(--accent)}
+html[data-entry-ui="workbench"] .wi-log-row .s.hot{color:var(--bad)}
+
+/* ---------- 13. 页脚（备案） ---------- */
+html[data-entry-ui="workbench"] .foot{
+  margin-top:auto;padding:12px 0 0;border-top:1px solid var(--line);
+}
+html[data-entry-ui="workbench"] .entry-font-credit{
+  padding:0;margin:3px 0;text-align:left;font-size:8.5px;color:var(--faint);
+}
+html[data-entry-ui="workbench"] .entry-gongan{justify-content:flex-start}
+html[data-entry-ui="workbench"] .entry-gongan img{width:14px;height:15px}
+
+/* ---------- 11b. 资料库 / 设置页通用件 ---------- */
+html[data-entry-ui="workbench"] .tabs{
+  background:transparent;border:1px solid var(--line-strong);border-radius:0;padding:0;
+  display:inline-flex;overflow:hidden;gap:0;
+}
+html[data-entry-ui="workbench"] .tabs button{
+  border-radius:0;padding:0 14px;height:32px;font-size:10px;letter-spacing:.06em;
+  color:var(--muted);background:transparent;box-shadow:none;
+}
+html[data-entry-ui="workbench"] .tabs button[aria-selected="true"],
+html[data-entry-ui="workbench"] .tabs button.active{
+  background:var(--signal);color:var(--signal-ink);font-weight:700;box-shadow:none;
+}
+/* 皮肤固定单强调色：隐藏可配强调色，避免点了没反应 */
+html[data-entry-ui="workbench"] #accentRow{display:none}
+html[data-entry-ui="workbench"] div:has(> #accentRow){display:none}
+html[data-entry-ui="workbench"] .chip{border-radius:0;border-color:var(--line);background:var(--surface-2);font-size:9.5px}
+html[data-entry-ui="workbench"] .chip[aria-pressed="true"]{background:var(--signal);color:var(--signal-ink);border-color:var(--signal)}
+html[data-entry-ui="workbench"] .tag{border-radius:0;font-size:9px;letter-spacing:.04em}
+html[data-entry-ui="workbench"] .swatch{border-radius:0;font-size:9.5px}
+html[data-entry-ui="workbench"] .avatar{border-radius:0}
+html[data-entry-ui="workbench"] .empty{border-radius:0}
+
+/* ---------- 12. 响应式：窄屏退回单栏 ---------- */
+@media (max-width:1100px){
+  html[data-entry-ui="workbench"] #page-overview{grid-template-columns:1fr}
+  html[data-entry-ui="workbench"] .wi-console{
+    border-left:0;border-top:1px solid var(--line-strong);min-height:0;
+  }
+  html[data-entry-ui="workbench"] .wi-log{min-height:0}
+}
+@media (max-width:900px){
+  html[data-entry-ui="workbench"] .wi-archive{padding:18px 16px 14px}
+  html[data-entry-ui="workbench"] .hero h1{font-size:36px}
+  html[data-entry-ui="workbench"] .wi-block{margin:10px 12px 0;padding:10px 13px}
+  html[data-entry-ui="workbench"] .wi-block h2{font-size:32px}
+  html[data-entry-ui="workbench"] .wi-console-head{padding:8px 12px}
+}
+@media (max-width:760px){
+  html[data-entry-ui="workbench"] .layout{grid-template-columns:1fr}
+  html[data-entry-ui="workbench"] .content{padding:0}
+  html[data-entry-ui="workbench"] .content > .page:not(#page-overview){padding:14px 14px 22px}
+  html[data-entry-ui="workbench"] .sidebar{background:var(--bg);border-right:1px solid var(--line-strong)}
+  html[data-entry-ui="workbench"] .mobile-brand .mark{
+    width:26px;height:26px;border-radius:0;background:var(--ink);background-image:none;
+    color:var(--bg);font-size:15px;
+  }
+  html[data-entry-ui="workbench"] .mobile-brand-copy b{font-size:12.5px;letter-spacing:.04em}
+  html[data-entry-ui="workbench"] .mobile-brand-copy small{font-size:7px;letter-spacing:.08em}
+  html[data-entry-ui="workbench"] .wi-archive{padding:16px 14px 14px}
+  html[data-entry-ui="workbench"] .hero h1{font-size:clamp(30px,9.4vw,42px);line-height:.98}
+  html[data-entry-ui="workbench"] .hero-lede{font-size:10px;line-height:1.8;max-width:none}
+  html[data-entry-ui="workbench"] .hero-actions{gap:6px;margin-top:12px}
+  html[data-entry-ui="workbench"] .hero-actions .btn{height:32px;font-size:9.5px;padding:0 11px}
+  html[data-entry-ui="workbench"] .wi-block{margin:10px 12px 0;padding:9px 12px 10px}
+  html[data-entry-ui="workbench"] .wi-block h2{font-size:34px}
+  html[data-entry-ui="workbench"] .wi-block .cn{font-size:7px;margin-top:4px}
+  html[data-entry-ui="workbench"] .wi-console-head{padding:7px 12px;font-size:8.5px}
+  html[data-entry-ui="workbench"] .wi-console .section-head{margin:11px 12px 0}
+  html[data-entry-ui="workbench"] .wi-console .quick-grid{margin:0 12px}
+  html[data-entry-ui="workbench"] .quick-grid{grid-template-columns:1fr}
+  html[data-entry-ui="workbench"] .quick-card{min-height:44px;padding:8px 11px}
+  html[data-entry-ui="workbench"] .quick-copy span{max-width:none}
+  html[data-entry-ui="workbench"] .wi-log{margin:11px 12px 0;max-height:none}
+  html[data-entry-ui="workbench"] .wi-meta{padding:9px 12px 0}
+  html[data-entry-ui="workbench"] .stat{padding:9px 12px 8px}
+  html[data-entry-ui="workbench"] #readingCards{grid-template-columns:1fr;gap:8px}
+  html[data-entry-ui="workbench"] .item .grow b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[data-entry-ui="workbench"] .item .grow .small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* ---------- 7. 二级界面：检索 / 运维 / 阅读 / 弹层 ---------- */
+html[data-entry-ui="workbench"] #page-search .search .input{height:42px;font-size:12.5px;border-color:var(--line-strong)}
+html[data-entry-ui="workbench"] #uniResults > *{border-radius:0}
+
+html[data-entry-ui="workbench"] .reader{background:var(--bg)}
+html[data-entry-ui="workbench"] .reader .rhead{
+  background:var(--surface);border-bottom:1px solid var(--line-strong);
+  padding:0 14px;min-height:54px;gap:6px;
+}
+html[data-entry-ui="workbench"] .reader .rhead .title b{font-size:12px;font-weight:700;letter-spacing:.02em}
+html[data-entry-ui="workbench"] .reader .rhead .title span{
+  font-family:"DejaVu Sans Mono",monospace;font-size:7.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--faint);margin-top:2px;
+}
+html[data-entry-ui="workbench"] .reader .rhead .btn{height:28px;font-size:9.5px;letter-spacing:.04em;padding:0 9px}
+html[data-entry-ui="workbench"] .reader .rtext{max-width:720px;padding:30px clamp(16px,3vw,40px) 96px}
+html[data-entry-ui="workbench"] .reader .rtext h1{font-size:26px;letter-spacing:-.01em;margin:4px 0 16px}
+html[data-entry-ui="workbench"] .reader .rtext h2{font-size:16.5px;letter-spacing:.01em;margin:30px 0 8px}
+html[data-entry-ui="workbench"] .reader .rtext h3{font-size:13px;margin:20px 0 6px}
+html[data-entry-ui="workbench"] .reader .rtext p{font-size:14px;line-height:1.9}
+html[data-entry-ui="workbench"] .reader .rtext pre,
+html[data-entry-ui="workbench"] .reader .rtext code,
+html[data-entry-ui="workbench"] .reader .rtext img,
+html[data-entry-ui="workbench"] .reader .rtext blockquote{border-radius:0}
+html[data-entry-ui="workbench"] .reader .rtext pre{background:var(--surface-2);border:1px solid var(--line)}
+html[data-entry-ui="workbench"] .reader .rtext blockquote{border-left:3px solid var(--signal);background:var(--surface-2);color:var(--ink-2);padding:10px 14px}
+html[data-entry-ui="workbench"] .reader .rtext a{border-bottom:1px solid var(--line-strong);text-decoration:none;color:var(--accent)}
+html[data-entry-ui="workbench"] .reader .rtext th{background:var(--surface-2);font-family:"DejaVu Sans Mono",monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+html[data-entry-ui="workbench"] .sheet{background:rgba(5,9,14,.55);backdrop-filter:none}
+html[data-entry-ui="workbench"] .sheet .panel{border-radius:0;border:1px solid var(--line-strong);box-shadow:none;padding:20px 22px}
+html[data-entry-ui="workbench"] .sheet h3{font-size:13px;letter-spacing:.04em}
+html[data-entry-ui="workbench"] .sheet p.desc{font-size:10px}
+html[data-entry-ui="workbench"] .sheet .rows .row{border-radius:0 !important}
+html[data-entry-ui="workbench"] .sheet .field input,
+html[data-entry-ui="workbench"] .sheet .field textarea,
+html[data-entry-ui="workbench"] .sheet .field select{border-radius:0;background:var(--surface);border-color:var(--line)}
+html[data-entry-ui="workbench"] .sheet .actions .btn{border-radius:0}
+
+html[data-entry-ui="workbench"] .mobile-nav{background:var(--surface);border-top:1px solid var(--line-strong);backdrop-filter:none}
+html[data-entry-ui="workbench"] .mobile-nav a{border-radius:0;font-size:9px;letter-spacing:.05em;gap:2px}
+html[data-entry-ui="workbench"] .mobile-nav a[aria-current="page"]{background:var(--signal);color:var(--signal-ink)}
+html[data-entry-ui="workbench"] .mobile-nav a[aria-current="page"] .ico{opacity:1}
+
+html[data-entry-ui="workbench"].in-app .content{padding:0}
+html[data-entry-ui="workbench"].in-app .content > .page:not(#page-overview){padding:16px 14px calc(26px + env(safe-area-inset-bottom))}
+
+html[data-entry-ui="workbench"] #page-ops{padding-top:22px}
+html[data-entry-ui="workbench"] #page-ops .card{border:1px solid var(--line)}
+
+/* ---------- 8. 状态标签与行内图标 ---------- */
+html[data-entry-ui="workbench"] .tag{
+  border:1px solid var(--line);border-radius:0;background:var(--surface-2);color:var(--ink-2);
+  font-family:"DejaVu Sans Mono",monospace;font-size:8px;letter-spacing:.08em;height:auto;
+  padding:2px 6px;text-transform:uppercase;
+}
+html[data-entry-ui="workbench"] .tag.ok{color:var(--accent);border-color:var(--line-strong);background:transparent}
+html[data-entry-ui="workbench"] .tag.bad{color:var(--bad);border-color:rgba(193,53,44,.42);background:transparent}
+html[data-entry-ui="workbench"] .tag.warn{color:var(--warn);border-color:rgba(168,100,30,.42);background:transparent}
+html[data-entry-ui="workbench"] .kind{background:var(--surface-3);color:var(--ink-2);border-radius:0}
+html[data-entry-ui="workbench"] .item .icon{
+  background:transparent;border:1px solid var(--line);border-radius:0;color:var(--muted);
+}
+html[data-entry-ui="workbench"] .item .icon .ico{opacity:.62}
+html[data-entry-ui="workbench"] .item:hover .icon{border-color:var(--line-strong);color:var(--ink)}
+html[data-entry-ui="workbench"] .stats .stat{border-right:1px solid var(--line)}
+html[data-entry-ui="workbench"] #opsStats .stat .v{font-size:11px;letter-spacing:-.01em}
+html[data-entry-ui="workbench"] #opsStats .stat .v small{font-size:7.5px}
+
+/* ---------- 9. 阅读器工具条 ---------- */
+html[data-entry-ui="workbench"] .reader .rhead .icon-btn{width:30px;height:30px;flex:0 0 auto;font-size:15px}
+html[data-entry-ui="workbench"] .reader .rhead #readerModes{
+  display:flex;align-items:center;gap:4px;flex:0 0 auto;min-width:136px;overflow:visible;
+}
+html[data-entry-ui="workbench"] .reader .rhead #readerModes .btn{
+  flex:0 0 auto;min-width:48px;height:26px;font-size:9.5px;letter-spacing:.02em;padding:0 7px;
+}
+html[data-entry-ui="workbench"] .reader .rhead #readerModes #fontLabel,
+html[data-entry-ui="workbench"] .reader .rhead #readerModes #zoomLabel{
+  flex:0 0 auto;min-width:34px;text-align:center;
+  font-family:"DejaVu Sans Mono",monospace;font-size:8px;letter-spacing:.02em;color:var(--muted);
+}
+html[data-entry-ui="workbench"] .reader .rhead .title b{font-size:13px}
+html[data-entry-ui="workbench"] .reader .rhead .title span{font-size:8.5px;letter-spacing:.1em}
+
+/* ---------- 10. 阅读器工具条（修正：tabs 换行与压缩） ---------- */
+html[data-entry-ui="workbench"] .reader .rhead{
+  flex-wrap:nowrap;align-items:center;gap:6px;
+}
+html[data-entry-ui="workbench"] .reader .rhead #readerModes{
+  order:0;flex:0 0 auto;width:auto;max-width:none;
+  overflow:visible;padding:0;border:0;background:none;gap:2px;
+}
+html[data-entry-ui="workbench"] .reader .rhead #readerModes .btn{
+  flex:0 0 auto;width:auto;min-width:0;height:26px;padding:0 6px;
+  font-size:9px;letter-spacing:0;white-space:nowrap;
+}
+html[data-entry-ui="workbench"] .reader .rhead #readerModes #fontLabel,
+html[data-entry-ui="workbench"] .reader .rhead #readerModes #zoomLabel{
+  min-width:28px;font-size:8px;
+}
+html[data-entry-ui="workbench"] .reader .rhead .title{flex:1 1 auto;min-width:90px}
+html[data-entry-ui="workbench"] .reader .rhead > .btn{flex:0 0 auto;height:26px}
+
+/* ---------- 11. 阅读器字号读数 ---------- */
+html[data-entry-ui="workbench"] .reader .rhead #readerModes #fontLabel,
+html[data-entry-ui="workbench"] .reader .rhead #readerModes #zoomLabel{
+  min-width:38px;width:auto;font-size:9px;white-space:nowrap;overflow:visible;text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+html[data-entry-ui="workbench"] .reader .rhead #readerModes .btn{min-width:30px}
+
+/* ---------- 12. 块与线：日间黑块，夜间白块 ---------- */
+:root{
+  --block:#0B0B0B; --on-block:#F3EFE4; --block-line:rgba(11,11,11,.55);
+}
+:root[data-theme="dark"]{
+  --block:#F2F5F7; --on-block:#070A0D; --block-line:rgba(255,255,255,.55);
+}
+
+html[data-entry-ui="workbench"] .brand .mark{
+  background:var(--block) !important; background-image:none !important;
+  color:var(--on-block) !important;
+}
+html[data-entry-ui="workbench"] .nav a[aria-current="page"]{
+  background:var(--block) !important; color:var(--on-block) !important;
+  border-left-color:var(--block-line) !important;
+}
+html[data-entry-ui="workbench"] .nav a[aria-current="page"] .ico{
+  color:var(--on-block) !important; opacity:1 !important;
+}
+html[data-entry-ui="workbench"] .side-compose{
+  background:var(--block) !important; color:var(--on-block) !important;
+}
+html[data-entry-ui="workbench"] .side-compose:hover{
+  background:var(--accent) !important; color:var(--accent-ink) !important;
+}
+html[data-entry-ui="workbench"] .topbar{
+  border-top:2px solid var(--block) !important;
+}
+
+/* 主按钮：日间黄块，夜间白块；蓝只在夜间做线与点 */
+html[data-entry-ui="workbench"] .btn.btn-primary{
+  background:var(--signal) !important; color:var(--signal-ink) !important;
+  border-color:var(--signal) !important;
+}
+html[data-entry-ui="workbench"][data-theme="dark"] .btn.btn-primary{
+  background:var(--block) !important; color:var(--on-block) !important;
+  border-color:var(--block) !important;
+}
+
+/* 夜间标题不再用色块高亮，改蓝下划线 */
+html[data-entry-ui="workbench"][data-theme="dark"] .hero h1 em,
+html[data-entry-ui="workbench"][data-theme="dark"] .hero h1 span{
+  background:transparent !important; color:var(--ink) !important;
+  box-shadow:inset 0 -2px 0 var(--accent);
+}
+
+/* ---------- 13. MiSans 内置字体 ---------- */
+@font-face{
+  font-family:"MiSans";
+  src:url("/fonts/MiSansVF.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+html[data-font="misans"] body,
+html[data-font="misans"] button,
+html[data-font="misans"] input,
+html[data-font="misans"] textarea,
+html[data-font="misans"] select,
+html[data-font="misans"] .btn,
+html[data-font="misans"] .brand,
+html[data-font="misans"] .nav{
+  font-family:"MiSans","PingFang SC","Noto Sans SC",-apple-system,"Segoe UI",sans-serif !important;
+}
+html[data-font="misans"] .hero h1,
+html[data-font="misans"] .hero h1 em,
+html[data-font="misans"] .hero h1 span{
+  font-family:"MiSans","PingFang SC",sans-serif !important;
+  letter-spacing:-0.01em;
+}
+html[data-font="system"] #fontBtn{ opacity:.72 }
+#fontBtn{ letter-spacing:0; }
+
+
+
+/* ---------- 14. 排版：角色化字号 / 字重 / 行高 ---------- */
+html[data-entry-ui="workbench"]{
+  font-family:var(--ei-font-ui);
+  font-size:var(--ei-fs-body);
+  line-height:var(--ei-lh-body);
+  -webkit-font-smoothing:antialiased;
+}
+html[data-entry-ui="workbench"] .hero h1{
+  font-size:var(--ei-fs-display) !important;
+  line-height:var(--ei-lh-display) !important;
+  font-weight:var(--ei-fw-display) !important;
+  letter-spacing:var(--ei-ls-display) !important;
+}
+html[data-entry-ui="workbench"] .hero h1 em,
+html[data-entry-ui="workbench"] .hero h1 span{ font-style:normal }
+html[data-entry-ui="workbench"] .hero p,
+html[data-entry-ui="workbench"] .hero .lede{
+  font-size:15px !important; line-height:1.72 !important; max-width:62ch;
+}
+html[data-entry-ui="workbench"] .sec-head,
+html[data-entry-ui="workbench"] .section-head,
+html[data-entry-ui="workbench"] .block-title,
+html[data-entry-ui="workbench"] .eyebrow{
+  font-size:var(--ei-fs-label) !important;
+  font-weight:var(--ei-fw-label) !important;
+  letter-spacing:var(--ei-ls-label) !important;
+  line-height:1.3 !important;
+  text-transform:uppercase;
+}
+html[data-entry-ui="workbench"] .card h3,
+html[data-entry-ui="workbench"] .item h3,
+html[data-entry-ui="workbench"] .book-title{
+  font-size:var(--ei-fs-h3) !important; font-weight:600 !important; line-height:1.4 !important;
+}
+html[data-entry-ui="workbench"] .card p,
+html[data-entry-ui="workbench"] .item p,
+html[data-entry-ui="workbench"] .meta,
+html[data-entry-ui="workbench"] .sub{
+  font-size:var(--ei-fs-small) !important; line-height:1.55 !important; font-weight:400;
+}
+html[data-entry-ui="workbench"] .btn{ font-size:var(--ei-fs-btn) !important; font-weight:var(--ei-fw-btn) !important; letter-spacing:.01em }
+html[data-entry-ui="workbench"] .nav a{ font-size:14px !important; font-weight:500 }
+html[data-entry-ui="workbench"] .nav .sec,
+html[data-entry-ui="workbench"] .nav-head{ font-size:10px !important; letter-spacing:.18em !important; font-weight:600 }
+html[data-entry-ui="workbench"] .stat,
+html[data-entry-ui="workbench"] .num,
+html[data-entry-ui="workbench"] .value{ font-variant-numeric:tabular-nums; font-weight:600 }
+html[data-entry-ui="workbench"] .mono,
+html[data-entry-ui="workbench"] .path,
+html[data-entry-ui="workbench"] code{
+  font-family:var(--ei-font-mono) !important; font-size:12px !important; letter-spacing:0 !important;
+}

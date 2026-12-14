@@ -1,0 +1,44 @@
+{
+  "node_red": "5.0.9",
+  "dashboard_plugin": "1.34.0",
+  "status_cards": 8,
+  "live_status_values": true,
+  "private_address": "<tailscale-ip>:1880",
+  "editor_and_dashboard_authenticated": true,
+  "socket_checks": {
+    "anonymous_socket_rejected": true,
+    "authenticated_socket_connected": true,
+    "cross_origin_socket_rejected": true
+  },
+  "rclone": {
+    "round_trip_verified": true,
+    "plaintext_not_in_cipher_store": true,
+    "network_used": false,
+    "offsite_upload_enabled": false
+  },
+  "cloud_assistant_active": true,
+  "cloud_monitor_active": true,
+  "local_cloud_plugins": [
+    "ACS-ECS-SwapConfig"
+  ],
+  "backup_snapshot": "20261025T114748Z",
+  "backup_includes_node_red": true,
+  "node_red_no_sudo": true,
+  "node_red_cannot_read_dsh_credentials": true,
+  "password_shared_with_dsh": false,
+  "offsite_transfer_enabled": false,
+  "cloud_alarm_rules_modified": false,
+  "health": {
+    "time": "2026-10-25T11:48:11.536650+00:00",
+    "dsh_active": true,
+    "http_status": 401,
+    "memory_available_mb": 874,
+    "disk_used_percent": 37.1,
+    "load_1m": 1.140625,
+    "backup_age_hours": 0.0,
+    "restore_age_hours": 0.0,
+    "alerts": [],
+    "maintenance": false,
+    "email_enabled": false
+  }
+}

@@ -1,0 +1,337 @@
+"""build.py — 内容导航索引生成器（阶段 2）
+
+要解决的不是"全文检索"，是**想不起用词时找不到文件**：
+每份文档一句话摘要 + 3 个标签，先选文件、再进段。
+
+三条设计：
+  1. 只摘要"人写的、有判断价值的"文件（Tier A），第三方文档只做目录级登记。
+     全库 2227 份 md/txt，全摘要要 50 分钟且大部分是 node 包 README，不值。
+  2. 增量：记录 size+mtime 作为签名，没变就不重跑。改一个文件只重算一个。
+  3. 模型只说"这份文件在讲什么"，不评价、不建议。摘要错了顶多搜不到，
+     不会污染任何资产——索引是派生数据，随时可重建。
+
+用法：
+  python build.py            # 增量跑
+  python build.py --full     # 全量重算
+  python build.py --limit 20 # 只跑前 20 个（试水）
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.request
+
+from paths import SYS, LIB_S as ROOT, IDX
+OUT = str(IDX)
+FILES = os.path.join(OUT, 'files.jsonl')
+UNITS = os.path.join(OUT, 'units.jsonl')
+GK = os.path.join(ROOT, '20_WORK', '23_草稿', 'gatekeeper')
+PORT = 18086
+MODEL = '4b-q8'
+_STARTED = False   # 本次运行是否自己拉起了模型服务（是则收尾要关掉）
+
+EXT = ('.md', '.txt')          # 读正文、生成摘要（Tier A/B）
+# 只登记名字、不读正文（Tier C）：省模型调用，但"按文件名找得到"
+NAME_EXT = ('.pdf', '.epub', '.mobi', '.azw3', '.djvu', '.doc', '.docx', '.xls', '.xlsx',
+            '.ppt', '.pptx', '.csv', '.rtf', '.odt', '.ods', '.odp', '.html', '.htm')
+# 代码/配置同样只登记名字；但硬禁区内那些是工具自带的vendor代码，登进去只会淹没搜索
+CODE_EXT = ('.ps1', '.psm1', '.py', '.js', '.ts', '.java', '.c', '.h', '.cpp', '.go', '.rs',
+            '.sh', '.sql', '.bat', '.cmd', '.vbs', '.json', '.yaml', '.yml')
+NOISE_ZONE = ('03_工具与环境\\', '07_设备与系统\\')   # 也是 gate 的 hard_deny 区，agent 打不开
+KW = ('交接|总览|方案|规划|报告|说明|README|判定|复盘|清单|计划|索引|规范|制度|流程'
+      '|readme|overview|handoff|plan|report|index|notes|guide')
+SKIP = (r'\\(\.git|node_modules|_repos|TRASH|_PRIVATE|models|bin\\llama|_sources|edge-wbos|\.venv|_REGISTRY\\index'
+        r'|site-packages|dist|_baas_system32_quarantine|__pycache__|sdists-v9|\\uv\\cache)' + r'\\')
+SPECIAL_PREFIX = ('30_OUTPUT\\', '90_INBOX\\', '_REGISTRY\\',
+                  '20_WORK\\21_工程\\设定集\\', '20_WORK\\23_草稿\\',
+                  '20_WORK\\21_工程\\chat-infinity\\', '20_WORK\\22_工具\\')
+
+SYS = ('你是文件目录员。读一段文件开头，输出这份文件在讲什么。\n'
+       '只输出 JSON：{"s":"一句话摘要，不超过45字，说清它解决什么问题或记录了什么","t":["标签1","标签2","标签3"]}\n'
+       '标签是2到5个字的名词，用文件里真实出现的概念，不要凑。不要评价好坏，不要建议改进。')
+
+
+def health():
+    try:
+        with urllib.request.urlopen(f'http://127.0.0.1:{PORT}/health', timeout=2) as r:
+            return json.loads(r.read().decode())['status'] == 'ok'
+    except Exception:
+        return False
+
+
+def ensure_server():
+    global _STARTED
+    if health():
+        return
+    print(f'启动 {MODEL} …')
+    _STARTED = True
+    subprocess.run(['pwsh', '-NoProfile', '-File', os.path.join(GK, 'bin', 'start-server.ps1'),
+                    '-Model', MODEL], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(120):
+        if health():
+            return
+        time.sleep(1)
+    raise RuntimeError('服务没起来')
+
+
+def ask(path, head):
+    body = json.dumps({
+        'model': 'local',
+        'messages': [{'role': 'system', 'content': SYS},
+                     {'role': 'user', 'content': f'文件：{path}\n---\n{head}'}],
+        'temperature': 0.2, 'max_tokens': 160, 'stream': False,
+        'chat_template_kwargs': {'enable_thinking': False},
+    }).encode()
+    req = urllib.request.Request(f'http://127.0.0.1:{PORT}/v1/chat/completions',
+                                 data=body, headers={'Content-Type': 'application/json'})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.loads(r.read().decode())['choices'][0]['message']['content']
+
+
+def parse(txt, fallback):
+    m = re.search(r'\{.*\}', txt, re.S)
+    if m:
+        for cand in (m.group(0), re.sub(r'\\(?![\\"/bfnrtu])', r'\\\\', m.group(0))):
+            try:
+                d = json.loads(cand)
+                s = str(d.get('s', '')).strip()
+                t = [str(x).strip() for x in d.get('t', []) if str(x).strip()][:4]
+                if s:
+                    return s[:80], t
+            except Exception:
+                continue
+    return fallback, []
+
+
+def head_of(p, n=1400):
+    try:
+        with open(p, encoding='utf-8', errors='replace') as f:
+            txt = f.read(n * 2)
+    except Exception:
+        return ''
+    txt = re.sub(r'\n{3,}', '\n\n', txt)
+    return txt[:n]
+
+
+def fallback_summary(rel, txt):
+    """模型不可用时的兜底：标题 + 首段。宁可粗糙，也不要索引里出现空行。"""
+    lines = [x.strip() for x in txt.split('\n') if x.strip()]
+    title = ''
+    for x in lines[:12]:
+        if x.startswith('#'):
+            title = x.lstrip('#').strip()
+            break
+    if not title:
+        title = os.path.splitext(os.path.basename(rel))[0]
+    body = ''
+    for x in lines:
+        if not x.startswith('#') and len(x) > 12:
+            body = x
+            break
+    return (title + ('：' + body if body else ''))[:60]
+
+
+def tier_a(rel, name):
+    return rel.startswith(SPECIAL_PREFIX) or bool(re.search(KW, name, re.I)) or name == '_入口.md'
+
+
+def zone_rank(rel):
+    """先算自己的东西，再算第三方：中途被打断时，索引里先有的应该是最该有的。"""
+    order = ['30_OUTPUT', '_REGISTRY', '90_INBOX', '20_WORK', '10_SOURCE', '40_ARCHIVE', '03_工具与环境', '07_设备与系统']
+    top = rel.split('\\')[0]
+    return order.index(top) if top in order else 99
+
+
+def collect():
+    """os.scandir 递归：DirEntry 自带 stat，比 os.walk+stat 少一半系统调用。"""
+    out = []
+    prune = ('.git', 'node_modules', 'models', 'TRASH', '_PRIVATE')
+
+    def visit(d, base):
+        try:
+            entries = list(os.scandir(d))
+        except OSError:
+            return
+        for e in entries:
+            rel = base + e.name
+            try:
+                if e.is_dir(follow_symlinks=False):
+                    if e.name in prune or re.search(SKIP, '\\' + rel + '\\'):
+                        continue
+                    visit(e.path, rel + '\\')
+                    continue
+                if not e.is_file(follow_symlinks=False):
+                    continue
+            except OSError:
+                continue
+            ext = os.path.splitext(e.name)[1].lower()
+            if not (ext in EXT or ext in NAME_EXT or ext in CODE_EXT):
+                continue
+            if re.search(SKIP, '\\' + rel):
+                continue
+            is_text = ext in EXT
+            # 工具/设备区里那些 .html/.csv/.docx 是工具自带资源或隔离区缓存，不是我的东西
+            if not is_text and rel.startswith(NOISE_ZONE):
+                continue
+            try:
+                st = e.stat(follow_symlinks=False)
+            except OSError:
+                continue
+            if not is_text:
+                if st.st_size > 4 * 1024 ** 3:      # 只登记名字，不设下限；超大件不占位
+                    continue
+                out.append({'path': rel, 'size': st.st_size, 'mtime': int(st.st_mtime), 'tier': 'C'})
+                continue
+            if st.st_size < 200 or st.st_size > 300000:
+                continue
+            out.append({'path': rel, 'size': st.st_size, 'mtime': int(st.st_mtime),
+                        'tier': 'A' if tier_a(rel, e.name) else 'B'})
+
+    visit(ROOT, '')
+    return out
+
+
+def units_of(all_files):
+    """目录级登记：每个目录的文件数、体积、常见格式、最新时间。Tier B 只到这一层。"""
+    agg = {}
+    for f in all_files:
+        d = os.path.dirname(f['path']) or '.'
+        a = agg.setdefault(d, {'dir': d, 'n': 0, 'kb': 0, 'mt': 0, 'ext': {}})
+        a['n'] += 1
+        a['kb'] += f['size'] // 1024
+        a['mt'] = max(a['mt'], f['mtime'])
+        e = os.path.splitext(f['path'])[1].lower()
+        a['ext'][e] = a['ext'].get(e, 0) + 1
+    rows = []
+    for a in agg.values():
+        exts = sorted(a['ext'].items(), key=lambda x: -x[1])[:3]
+        rows.append({'dir': a['dir'], 'n': a['n'], 'kb': a['kb'],
+                     'mt': time.strftime('%Y-%m-%d', time.localtime(a['mt'])),
+                     'ext': ','.join(e for e, _ in exts)})
+    return sorted(rows, key=lambda x: x['dir'])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--full', action='store_true')
+    ap.add_argument('--limit', type=int, default=0)
+    a = ap.parse_args()
+    os.makedirs(OUT, exist_ok=True)
+
+    prev = {}
+    if os.path.exists(FILES) and not a.full:
+        for line in open(FILES, encoding='utf-8'):
+            r = json.loads(line)
+            prev[r['path']] = r
+
+    allf = collect()
+    todo = [f for f in allf if f['tier'] == 'A']
+    todo.sort(key=lambda f: (zone_rank(f['path']), f['path'].count('\\'), f['path']))
+    changed = [f for f in todo
+               if a.full or f['path'] not in prev
+               or not prev[f['path']].get('s')          # 从 Tier B 升上来的（先前没摘要）
+               or prev[f['path']].get('size') != f['size']
+               or prev[f['path']].get('mtime') != f['mtime']]
+    print(f'收集 {len(allf)} 份，Tier A {len(todo)}，需重算 {len(changed)}')
+    if a.limit:
+        changed = changed[:a.limit]
+
+    ok = fail = 0
+    t0 = time.time()
+    for i, f in enumerate(changed, 1):
+        txt = head_of(os.path.join(ROOT, f['path']))
+        if len(txt) < 80:
+            s, tags = fallback_summary(f['path'], txt), []
+            ok += 1
+        else:
+            if not health():
+                ensure_server()
+            try:
+                s, tags = parse(ask(f['path'], txt), fallback_summary(f['path'], txt))
+                ok += 1
+            except Exception as e:
+                s, tags = fallback_summary(f['path'], txt), []
+                fail += 1
+                print(f'  ! {f["path"]}: {str(e)[:60]}')
+        prev[f['path']] = {'path': f['path'], 'size': f['size'], 'mtime': f['mtime'],
+                           'tier': 'A', 's': s, 'tags': tags,
+                           'date': time.strftime('%Y-%m-%d', time.localtime(f['mtime']))}
+        if i % 20 == 0:
+            el = time.time() - t0
+            print(f'  {i}/{len(changed)}  {el/i:.1f}s/个  剩约 {(len(changed)-i)*el/i/60:.1f} 分')
+
+    # Tier B / C 只留路径与元信息，不留摘要
+    for f in allf:
+        if f['tier'] == 'B':
+            old = prev.get(f['path'])
+            prev[f['path']] = {'path': f['path'], 'size': f['size'], 'mtime': f['mtime'],
+                              'tier': 'B', 's': (old or {}).get('s', ''), 'tags': [],
+                              'date': time.strftime('%Y-%m-%d', time.localtime(f['mtime']))}
+        elif f['tier'] == 'C':
+            prev[f['path']] = {'path': f['path'], 'size': f['size'], 'mtime': f['mtime'],
+                              'tier': 'C', 's': '', 'tags': [],
+                              'date': time.strftime('%Y-%m-%d', time.localtime(f['mtime']))}
+
+    # 库里已经不存在 / 已被排除的文件，从索引里剔掉
+    alive = {f['path'] for f in allf}
+    gone = [p for p in prev if p not in alive]
+    for p in gone:
+        prev.pop(p, None)
+    if gone:
+        print(f'剔出 {len(gone)} 条（已删或被排除）')
+
+    with open(FILES, 'w', encoding='utf-8') as fh:
+        for p in sorted(prev):
+            fh.write(json.dumps(prev[p], ensure_ascii=False) + '\n')
+    with open(UNITS, 'w', encoding='utf-8') as fh:
+        for u in units_of(allf):
+            fh.write(json.dumps(u, ensure_ascii=False) + '\n')
+
+    tierA = sum(1 for r in prev.values() if r['tier'] == 'A' and r['s'])
+    tierC = sum(1 for r in prev.values() if r['tier'] == 'C')
+    with open(os.path.join(OUT, 'stamp.json'), 'w', encoding='utf-8') as fh:
+        json.dump({'at': time.strftime('%Y-%m-%dT%H:%M:%S'),
+                   'at_ts': int(time.time()),
+                   'files': len(prev), 'summarized': tierA, 'named': tierC,
+                   'pending': 0 if a.limit == 0 else len(changed)}, fh, ensure_ascii=False, indent=1)
+    print(f'\n完成：本轮 {ok} 成功 / {fail} 失败，用时 {(time.time()-t0)/60:.1f} 分')
+    print(f'索引：{len(prev)} 条（带摘要 {tierA} 条 / 仅登记名字 {tierC} 条）→ {FILES}')
+    print(f'目录：{len(units_of(allf))} 条 → {UNITS}')
+
+    # 只关自己起来的那个：4B-Q8 占 5662/6144 MiB，留着会把显卡锁死
+    if _STARTED:
+        subprocess.run(['pwsh', '-NoProfile', '-File', os.path.join(GK, 'bin', 'start-server.ps1'), '-Stop'],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        print('模型服务已关闭（本次由 build.py 启动）')
+
+
+LOCK = os.path.join(OUT, '.build.lock')
+
+
+def _take_lock():
+    """同时只许一个构建跑：watch.py 每 10 分钟一次，人手一次，撞一起会写出半截索引。"""
+    try:
+        fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        age = time.time() - os.path.getmtime(LOCK)
+        if age > 1800:                      # 半小时还没完，按死锁处理，清掉重来
+            os.remove(LOCK)
+            fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        else:
+            print(f'已有构建在跑（锁 {age:.0f} 秒），本轮跳过')
+            sys.exit(3)
+    os.write(fd, str(os.getpid()).encode())
+    os.close(fd)
+    return lambda: (os.path.exists(LOCK) and os.remove(LOCK))
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    _drop = _take_lock()
+    try:
+        main()
+    finally:
+        _drop()

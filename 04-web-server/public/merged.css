@@ -1,0 +1,141 @@
+/* Web Infinity · merged.css — 文档库 / 分享 页内视图
+   皮肤层是 wi-skin.css（终末地纸面：--bg 米色、0 圆角、发丝线、实心黄块选中）。
+   这里只补 wi-skin 没覆盖到的新结构，一律沿用它的几何：0 圆角、1px 线、单色块、
+   等宽小字大写标签。颜色全部走 token，深浅色自动跟随。 */
+
+/* ---------- 版心节奏 ---------- */
+.mg-top{margin:2px 0 13px}
+.mg-top .search{flex:1 1 320px}
+.mg-top .btn{height:38px}
+.mg-filter{margin:12px 0 5px;gap:10px}
+.mg-chips{gap:6px;margin:13px 0 2px}
+.mg-kicker{font-family:"DejaVu Sans Mono",monospace;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+
+/* 快捷检索：皮肤已给 .chip 直角与底色，这里只调高度与字距 */
+.chip{height:26px;padding:0 9px;border-radius:0;font-size:9.5px;letter-spacing:.06em;font-weight:400}
+
+/* ---------- 统计读数：借 .stats 的终端读数行为，排成 2×2 发丝表格 ---------- */
+.stats.mg-stats{
+  border:1px solid var(--line);
+  margin:15px 0 2px;
+}
+.stats.mg-stats .stat{padding:9px 13px 8px}
+@media (min-width:761px){
+  html[data-entry-ui="workbench"] .stats.mg-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats.mg-stats .stat:nth-child(odd){border-right:1px solid var(--line)}
+  .stats.mg-stats .stat:nth-last-child(-n+2){border-bottom:0}
+}
+
+/* ---------- 检索结果行（沿用 .list / .item，但把图标框也换成直角） ---------- */
+.mg-hit{cursor:pointer;align-items:flex-start;padding:11px 2px;outline-offset:-2px}
+.mg-hit .item-icon,.mg-srow .item-icon{
+  width:30px;height:30px;border-radius:0;border:1px solid var(--line);
+  background:transparent;color:var(--faint);
+}
+.mg-hit .item-icon .ico,.mg-srow .item-icon .ico{width:15px;height:15px}
+.mg-hit-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px}
+.mg-hit-title{font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:-.005em}
+.mg-hit-line{
+  margin:0;font-size:12px;line-height:1.6;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.mg-hit-foot{
+  display:flex;gap:12px;flex-wrap:wrap;margin-top:5px;
+  font-family:"DejaVu Sans Mono",monospace;font-size:8px;letter-spacing:.06em;color:var(--faint);
+}
+.mg-hit-foot span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- 检索等待：骨架行 + 计时 ---------- */
+.mg-skel{border-top:1px solid var(--line)}
+.mg-skel-row{display:flex;align-items:flex-start;gap:11px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.mg-skel-row:last-child{border-bottom:0}
+.mg-skel-row .sq{width:30px;height:30px;flex:0 0 auto;border:1px solid var(--line);background:transparent}
+.mg-skel-row .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.mg-sk{display:block;height:8px;background:var(--surface-3);animation:mg-pulse 1.3s ease-in-out infinite}
+.mg-sk.w28{width:28%}
+.mg-sk.w62{width:62%}
+.mg-sk.w88{width:88%}
+.mg-sk.w44{width:44%}
+@keyframes mg-pulse{0%,100%{opacity:.45}50%{opacity:.9}}
+.mg-wait{
+  display:flex;align-items:baseline;gap:8px;margin:10px 2px 0;
+  font-family:"DejaVu Sans Mono",monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+}
+.mg-wait b{font-family:"DejaVu Sans",sans-serif;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-2)}
+
+/* ---------- 详情弹窗：直角、发丝线 ---------- */
+.mg-detail{display:flex;flex-direction:column}
+.mg-detail-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:2px}
+.mg-field{margin:14px 0 5px;font-family:"DejaVu Sans Mono",monospace;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.mg-path{
+  font:11.5px/1.6 "DejaVu Sans Mono",Menlo,Consolas,monospace;
+  color:var(--muted);word-break:break-all;background:var(--surface-2);
+  border:1px solid var(--line);border-left:3px solid var(--accent-line);border-radius:0;padding:7px 10px;
+}
+.mg-pre{
+  margin:0;white-space:pre-wrap;word-break:break-word;
+  font:12.5px/1.75 "DejaVu Sans Mono",Menlo,Consolas,monospace;
+  color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);
+  border-radius:0;padding:11px 13px;max-height:46vh;overflow:auto;
+}
+.mg-err{color:var(--bad);font-size:12.5px}
+.mg-note{margin:14px 0 0;font-size:11.5px;line-height:1.6;color:var(--faint)}
+
+/* ---------- 分享 Hub：两张卡拼成一张发丝表 ---------- */
+.mg-hub{
+  display:grid;gap:0;margin:13px 0 2px;
+  border:1px solid var(--line);
+}
+.mg-hub-card{
+  display:flex;flex-direction:column;align-items:flex-start;text-align:left;cursor:pointer;
+  padding:14px 15px 13px;font:inherit;color:inherit;background:transparent;
+  border:0;border-radius:0;box-shadow:none;
+  transition:background .15s var(--ease);
+}
+.mg-hub-card:hover{background:var(--surface-2)}
+.mg-hub-card .ico{width:13px;height:13px;color:var(--faint)}
+.mg-hub-num{
+  font-size:26px;font-weight:700;line-height:1.05;letter-spacing:-.03em;
+  margin:7px 0 1px;font-variant-numeric:tabular-nums;
+}
+.mg-hub-card h2{font-size:12px;font-weight:600;color:var(--ink);letter-spacing:.01em}
+.mg-hub-card p{margin:3px 0 9px;font-size:11px;line-height:1.6;color:var(--muted)}
+.mg-hub-chips{display:flex;flex-wrap:wrap;gap:10px}
+.mg-hub-chip{
+  display:inline-flex;align-items:baseline;gap:4px;padding:0;
+  font-family:"DejaVu Sans Mono",monospace;font-size:8px;letter-spacing:.06em;color:var(--faint);
+}
+.mg-hub-chip i{font-style:normal;font-weight:700;color:var(--ink-2);font-size:10px;font-variant-numeric:tabular-nums}
+@media (min-width:761px){
+  html[data-entry-ui="workbench"] .mg-hub{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mg-hub-card:first-child{border-right:1px solid var(--line)}
+}
+@media (max-width:760px){
+  .mg-hub-card:first-child{border-bottom:1px solid var(--line)}
+}
+
+/* ---------- 分享条目行 ---------- */
+.mg-srow{color:inherit;text-decoration:none;align-items:center}
+.mg-srow:hover{background:var(--surface-2)}
+.mg-srow:focus-visible{outline:1px solid var(--ink);outline-offset:-2px}
+.mg-ext{flex:0 0 auto;color:var(--faint);display:grid;place-items:center;width:22px}
+.mg-ext .ico{width:13px;height:13px}
+.mg-plus{
+  font-family:"DejaVu Sans Mono",monospace;font-size:8px;letter-spacing:0;
+  color:var(--faint);
+}
+.mg-source{margin:12px 2px 0;color:var(--faint);font-size:10.5px}
+.mg-source code{
+  font-family:"DejaVu Sans Mono",monospace;font-size:10px;color:var(--muted);
+  background:var(--surface-2);border:1px solid var(--line);border-radius:0;padding:0 4px;
+}
+
+/* ---------- 切页动效（与侧栏、顶栏同一缓动；弱动效偏好会全局关掉） ---------- */
+.page.mg-in{animation:mg-page-in .18s cubic-bezier(.2,.7,.3,1) both}
+@keyframes mg-page-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+@media (max-width:560px){
+  .mg-top .search{flex:1 1 100%}
+  .mg-top .btn{width:100%}
+  .stats.mg-stats .stat .v{font-size:17px}
+}

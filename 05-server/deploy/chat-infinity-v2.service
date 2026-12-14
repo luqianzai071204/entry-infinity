@@ -1,0 +1,49 @@
+[Unit]
+Description=Chat Infinity 2.0 · Gateway, 豆包 CLI and React UI
+After=network.target entry-infinity.service
+Wants=entry-infinity.service
+
+[Service]
+Type=simple
+User=ei-web
+Group=ei-web
+WorkingDirectory=<srv-dir>/chat-infinity-v2
+EnvironmentFile=-/etc/entry-infinity-ai.env
+Environment=NODE_ENV=production
+Environment=PORT=8098
+Environment=CHAT_BASE_PATH=/chat/
+Environment=CHAT_API_PREFIX=/chat-v2-api
+Environment=CHAT_DIST=<srv-dir>/chat-infinity-v2/dist
+Environment=CHAT_LOGIN_PAGE=<srv-dir>/chat-infinity-v2/server/login.html
+Environment=ENTRY_BASE_URL=http://127.0.0.1:8090
+Environment=CHAT_DB_PATH=<data-dir>/chat-infinity.sqlite
+Environment=CHAT_FILE_DIR=<data-dir>/files
+Environment=DEEPSEEK_BASE_URL=https://api.deepseek.com
+Environment=EI_CLI_BRIDGE_URL=http://127.0.0.1:8096
+Environment=EI_CLI_TIMEOUT_MS=180000
+Environment=EI_CLI_TOKEN=__CLI_TOKEN__
+Environment=CHAT_RATE_MAX=80
+Environment=CHAT_RATE_WINDOW_MS=600000
+Environment=CHAT_MAX_BODY=41943040
+Environment=CHAT_FILE_MAX=41943040
+ExecStart=/usr/bin/node <srv-dir>/chat-infinity-v2/server/gateway.mjs
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=<data-dir>
+MemoryMax=512M
+CPUQuota=50%
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

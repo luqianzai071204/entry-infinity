@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN" data-entry-ui="status"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>服务状态 · Web Infinity</title><link rel="stylesheet" href="/status.css"><link rel="stylesheet" href="/entry-ui.css?v=20261204-wi6"><script src="/status.js" defer></script><link rel="stylesheet" href="/ei-type.css">
+<link rel="stylesheet" href="/ei-palette.css">
+</head>
+<body><main>
+<header><a href="/">∞ Web Infinity</a><span id="identity"></span></header>
+<nav class="entry-services" aria-label="服务"><a href="/">首页</a><a href="/pdlm/">文档库</a><a href="/share/">分享</a><a href="/dsh">DSH</a><a href="/calibre/">书库</a><a href="/monitor/">监控</a></nav>
+<h1>服务状态</h1>
+<p id="summary" class="summary">读取中…</p>
+<p id="maintenance" class="banner" hidden>系统维护中（备份或重启进行中），相关入口暂时返回维护页。</p>
+<section id="cards" class="cards" aria-live="polite"></section>
+<p id="legend" class="legend">运行=常驻；休眠=点击入口时自动唤醒（约 1 秒内）；离线=未启用。数据每 30 秒刷新。</p>
+<footer>与主站共用登录 · 清单见 /etc/dsh-ops/services.json</footer>
+</main></body></html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN" data-entry-ui="workbench">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F3F5FA">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Web Infinity · 私人数字工作台。服务器状态、资料库、Chat Infinity 与 DeepSeek Harness 统一入口。">
+<meta name="apple-mobile-web-app-title" content="Web Infinity">
+<title>Web Infinity</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/entry-ui.css?v=20261207-wi7">
+<link rel="stylesheet" href="/app.css?v=20261207-wi7">
+<script src="/ui.js?v=20261207-wi7" defer></script>
+<script src="/nav-model.js?v=20261207-wi7" defer></script>
+<script src="/overview.js?v=20261207-wi7" defer></script>
+<script src="/ops.js?v=20261207-wi7" defer></script>
+<script src="/library.js?v=20261207-wi7" defer></script>
+<script src="/reader.js?v=20261207-wi7" defer></script>
+<script src="/chat.js?v=20261207-wi7" defer></script>
+<script src="/settings.js?v=20261207-wi7" defer></script>
+<script src="/admin.js?v=20261207-wi7" defer></script>
+<script src="/app.js?v=20261207-wi7" defer></script>
+<script src="/entry-ui.js?v=20261207-wi7" defer></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#/overview">
+      <span class="mark" aria-hidden="true">∞</span>
+      <span class="brand-copy"><b>Web Infinity</b><small>PERSONAL WEB DESK</small></span>
+    </a>
+    <a class="side-compose" href="/pdlm/">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H8l-4 3v-6a8 8 0 1 1 17-5z"/><path d="M12 8v8M8 12h8"/></svg>
+      <span>打开文档库</span>
+    </a>
+    <nav class="nav" id="sideNav" aria-label="主导航"></nav>
+    <nav class="nav" id="sideServices" aria-label="外部服务" hidden></nav>
+    <div class="side-foot">
+      <div class="quota" id="sideQuota" hidden>
+        <div class="row small"><span class="muted">资料库</span><span class="spacer"></span><span id="quotaText"></span></div>
+        <div class="bar"><i id="quotaBar"></i></div>
+      </div>
+      <div class="user" id="sideUser"></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar" id="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开导航"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <a class="mobile-brand" href="#/overview" aria-label="Web Infinity 首页">
+        <span class="mark sm" aria-hidden="true">∞</span>
+        <span class="mobile-brand-copy"><b>Web Infinity</b><small id="mobilePageMeta">总览 · PERSONAL WEB DESK</small></span>
+      </a>
+      <div class="page-heading">
+        <h1 id="pageTitle">总览</h1>
+        <span class="sub" id="pageSub"></span>
+      </div>
+      <span class="spacer"></span>
+      <button class="icon-btn" id="searchBtn" aria-label="检索" title="检索档案 / 会话 / 记忆">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" aria-label="切换深浅色" title="切换深浅色"></button>
+    </header>
+
+    <main class="content">
+      <section class="page active" id="page-overview" aria-label="总览">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="hero-eyebrow"><span class="live-dot"></span> WEB INFINITY <span class="hero-sep">/</span> PRIVATE DESK</div>
+            <h1 id="overviewGreeting">你的私人工作台</h1>
+            <p class="hero-lede">服务器状态、资料与知识库，在一个安静的地方集中查看。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="/pdlm/">统一检索
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+              <a class="btn" href="/dsh">打开 DSH</a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-ring"></div>
+            <div class="hero-orb">∞</div>
+            <span class="hero-caption">SECURE · PRIVATE · YOURS</span>
+          </div>
+        </div>
+
+        <div class="section-head"><h2>系统状态</h2><span class="more small muted" id="statsStamp">每 15 秒更新</span></div>
+        <div class="stats" id="statGrid"></div>
+        <div class="backup-slot" id="backupCard" hidden></div>
+
+        <div class="section-head"><h2>继续阅读</h2><a class="more" href="#/library">全部资料</a></div>
+        <div class="cards" id="readingCards"></div>
+
+        <div class="section-head"><h2>最近文件</h2><a class="more" href="#/library">资料库</a></div>
+        <div class="list" id="recentFiles"></div>
+
+        <div class="section-head"><h2>快捷入口</h2></div>
+        <div class="quick-grid" id="quickLinks"></div>
+        <div class="foot">
+          <p class="entry-font-credit entry-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备2026018042号</a></p>
+<p class="entry-font-credit entry-gongan"><img src="/beian-gongan.png" alt="公安备案图标" width="20" height="22"><a href="https://beian.mps.gov.cn/#/query/webSearch?code=14042902000023" rel="noreferrer" target="_blank">晋公网安备14042902000023号</a></p>
+          <p class="entry-font-credit">界面使用 <a href="/harmonyos-sans-license.txt">HarmonyOS Sans SC</a></p>
+        </div>
+      </section>
+
+      <section class="page" id="page-library" aria-label="资料库">
+        <div class="row wrap">
+          <div class="search">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <input class="input" id="libSearch" type="search" placeholder="搜索文件名、正文、书名" autocomplete="off">
+          </div>
+          <button class="btn" id="libNewProject">新建项目</button>
+          <button class="btn btn-primary" id="libUpload">上传文件</button>
+          <input type="file" id="fileInput" accept=".pdf,.docx,.pptx,.xlsx,.xls,.txt,.md,.markdown,.csv,.json,.html,.htm,.epub" multiple hidden>
+        </div>
+        <div class="row wrap" style="margin:14px 0 12px">
+          <div class="tabs" id="libTabs" role="tablist">
+            <button role="tab" data-tab="files" aria-selected="true">全部文件</button>
+            <button role="tab" data-tab="inbox" aria-selected="false">收件箱</button>
+            <button role="tab" data-tab="projects" aria-selected="false">项目</button>
+            <button role="tab" data-tab="trash" aria-selected="false">回收站</button>
+          </div>
+          <span class="spacer"></span>
+          <span class="small muted" id="libCount"></span>
+        </div>
+        <div id="libBooks" hidden>
+          <div class="section-head" style="margin:18px 0 12px"><h2>书库图书</h2><span class="small muted">与文档同卡，进度由书库保存</span></div>
+          <div class="cards" id="libBooksCards"></div>
+        </div>
+        <div class="list" id="libList"></div>
+        <div id="libSearchPanel" hidden></div>
+        <div class="grid cols-3" id="libProjectGrid" hidden></div>
+      </section>
+
+      <section class="page" id="page-settings" aria-label="设置">
+        <div class="section-head"><h2>外观</h2></div>
+        <div class="card">
+          <div class="row wrap" style="gap:22px">
+            <div>
+              <div class="small muted" style="margin-bottom:6px">主题</div>
+              <div class="tabs" id="themeTabs">
+                <button data-theme="system" class="active">跟随系统</button>
+                <button data-theme="light">浅色</button>
+                <button data-theme="dark">深色</button>
+              </div>
+            </div>
+            <div>
+              <div class="small muted" style="margin-bottom:6px">强调色</div>
+              <div class="row" id="accentRow" style="gap:8px"></div>
+            </div>
+            <div>
+              <div class="small muted" style="margin-bottom:6px">密度</div>
+              <div class="tabs" id="densityTabs">
+                <button data-density="comfortable" class="active">宽松</button>
+                <button data-density="compact">紧凑</button>
+              </div>
+            </div>
+            <div>
+              <div class="small muted" style="margin-bottom:6px">动效</div>
+              <div class="tabs" id="motionTabs">
+                <button data-motion="off" class="active">正常</button>
+                <button data-motion="on">减弱</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head"><h2>账户</h2></div>
+        <div class="card" id="accountCard"></div>
+
+        <div class="section-head" id="settingsAdminHead" hidden><h2>账户管理</h2><span class="more small muted">OWNER / ADMIN</span></div>
+        <div id="settingsAdmin" hidden></div>
+
+        <div class="section-head"><h2>系统</h2></div>
+        <div class="card" id="systemCard"></div>
+      </section>
+
+      <section class="page" id="page-ops" aria-label="运维"></section>
+
+    </main>
+  </div>
+</div>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="底部导航"></nav>
+<div class="sheet" id="sheet" role="presentation"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="reader" id="reader" aria-hidden="true">
+  <div class="rprogress"><i id="rProgress"></i></div>
+  <div class="rhead">
+    <button class="icon-btn" id="readerBack" aria-label="返回">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+    </button>
+    <div class="title"><b id="readerTitle">阅读</b><span id="readerMeta"></span></div>
+    <div class="tabs" id="readerModes" role="tablist"></div>
+    <button class="btn btn-sm btn-ghost" id="readerTools" type="button">工具</button>
+    <button class="btn btn-sm btn-ghost" id="readerNotes" type="button">批注 <span id="readerNoteCount"></span></button>
+    <button class="btn btn-sm btn-ghost" id="readerAi" type="button">AI 分析</button>
+    <a class="btn btn-sm" id="readerDownload" href="#">下载</a>
+    <a class="btn btn-sm btn-ghost" id="readerOpen" href="#" target="_blank" rel="noopener">新窗口</a>
+  </div>
+  <div class="rbody" id="readerBody"></div>
+</div>
+</body>
+</html>

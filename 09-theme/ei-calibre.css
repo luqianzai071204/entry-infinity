@@ -1,0 +1,136 @@
+/* Entry Infinity · 书库(Calibre-Web) 主题层 v2
+   日间=终末地（米白地/黑块/黄点），夜间=罗德岛（黑地/白块/蓝点）。
+   只覆盖外壳与排版，不动封面网格与书籍信息结构。 */
+
+@import url("/ei-type.css");
+
+:root{
+  --ei-bg:#F3EFE4;
+  --ei-panel:#FBF8EF;
+  --ei-ink:#0B0B0B;
+  --ei-muted:#6E6A5C;
+  --ei-line:rgba(11,11,11,.38);
+  --ei-line-soft:rgba(11,11,11,.14);
+  --ei-signal:#E4EF00;
+  --ei-on-signal:#0B0B0B;
+  --ei-block:#0B0B0B;
+  --ei-on-block:#F3EFE4;
+  --ei-field:#FFFFFF;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --ei-bg:#070A0D;
+    --ei-panel:#0C1116;
+    --ei-ink:#F2F5F7;
+    --ei-muted:#93A1AD;
+    --ei-line:rgba(255,255,255,.42);
+    --ei-line-soft:rgba(255,255,255,.14);
+    --ei-signal:#3E9BD6;
+    --ei-on-signal:#05090E;
+    --ei-block:#F2F5F7;
+    --ei-on-block:#070A0D;
+    --ei-field:#0C1116;
+  }
+}
+
+html,body{ background:var(--ei-bg) !important; color:var(--ei-ink) !important; }
+body{
+  font-family:var(--ei-font-ui) !important;
+  font-size:var(--ei-fs-body);
+  line-height:var(--ei-lh-body);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* 外壳：面板、栅格、弹层 */
+.navbar,.navbar-default,.navbar-fixed-top,.navigation,.panel,.well,.modal-content,.dropdown-menu{
+  background:var(--ei-panel) !important;
+  border-color:var(--ei-line) !important;
+  box-shadow:none !important;
+}
+.navbar-default .navbar-nav>li>a,
+.navigation li a{ color:var(--ei-ink) !important; font-size:14px; font-weight:500; }
+
+.navigation .nav-head{
+  color:var(--ei-muted) !important;
+  letter-spacing:.16em;
+  font-size:10px;
+  font-weight:600;
+  text-transform:uppercase;
+}
+.navigation .nav-head:nth-child(1n+2){ border-top-color:var(--ei-line-soft) !important; }
+.navigation li a:hover{ background:var(--ei-signal) !important; color:var(--ei-on-signal) !important; }
+
+/* 直角 */
+.btn,.btn-default,.btn-primary,.btn-success,.btn-info,.form-control,
+.panel,.well,.alert,.badge,.label,.modal-content,.dropdown-menu,.thumbnail,
+.img-rounded,.img-circle{
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+
+/* 主行动 = 块；悬停转黄 */
+.btn-file,
+.navigation .create-shelf a,
+.btn-primary.btn-file,
+.btn.btn-file{
+  background:var(--ei-block) !important;
+  border-color:var(--ei-block) !important;
+  color:var(--ei-on-block) !important;
+  font-weight:600 !important;
+}
+.btn.btn-file:hover,
+.navigation .create-shelf a:hover{
+  background:var(--ei-signal) !important;
+  border-color:var(--ei-signal) !important;
+  color:var(--ei-on-signal) !important;
+}
+.btn-primary,
+.btn-default{
+  background:transparent !important;
+  border-color:var(--ei-line) !important;
+  color:var(--ei-ink) !important;
+  font-size:12px !important;
+  font-weight:600 !important;
+}
+.btn-primary:hover,
+.btn-default:hover{
+  border-color:var(--ei-ink) !important;
+  background:transparent !important;
+}
+
+a{ color:var(--ei-ink) !important; }
+a:hover{ color:var(--ei-muted) !important; }
+
+/* 文字色收敛：书名/标题必须用 ink，作者用 muted，图标 muted */
+h1,h2,h3,h4,h5,.books-header,.section-title,.discover-title{
+  color:var(--ei-ink) !important;
+}
+.book .title, .book .book-title, .book h3{ color:var(--ei-ink) !important; }
+.book .author, .book .authors, .book .meta, .book .series{ color:var(--ei-muted) !important; }
+.navigation li a, .navigation li a span, .list-group-item{ color:var(--ei-ink) !important; opacity:1 !important; }
+.navigation li .glyphicon, .navigation li i{ color:var(--ei-muted) !important; }
+.navbar-default .navbar-brand, .navbar .navbar-nav > li > a{ color:var(--ei-ink) !important; }
+.card-title, .panel-title, .modal-title{ color:var(--ei-ink) !important; }
+.text-muted, small, .small{ color:var(--ei-muted) !important; }
+
+input,select,textarea,.form-control{
+  background:var(--ei-field) !important;
+  border:1px solid var(--ei-line) !important;
+  color:var(--ei-ink) !important;
+  font-family:var(--ei-font-ui) !important;
+  font-size:14px !important;
+}
+
+/* 书籍列表：书名 14/600，作者 13，系列 11 */
+.book .title,
+.book .book-title{ font-size:14px !important; font-weight:600 !important; line-height:1.45 !important; }
+.book .author,
+.book .authors{ font-size:13px !important; color:var(--ei-muted) !important; }
+.book .series,
+.book .meta{ font-size:11px !important; letter-spacing:.04em; color:var(--ei-muted) !important; }
+.book .cover img{ box-shadow:0 0 0 1px var(--ei-line) !important; }
+
+.table > thead > tr > th{ border-bottom-color:var(--ei-line) !important; font-size:11px; letter-spacing:.1em; text-transform:uppercase; }
+.table > tbody > tr > td{ border-top-color:var(--ei-line-soft) !important; }
+hr{ border-color:var(--ei-line-soft) !important; }

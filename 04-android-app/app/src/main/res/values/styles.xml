@@ -1,0 +1,21 @@
+<resources>
+    <!--
+      4.1.0：系统控件的强调色要和 UiAppearance 对齐。
+      以前这里是 #5B4BFF（紫色），而界面实际用的是米白 #FBF8EF / 黑 #0B0B0B / 信号黄 #E4EF00，
+      于是 AlertDialog、按钮涟漪这些系统控件带着紫色，一眼就不统一。
+    -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#0B0B0B</item>
+        <item name="android:windowBackground">#FBF8EF</item>
+        <item name="android:fontFamily">@font/harmonyos_sans_sc_regular</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <style name="AppThemeDark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#F2F5F7</item>
+        <item name="android:windowBackground">#070A0D</item>
+        <item name="android:fontFamily">@font/harmonyos_sans_sc_regular</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

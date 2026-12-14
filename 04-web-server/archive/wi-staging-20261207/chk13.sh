@@ -1,0 +1,2 @@
+grep -n "font-family\|Entry Harmony\|@font-face\|entry-ui-font" <srv-dir>/web-entryinfinity/current/public/entry-ui.css | head -20
+sed -n "1,40p" <srv-dir>/web-entryinfinity/current/public/entry-ui.css

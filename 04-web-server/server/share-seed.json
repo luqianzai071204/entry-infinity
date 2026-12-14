@@ -1,0 +1,228 @@
+[
+  {
+    "id": "github-deepseek-harness",
+    "category": "github",
+    "title": "DeepSeek Harness (DSH)",
+    "url": "https://github.com/deepseek-ai/deepseek-harness",
+    "description": "DeepSeek 官方 Harness，服务器 /harness 的运行时；profile 启动、插件管理和配置检查都通过它。",
+    "tags": ["agent", "runtime", "dsh"],
+    "status": "keep",
+    "pinned": 6,
+    "meta": {
+      "repo": "deepseek-ai/deepseek-harness",
+      "version": "0.2.2-rc.5",
+      "stars": 292206,
+      "language": "TypeScript",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "github-markitdown",
+    "category": "github",
+    "title": "MarkItDown",
+    "url": "https://github.com/microsoft/markitdown",
+    "description": "把 PDF、Office、图片等转成 Markdown；PDLM 文档入库和 dsh-document 的解析后端。",
+    "tags": ["document", "markdown", "parse"],
+    "status": "keep",
+    "pinned": 5,
+    "meta": {
+      "repo": "microsoft/markitdown",
+      "version": "0.1.9",
+      "stars": 200351,
+      "language": "Python",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "github-calibre-web",
+    "category": "github",
+    "title": "Calibre-Web",
+    "url": "https://github.com/janeczku/calibre-web",
+    "description": "浏览器书库；/calibre/ 的图书浏览、在线阅读和下载。",
+    "tags": ["books", "calibre", "reading"],
+    "status": "keep",
+    "pinned": 4,
+    "meta": {
+      "repo": "janeczku/calibre-web",
+      "version": "0.6.27",
+      "stars": 18666,
+      "language": "Python",
+      "license": "GPL-3.0"
+    }
+  },
+  {
+    "id": "github-memos",
+    "category": "github",
+    "title": "Memos",
+    "url": "https://github.com/usememos/memos",
+    "description": "轻量时间线笔记；/memos/ 随笔服务，数据留在自己的 SQLite 里。",
+    "tags": ["notes", "timeline", "self-hosted"],
+    "status": "keep",
+    "pinned": 3,
+    "meta": {
+      "repo": "usememos/memos",
+      "version": "0.31.0",
+      "stars": 64945,
+      "language": "TypeScript",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "github-nginx",
+    "category": "github",
+    "title": "NGINX",
+    "url": "https://github.com/nginx/nginx",
+    "description": "反向代理与 TLS 入口；全站路由、限流、静态资源和 /share/ 转发。",
+    "tags": ["infra", "reverse-proxy", "tls"],
+    "status": "keep",
+    "pinned": 2,
+    "meta": {
+      "repo": "nginx/nginx",
+      "version": "1.24.0",
+      "stars": 34439,
+      "language": "C",
+      "license": "BSD-2-Clause"
+    }
+  },
+  {
+    "id": "github-mihomo",
+    "category": "github",
+    "title": "Mihomo (Clash.Meta)",
+    "url": "https://github.com/MetaCubeX/mihomo/tree/Meta",
+    "description": "Mihomo（原 Clash.Meta）代理内核；mihomo.service 负责出站代理和订阅。",
+    "tags": ["network", "proxy", "clash"],
+    "status": "keep",
+    "pinned": 1,
+    "meta": {
+      "repo": "MetaCubeX/mihomo (Meta 分支)",
+      "version": "v1.19.34",
+      "language": "Go",
+      "license": "GPL-3.0"
+    }
+  },
+  {
+    "id": "github-node",
+    "category": "github",
+    "title": "Node.js",
+    "url": "https://github.com/nodejs/node",
+    "description": "所有自研服务的运行时；Node 24 跑 web-entryinfinity、share-api、agent-gate 和 DSH。",
+    "tags": ["infra", "runtime"],
+    "status": "keep",
+    "meta": {
+      "repo": "nodejs/node",
+      "version": "24.23.0",
+      "stars": 123675,
+      "language": "JavaScript",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "github-sqlite",
+    "category": "github",
+    "title": "SQLite",
+    "url": "https://github.com/sqlite/sqlite",
+    "description": "PDLM、library、share 的嵌入式数据库；FTS5 负责全文检索。",
+    "tags": ["infra", "database", "fts5"],
+    "status": "keep",
+    "meta": {
+      "repo": "sqlite/sqlite",
+      "stars": 11322,
+      "language": "C",
+      "license": "Public Domain"
+    }
+  },
+  {
+    "id": "github-mnemon",
+    "category": "github",
+    "title": "Mnemon",
+    "url": "https://github.com/mnemon-dev/mnemon",
+    "description": "面向 LLM Agent 的持久记忆与知识图谱；PDLM 的 mnemon-draft 卡片生成参考了它的分层记忆思路。",
+    "tags": ["memory", "agent", "knowledge-graph"],
+    "status": "used",
+    "meta": {
+      "repo": "mnemon-dev/mnemon",
+      "version": "0.2.15",
+      "stars": 767,
+      "language": "Go",
+      "license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "github-ocrmypdf",
+    "category": "github",
+    "title": "OCRmyPDF",
+    "url": "https://github.com/ocrmypdf/OCRmyPDF",
+    "description": "给扫描 PDF 加 OCR 文本层；pdlm_ocr.py 的批量 OCR 直接调用它。",
+    "tags": ["ocr", "pdf", "document"],
+    "status": "used",
+    "meta": {
+      "repo": "ocrmypdf/OCRmyPDF",
+      "version": "15.2.0",
+      "stars": 35519,
+      "language": "Python",
+      "license": "MPL-2.0"
+    }
+  },
+  {
+    "id": "github-tesseract",
+    "category": "github",
+    "title": "Tesseract OCR",
+    "url": "https://github.com/tesseract-ocr/tesseract",
+    "description": "OCR 引擎；OCRmyPDF 的中英文识别后端，服务器上跑 5.3.4。",
+    "tags": ["ocr", "engine"],
+    "status": "used",
+    "meta": {
+      "repo": "tesseract-ocr/tesseract",
+      "version": "5.3.4",
+      "stars": 77831,
+      "language": "C++",
+      "license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "github-fail2ban",
+    "category": "github",
+    "title": "Fail2Ban",
+    "url": "https://github.com/fail2ban/fail2ban",
+    "description": "按登录失败次数封禁来源 IP；服务器 SSH 与服务安全基线的一部分。",
+    "tags": ["security", "ssh", "intrusion"],
+    "status": "used",
+    "meta": {
+      "repo": "fail2ban/fail2ban",
+      "version": "1.0.2",
+      "stars": 19208,
+      "language": "Python",
+      "license": "GPL-2.0"
+    }
+  },
+  {
+    "id": "github-zustand",
+    "category": "github",
+    "title": "Zustand",
+    "url": "https://github.com/pmndrs/zustand",
+    "description": "React 状态管理；Chat Infinity 前端 bundle 里用到的轻量 store。",
+    "tags": ["frontend", "react", "state"],
+    "status": "used",
+    "meta": {
+      "repo": "pmndrs/zustand",
+      "stars": 59248,
+      "language": "TypeScript",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "github-katex",
+    "category": "github",
+    "title": "KaTeX",
+    "url": "https://github.com/KaTeX/KaTeX",
+    "description": "网页数学排版；Chat Infinity 的公式渲染与字体资源。",
+    "tags": ["frontend", "math", "typesetting"],
+    "status": "used",
+    "meta": {
+      "repo": "KaTeX/KaTeX",
+      "stars": 20587,
+      "language": "TypeScript",
+      "license": "MIT"
+    }
+  }
+]

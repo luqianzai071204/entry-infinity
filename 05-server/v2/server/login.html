@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F1117">
+  <title>Chat Infinity 2.0 · 登录</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: #0F1117; color: #E8EBF4;
+      font: 15px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: grid; place-items: center; padding: 24px;
+    }
+    .wrap { width: min(420px, 100%); }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .mark {
+      width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+      background: linear-gradient(145deg, #B3A6FF, #7A68F0); color: #10131D;
+      font-weight: 800; font-size: 18px; box-shadow: 0 8px 24px rgba(122,104,240,.22);
+    }
+    .brand h1 { font-size: 20px; margin: 0; letter-spacing: -.02em; }
+    .brand p { margin: 2px 0 0; color: #78829B; font-size: 12px; }
+    .card {
+      background: #1A1E2B; border: 1px solid #2E3448; border-radius: 16px; padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.28);
+    }
+    .card h2 { font-size: 16px; margin: 0 0 4px; }
+    .card > p { color: #A6AEC4; font-size: 13px; margin: 0 0 18px; }
+    label { display: block; color: #A6AEC4; font-size: 12px; margin: 0 0 6px; }
+    input {
+      width: 100%; height: 44px; padding: 0 14px; color: #E8EBF4; background: #222738;
+      border: 1px solid #2E3448; border-radius: 12px; outline: none; font: inherit;
+    }
+    input:focus { border-color: #7A68F0; box-shadow: 0 0 0 3px rgba(122,104,240,.16); }
+    .field { margin-bottom: 14px; }
+    .submit {
+      width: 100%; height: 44px; margin-top: 6px; border: 0; border-radius: 12px; cursor: pointer;
+      background: linear-gradient(135deg, #B3A6FF, #7A68F0); color: #10131D; font: 600 14px/1 inherit;
+    }
+    .submit:disabled { opacity: .55; cursor: wait; }
+    .error {
+      display: none; margin: 12px 0 0; padding: 10px 12px; color: #F08A98;
+      background: rgba(240,138,152,.08); border: 1px solid rgba(240,138,152,.28);
+      border-radius: 10px; font-size: 13px;
+    }
+    .foot { margin-top: 14px; color: #78829B; font-size: 12px; text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand">
+      <div class="mark">◈</div>
+      <div>
+        <h1>Chat Infinity</h1>
+        <p>by Entry · v2.0 · 对话与工作</p>
+      </div>
+    </header>
+    <section class="card">
+      <h2>进入工作台</h2>
+      <p>使用 Entry Infinity 账号登录。模型 Key 由服务端管理，不下发到浏览器。</p>
+      <form id="login">
+        <div class="field">
+          <label for="username">账号</label>
+          <input id="username" name="username" autocomplete="username" value="owner" required>
+        </div>
+        <div class="field">
+          <label for="password">密码</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="submit" id="submit" type="submit">登录并开始</button>
+        <div class="error" id="error" role="alert"></div>
+      </form>
+    </section>
+    <footer class="foot">DeepSeek + 豆包 CLI · 服务端代理 · 会话可跨设备同步</footer>
+  </main>
+  <script>
+    const form = document.getElementById('login');
+    const errorBox = document.getElementById('error');
+    const submit = document.getElementById('submit');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorBox.style.display = 'none';
+      submit.disabled = true;
+      submit.textContent = '正在登录...';
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('username').value.trim(),
+            password: document.getElementById('password').value,
+          }),
+        });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok || body.ok !== true) throw new Error(body.error || '登录失败');
+        location.replace('./');
+      } catch (error) {
+        errorBox.textContent = error instanceof Error ? error.message : String(error);
+        errorBox.style.display = 'block';
+        submit.disabled = false;
+        submit.textContent = '登录并开始';
+      }
+    });
+  </script>
+</body>
+</html>

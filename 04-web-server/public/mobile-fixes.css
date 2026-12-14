@@ -1,0 +1,19 @@
+/* Keep navigation usable without expanding a narrow viewport. */
+.main,.topbar,.crumb{min-width:0}
+.topbar .crumb{flex:1;overflow-x:auto}
+.topbar .tab-strip{display:flex;white-space:nowrap;min-width:0}
+.topbar .tab-strip button{flex-shrink:0}
+.top-actions{flex-shrink:0}
+.task-record{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.task-record small{display:block;margin-top:4px;color:var(--muted)}
+@media(max-width:640px){
+ .topbar{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:6px;padding-left:10px;padding-right:10px}
+ .topbar .crumb{width:auto;max-width:none;overflow-x:auto}
+ .top-actions{gap:6px;white-space:nowrap}
+ .top-actions .text-btn{white-space:nowrap;padding:5px}
+ .top-actions>.source{display:none}
+ .topbar .tab-strip button{padding:7px 5px;font-size:11px}
+ .console-heading{align-items:flex-start;gap:12px;flex-wrap:wrap}
+ .traffic-top{flex-wrap:wrap}
+ dialog form>*{min-width:0;max-width:100%}
+}

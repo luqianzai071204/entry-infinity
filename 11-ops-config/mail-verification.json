@@ -1,0 +1,52 @@
+{
+  "enabled": true,
+  "sender_roles": [
+    "primary_163",
+    "backup_qq"
+  ],
+  "recipient_count": 1,
+  "test_mails_accepted_by_smtp": 4,
+  "inbox_receipt_confirmed": true,
+  "tests": [
+    {
+      "test": "primary_163_direct",
+      "ok": true,
+      "uncertain": false,
+      "errors": [],
+      "deliveries": [
+        {
+          "sender": "primary_163",
+          "accepted_count": 1,
+          "tls": "TLSv1.3"
+        }
+      ]
+    },
+    {
+      "test": "backup_qq_direct",
+      "ok": true,
+      "uncertain": false,
+      "errors": [],
+      "deliveries": [
+        {
+          "sender": "backup_qq",
+          "accepted_count": 1,
+          "tls": "TLSv1.3"
+        }
+      ]
+    },
+    {
+      "test": "simulated_primary_outage_alert",
+      "ok": true,
+      "sender": "backup_qq",
+      "real_service_interrupted": false
+    },
+    {
+      "test": "recovery_notification",
+      "ok": true,
+      "sender": "primary_163",
+      "real_service_interrupted": false
+    }
+  ],
+  "credential_permissions": "root-only 600",
+  "credentials_shared_with_agents": false
+}

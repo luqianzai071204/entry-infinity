@@ -1,0 +1,170 @@
+[
+  {
+    "id": "A1",
+    "kind": "literal",
+    "target_ord": 2,
+    "target_path": "20_WORK/21_工程/entry-infinity/sessions/2026-12-12-8elite线程适配.md",
+    "q": "BigCores.count 0.818 prime 核"
+  },
+  {
+    "id": "B1",
+    "kind": "paraphrase",
+    "target_ord": 2,
+    "target_path": "20_WORK/21_工程/entry-infinity/sessions/2026-12-12-8elite线程适配.md",
+    "q": "手机跑模型时线程数被算少了是什么原因"
+  },
+  {
+    "id": "A2",
+    "kind": "literal",
+    "target_ord": 5,
+    "target_path": "20_WORK/21_工程/entry-infinity/sessions/2026-12-12-语料检索上线.md",
+    "q": "qq-slice-1.2 split_segments 520 640 80"
+  },
+  {
+    "id": "B2",
+    "kind": "paraphrase",
+    "target_ord": 5,
+    "target_path": "20_WORK/21_工程/entry-infinity/sessions/2026-12-12-语料检索上线.md",
+    "q": "聊天记录怎么切才不会把隔了好几天的对话拼到一起"
+  },
+  {
+    "id": "A3",
+    "kind": "literal",
+    "target_ord": 18,
+    "target_path": "20_WORK/21_工程/entry-infinity/entry-infinity-audit/20-总体设计评审报告.md",
+    "q": "为了统一而再造一套数据"
+  },
+  {
+    "id": "B3",
+    "kind": "paraphrase",
+    "target_ord": 18,
+    "target_path": "20_WORK/21_工程/entry-infinity/entry-infinity-audit/20-总体设计评审报告.md",
+    "q": "这套东西最容易踩的坑是哪几个"
+  },
+  {
+    "id": "A4",
+    "kind": "literal",
+    "target_ord": 88,
+    "target_path": "20_WORK/21_工程/entry-infinity/_HANDOFF.md",
+    "q": "reclaimed= 全量重下 48 块 24MB"
+  },
+  {
+    "id": "B4",
+    "kind": "paraphrase",
+    "target_ord": 88,
+    "target_path": "20_WORK/21_工程/entry-infinity/_HANDOFF.md",
+    "q": "手机端清掉缓存后第一次为什么要把东西全部重新下载一遍"
+  },
+  {
+    "id": "A5",
+    "kind": "literal",
+    "target_ord": 33,
+    "target_path": "20_WORK/21_工程/entry-infinity/entry-infinity-deliverables/34-APK更新交接文档.md",
+    "q": "unsafe-inline CSP 旧白名单"
+  },
+  {
+    "id": "B5",
+    "kind": "paraphrase",
+    "target_ord": 33,
+    "target_path": "20_WORK/21_工程/entry-infinity/entry-infinity-deliverables/34-APK更新交接文档.md",
+    "q": "装上新版之后点某些页面是空白或者打不开，为什么"
+  },
+  {
+    "id": "A6",
+    "kind": "literal",
+    "target_ord": 8,
+    "target_path": "20_WORK/21_工程/entry-infinity/entry-infinity-audit/29-PH-7a实施记录.md",
+    "q": "backup-health-transitions.jsonl 连续第 2 个不健康周期 P0"
+  },
+  {
+    "id": "B6",
+    "kind": "paraphrase",
+    "target_ord": 8,
+    "target_path": "20_WORK/21_工程/entry-infinity/entry-infinity-audit/29-PH-7a实施记录.md",
+    "q": "备份一直坏的话会反复提醒吗，会不会刷屏"
+  },
+  {
+    "id": "A7",
+    "kind": "literal",
+    "target_ord": 175,
+    "target_path": "20_WORK/21_工程/设定集/Archive/01_Plan/三分包_重排/2-GLM5.4/对照件/F038 Specialbuilding_世界观综合设定集_V0.10.md",
+    "q": "苏黎维尼埃 芬诺 珀兰 法林希雅"
+  },
+  {
+    "id": "B7",
+    "kind": "paraphrase",
+    "target_ord": 175,
+    "target_path": "20_WORK/21_工程/设定集/Archive/01_Plan/三分包_重排/2-GLM5.4/对照件/F038 Specialbuilding_世界观综合设定集_V0.10.md",
+    "q": "老作品里那些国家的名字在新世界里换成了哪些"
+  },
+  {
+    "id": "A8",
+    "kind": "literal",
+    "target_ord": 92,
+    "target_path": "20_WORK/21_工程/entry-infinity/_workspace/02_corpus/stage/qq-redacted/_对照表.md",
+    "q": "诚毅北大街57号 软件园3期B15幢"
+  },
+  {
+    "id": "B8",
+    "kind": "paraphrase",
+    "target_ord": 92,
+    "target_path": "20_WORK/21_工程/entry-infinity/_workspace/02_corpus/stage/qq-redacted/_对照表.md",
+    "q": "把聊天记录里的住址和名字遮掉这一步怎么核对有没有遮错"
+  },
+  {
+    "id": "C1",
+    "kind": "expanded",
+    "target_ord": 2,
+    "target_path": "20_WORK/21_工程/entry-infinity/sessions/2026-12-12-8elite线程适配.md",
+    "q": "手机 端侧 模型 推理 线程数 核 数量 判断 少 为什么"
+  },
+  {
+    "id": "C2",
+    "kind": "expanded",
+    "target_ord": 5,
+    "target_path": "20_WORK/21_工程/entry-infinity/sessions/2026-12-12-语料检索上线.md",
+    "q": "聊天 记录 对话 切片 分割 时间 间隔 拼接 一起 问题"
+  },
+  {
+    "id": "C3",
+    "kind": "expanded",
+    "target_ord": 18,
+    "target_path": "20_WORK/21_工程/entry-infinity/entry-infinity-audit/20-总体设计评审报告.md",
+    "q": "设计 错误 避免 坑 常见 问题 清单"
+  },
+  {
+    "id": "C4",
+    "kind": "expanded",
+    "target_ord": 88,
+    "target_path": "20_WORK/21_工程/entry-infinity/_HANDOFF.md",
+    "q": "缓存 删除 清空 重新 下载 全部 第一次 原因"
+  },
+  {
+    "id": "C5",
+    "kind": "expanded",
+    "target_ord": 33,
+    "target_path": "20_WORK/21_工程/entry-infinity/entry-infinity-deliverables/34-APK更新交接文档.md",
+    "q": "新版 页面 打不开 空白 404 路由 原因"
+  },
+  {
+    "id": "C6",
+    "kind": "expanded",
+    "target_ord": 8,
+    "target_path": "20_WORK/21_工程/entry-infinity/entry-infinity-audit/29-PH-7a实施记录.md",
+    "q": "备份 失败 告警 重复 提醒 频率 刷屏"
+  },
+  {
+    "id": "C7",
+    "kind": "expanded",
+    "target_ord": 175,
+    "target_path": "20_WORK/21_工程/设定集/Archive/01_Plan/三分包_重排/2-GLM5.4/对照件/F038 Specialbuilding_世界观综合设定集_V0.10.md",
+    "q": "旧 作品 国家 名字 改名 对应 替换 新 世界"
+  },
+  {
+    "id": "C8",
+    "kind": "expanded",
+    "target_ord": 92,
+    "target_path": "20_WORK/21_工程/entry-infinity/_workspace/02_corpus/stage/qq-redacted/_对照表.md",
+    "q": "聊天 记录 地址 姓名 脱敏 遮 打码 核对"
+  }
+]
