@@ -1,5 +1,9 @@
 # Entry Infinity
 
+> **系统总代号：I · Cygnus（天鹅座）**　｜　模块代号体系见 [`10-architecture/CODENAME.md`](10-architecture/CODENAME.md)（v1.0，2026-12-15 定稿）。
+> 逐模块写法：`层级 · 天体 · 元素(序数) 全名 · 阶段`，例如 `II · Polaris · C(6) 碳 Carbon · alpha`。
+> 标识符只用拉丁字母/数字/连字符（阶段写 alpha/beta/gamma/omega，层级写 I/II/III/IV）。
+
 个人项目集合：围绕一套本地资产/知识管理系统、端侧检索与边缘推理、应用级网络分流、配套 Web 与 Android 客户端的工程归档。
 
 > 本仓库由分散在本机与服务器上的多个工程整理而成，仅收录源码、构建配置与必要的说明文档；运行态数据、凭据、模型与构建产物不入库（见 `.gitignore`）。
