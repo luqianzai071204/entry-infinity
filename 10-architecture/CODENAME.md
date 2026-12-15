@@ -65,6 +65,7 @@
 | Y | 39 | 钇 | Yttrium | 重 · 契约 | 单字母；与 V / W 拉开序数距离 |
 | W | 74 | 钨 | Tungsten | 重 · 留存 | 单字母，重型留存；符号 W 源自 Wolfram |
 | U | 92 | 铀 | Uranium | 重 · 退役 | 单字母，最重元素，配退役封存 |
+| Cl | 17 | 氯 | Chlorine | 中 · 记录 | 双字母，与 C(6) 碳不混；氯=黄绿，配"留痕显影" |
 | V | 23 | 钒 | Vanadium | 中 · 基体 | 单字母，首字母 V 全新不撞；钒是结构钢的强化基体，配"内容基座" |
 
 选号规则（2026-12-15 修订，全表放开）：
@@ -81,6 +82,7 @@
 | 目录 | 层级 | 天体框架 | 天体代号（序列） | 阶段 | 元素缩写(序数) · 全名 | 一句定位 |
 |---|---|---|---|---|---|---|
 | `00-canopus/` | II | 恒星 | Canopus 老人星 | alpha→gamma | V(23) · 钒 Vanadium | 资产库内容层：文件本体 + `00_ATLAS` 账（登记总账/索引/流水/决策链），随库同仓 |
+| `12-clio/` | IV | 小行星 | Klio 克利俄（小行星 84） | alpha→beta | Cl(17) · 氯 Chlorine | 过程库：trace 发号跟随、命令级流水、轨迹回捞、脱敏与留存；只记过程不判对错，删掉不影响 AS |
 | `02-polaris/` | II | 恒星 | Polaris 北极星 | alpha→gamma | C(6) · 碳 Carbon | 资产库工装层：准入门禁、索引代码、工具集、常驻服务（2026-12-15 由 02-asset-system 改名） |
 | `03-pdlm/` | II | 恒星 | Vega 织女 | alpha→gamma | N(7) · 氮 Nitrogen | PDLM 检索原型、嵌入索引、服务端网关 |
 | `01-network-router/` | II | 恒星 | Altair 牵牛 | alpha→gamma | B(5) · 硼 Boron | 应用级 / TUN 分流规则、守护与回退 |
