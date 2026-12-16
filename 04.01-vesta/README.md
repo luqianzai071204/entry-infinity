@@ -88,3 +88,48 @@ sudo ei-arch dump-nginx
 - 正则 location 的匹配顺序按文件顺序模拟；nginx 的完整优先级（尤其是嵌套正则）比这更复杂。当前站点只有 1 条正则（`/monitor/`），够用。
 - `include` 进来的 snippet 若新增 location，`ei-arch` 不会解析；`sudo ei-arch check` 会用 `nginx -T` 的 location 计数提示漂移。
 - `check` 的发布一致性只比对 `readlink` / `/api/version.json` / `RELEASE.md` 三个来源；`entry-deploy` 已冻结，`state.json` 只作为历史值记录，不再作为当前发布依据。
+
+## 这是什么
+
+全仓的**架构档案柜**：分类规范、路由清单、服务台账、认证契约四份权威文档放一处，谁要查"这个项目叫什么号、服务走哪个路由、认证怎么约的"，只看这一个目录。
+
+它不是代码，是**判据**——其它模块的 README、目录名、门禁规则都以这里的文件为准。
+
+## 结构
+
+| 文件 | 内容 |
+| --- | --- |
+| `CLASSIFICATION.md` | **分类体系 v2.0 权威规范**：七类目、15 个项目、子分类号规则、命名纪律、取号流程、迁移批次 |
+| `CODENAME.md` | v1.0 旧代号体系的**废弃指针**（约 25 行），只留废止理由与翻历史的命令 |
+| `ROUTES.md` | 路由清单，自动生成：入口路径 → 上游服务 |
+| `services.json` | 服务台账：端口、绑定地址、单元名、健康判据 |
+| `AUTH-CONTRACT.md` | 认证契约：Cookie 形态、令牌哈希、会话生命周期 |
+
+体量：6 个文件 / 52K。
+
+## 怎么跑
+
+不用跑，全是文档与一份 JSON 台账。校验方式：
+
+```bash
+python3 -c "import json;json.load(open('04.01-vesta/services.json'))"   # 台账 JSON 合法性
+bash 04.02-pallas/tools/prepublish-check.sh                            # 门禁会对照本目录规范
+```
+
+## 数据与凭据
+
+- 台账只写端口、单元名、路由前缀，**不写域名、不写 IP、不写令牌**。
+- `AUTH-CONTRACT.md` 描述机制（scrypt / 签名 Cookie / SHA-256 哈希），不含任何实际密钥或口令。
+
+## 实测
+
+2026-12-16：
+
+- `services.json` JSON 解析：**通过**。
+- 规范自洽性：门禁 A–E 段全通过、F 段按本目录的六段要求逐个模块核对，13 个模块已补齐、剩 0 项。
+- 交叉核对：`CLASSIFICATION.md` 表 B 的 15 行与磁盘实际目录逐一比对，13 个在仓、2 个（`05.01` / `05.02`）按规则不进公开仓，**无失配**。
+
+## 相关
+
+- `04.02-pallas` — 门禁与部署档案，判据取自本目录。
+- 全部 13 个模块 — 名字与号都从这里的表 B 来。

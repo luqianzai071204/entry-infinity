@@ -88,3 +88,46 @@ sudo python3 /var/backups/dsh-recovery/20261025-operations/rollback.py
 回滚会停止并禁用本轮新增定时器、恢复之前的启动与日志配置、恢复精简前的服务状态；保留备份与监控数据。回滚前先确认没有备份或验证任务正在执行。
 
 仍需用户决定或参与：发件/收件邮箱及授权码、真实邮件测试、异地备份位置及独立保存的加密恢复密钥、外部心跳监测目的地、整机重启和 Tailscale 故障救援演练。本轮没有修改密码、云安全组、计费产品或执行整机重启。
+
+## 这是什么
+
+**运行与发布档案柜 + 公开仓门禁**：部署历史、部署归档清单、应用/文档/邮件/验证记录、以及那个决定"能不能推公开仓"的脚本。想查"哪天部署了什么、上次怎么回滚、这次为什么被门禁拦"，看这里。
+
+## 结构
+
+| 文件 | 内容 |
+| --- | --- |
+| `tools/prepublish-check.sh` | **发布门禁**：A 凭据文件名 / B 密钥内容 / C 内网地址与个人路径 / D 体积上限 / E 运行态与临时文件 / F 模块六段结构 |
+| `deploy-history.md` / `deploy-archives.md` | 部署流水与归档包清单 |
+| `apps-verification.json` / `document-verification.json` / `mail-verification.json` / `verification.json` | 各面验证记录 |
+| `services.json` | 部署侧服务台账（端口/单元/健康判据） |
+| `node-red-README.md` / `mail-README.md` / `files-and-documents-README.md` | 三个子系统的说明 |
+
+体量：12 个文件 / 80K。
+
+## 怎么跑
+
+```bash
+bash 04.02-pallas/tools/prepublish-check.sh              # 提醒模式，退出码 0 = 可推
+EI_GATE_STRICT=1 bash 04.02-pallas/tools/prepublish-check.sh   # 严格模式，F 段也阻断
+```
+
+已挂 `.githooks/pre-push`（`git config --local core.hooksPath .githooks`），`git push` 自动跑，不通过直接拦下。
+
+## 数据与凭据
+
+- 门禁只**读**文件内容做判定，不上传、不联网、不留日志。
+- 档案本身已脱敏：内网地址、个人主目录、令牌文件名一律不出现（否则会被自己的 C 段拦下）。
+
+## 实测
+
+2026-12-16：
+
+- 门禁自身跑通：当前仓 **A–E 全通过、F 段提醒 0 项、退出码 0**。
+- 有效性验证：改名后曾发现 F 段枚举正则仍是 `^[0-9]{2}-`，对新目录名静默失效（"永远通过却什么都不查"），已改为 `^[0-9]{2}\.[0-9]{2}-`，改后立刻正确列出 13 个模块。
+- 真实拦截记录：C 段查出 `tun/diag.ps1` 等脚本里写死的内网网关，已改为运行时取默认网关；A 段查出的令牌文件名类文件已排除入库。
+
+## 相关
+
+- `04.01-vesta` — 门禁 F 段的判据（六段名）与分类规范都源自那里。
+- 所有模块 — 推送前都要过这道闸。
