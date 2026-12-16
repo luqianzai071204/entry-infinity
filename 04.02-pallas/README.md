@@ -1,6 +1,6 @@
-# 11-ops-config · Pallas 智神星
+# 04.02-pallas · 运维注册与部署历史
 
-> 分类号 **04.02** · Pallas 智神星 · 档案　｜　规范见 [../10-architecture/CLASSIFICATION.md](../10-architecture/CLASSIFICATION.md)
+> 分类号 **04.02** · Pallas 智神星 · 档案　｜　规范见 [../04.01-vesta/CLASSIFICATION.md](../04.01-vesta/CLASSIFICATION.md)
 
 > 邮件补充：163 主发、QQ 备用已配置并启用，用户确认四封测试邮件全部收到。SMTP 授权码仅存服务器 root 配置；详见同目录 mail-runbook.md。此前文档中“SMTP尚未配置”的描述已由本次配置替代。
 

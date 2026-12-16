@@ -1,6 +1,6 @@
-# 04-web-server · Ceres 谷神星
+# 03.02-ceres · Web 服务端
 
-> 分类号 **03.02** · Ceres 谷神星 · 前台　｜　规范见 [../10-architecture/CLASSIFICATION.md](../10-architecture/CLASSIFICATION.md)
+> 分类号 **03.02** · Ceres 谷神星 · 前台　｜　规范见 [../04.01-vesta/CLASSIFICATION.md](../04.01-vesta/CLASSIFICATION.md)
 
 独立 Node.js Web 服务：账户认证（scrypt + 签名 HttpOnly Cookie）、静态资源、书库/文档服务、只读主机指标、DeepSeek 余额查询；可选的 DSH 只读桥接。
 

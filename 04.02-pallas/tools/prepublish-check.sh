@@ -2,7 +2,7 @@
 # prepublish-check.sh — 公开仓库推送前门禁（离线、只读、不改任何文件）
 #
 # 用法：
-#   bash 11-ops-config/tools/prepublish-check.sh      # 体检当前仓库已跟踪文件
+#   bash 04.02-pallas/tools/prepublish-check.sh      # 体检当前仓库已跟踪文件
 #   EI_GATE_STRICT=1 bash ...                         # README 结构缺失也计为阻断
 #
 # 退出码：0 = 可推送；1 = 有阻断项
@@ -84,7 +84,7 @@ done
 sec "F 模块说明件结构（六段）"
 f6=0
 for dir in */; do
-  [[ "$dir" =~ ^[0-9]{2}- ]] || continue
+  [[ "$dir" =~ ^[0-9]{2}\.[0-9]{2}- ]] || continue
   r="${dir}README.md"
   if [ ! -f "$r" ]; then printf '  %s缺 README%s\n' "$Y" "$N"; f6=$((f6+1)); continue; fi
   missing=""

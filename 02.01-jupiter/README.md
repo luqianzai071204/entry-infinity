@@ -1,6 +1,6 @@
-# 05-server · Jupiter 木星（服务器部署工程）
+# 02.01-jupiter · 服务器部署工程
 
-> 分类号 **02.01** · Jupiter 木星 · 服务　｜　规范见 [../10-architecture/CLASSIFICATION.md](../10-architecture/CLASSIFICATION.md)
+> 分类号 **02.01** · Jupiter 木星 · 服务　｜　规范见 [../04.01-vesta/CLASSIFICATION.md](../04.01-vesta/CLASSIFICATION.md)
 
 线上服务器上的网关服务、部署脚本、systemd unit、nginx 片段与维护/迁移/备份脚本。
 

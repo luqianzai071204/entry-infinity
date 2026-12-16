@@ -1,6 +1,6 @@
-# 04-android-app · Mars 火星
+# 03.03-mars · Android 客户端
 
-> 分类号 **03.03** · Mars 火星 · 前台　｜　规范见 [../10-architecture/CLASSIFICATION.md](../10-architecture/CLASSIFICATION.md)
+> 分类号 **03.03** · Mars 火星 · 前台　｜　规范见 [../04.01-vesta/CLASSIFICATION.md](../04.01-vesta/CLASSIFICATION.md)
 
 Entry Infinity 是 `https://entryinfinity.xyz/` 的专用 Android 客户端。它使用设备自带的系统 WebView。applicationId 为 `xyz.entryinfinity.one`（namespace `xyz.entryinfinity.app`），测试包加 `.debug` 后缀。最低 Android 8（API 26）。启动图标为临时的 ∞ 标识。
 

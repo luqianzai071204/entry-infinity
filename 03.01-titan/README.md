@@ -1,6 +1,6 @@
-# 04-web-frontend · Titan 土卫六
+# 03.01-titan · Web 前端
 
-> 分类号 **03.01** · Titan 土卫六 · 前台　｜　规范见 [../10-architecture/CLASSIFICATION.md](../10-architecture/CLASSIFICATION.md)
+> 分类号 **03.01** · Titan 土卫六 · 前台　｜　规范见 [../04.01-vesta/CLASSIFICATION.md](../04.01-vesta/CLASSIFICATION.md)
 
 English | [简体中文](README.zh-CN.md)
 
