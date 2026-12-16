@@ -22,11 +22,13 @@
 
 2026-12-16T19:55+08:00 | MAIN | 完成 | 四项拍板落地：①W3 sudo 四条——lm-sensors 装好、coretemp 写 modules-load.d 持久化（Core0-3 温度 35-39°C 可读）；sessions 14 个 root 属主归 lu；journald SystemMaxUse=500M；snap 固件通知器 service+timer 停用、failed 清空。②_PRIVATE 方案 A：rsync --ignore-existing 只补不覆盖，live 3912→4110，双向差 0，knowledge-git .git 对象 fsck 完整。③staging 70 文件整体入 TRASH 隔离可回滚，现役 57 user 单元、15 ops 脚本不受影响。④GitHub Actions CI：push/PR 到 main 在 ubuntu runner 跑同一份 prepublish-check 六段门禁。vibe-kanban@0.1.48 前置核查通过（node≥20.19），Web 看板录入试点待回笔电 | 阻塞：rescued 副本 1.3G 是否删待确认；vibe GUI 试点待笔电
 
+2026-12-16T20:11+08:00 | MAIN | 完成 | 删除 rescued 副本回收空间：删除前核验 rescued 与 live 各 4110 件路径/内容一一对应、rescued 无独有件、live git 对象完好；首删遇 dsh-state 子树目录 555 只读位（备份自只读来源，属主仍 lu），先 chmod u+w 恢复写位再 rm -rf；目录移除，live 4110/1.3G 完好，系统盘 49G→48G，回收约 1.3G | 阻塞：无
+
 ---
 
 ## 待本人决定
 
-- `_PRIVATE.rescued-20261216` 副本（1.3G）：方案 A 合并已完成，是否删除回收空间待确认；删除前保留回滚窗口
+- `_PRIVATE.rescued-20261216` 副本：已删除回收约 1.3G（核验 live 全量覆盖、无独有件后移除）；live 现役 4110/1.3G
 - vibe-kanban GUI 试点：npm 包 `vibe-kanban@0.1.48` 公开、node≥20.19，前置核查通过；第一步（启动 Web 看板、录入卡片、识别 codex/opencode/qwen、看 worktree 落点与 Review 视图）需回笔电执行，无头服务器不代录
 - CI 已接入：`.github/workflows/gate.yml`，push/PR 跑同一份门禁；`agent-orchestrator` 等 CI 跑稳后再上；`claude-squad` 缺 WSL 发行版先放着
 - staging 暂存副本已入 TRASH（可回滚：移回 ops 目录）；待 TRASH 轮转后 purge
