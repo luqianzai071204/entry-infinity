@@ -98,9 +98,26 @@
 | `04.03-halley/` | `08-legacy-chatapp/` |
 | `05.01-canopus/` | `00-canopus/` |
 | `01.01-polaris/` | `02-polaris/`（二批前身为 `02-asset-system/`） |
-| `05.02-klio/` | `12-clio/` |
+| `05.02-klio/` | `12-clio/`（旧拼写 clio 已废止，统一 Klio） |
 
 > `05.02` Klio 取小行星 84 号（Klio，缪斯之一），保留 v1.0 的天体名，不重取。
+
+### 别名与容错（认名先查这里）
+
+历史上同一组件被叫过很多名字。**规范名只有两个：`klio`、`polaris`**；下表只用于"别人说的是谁"。
+
+| 别人可能这么说 | 指的是 | 落地入口 |
+|---|---|---|
+| `as` / `AS` / `assetsys` / `AssetSystem` / `assetsystem` / `02-asset-system` / `02-polaris` | **polaris**（资产系统底座） | `~/as`、`~/assetsys`、`~/assetsystem`、`~/02-polaris` 均软链到 `~/01.01-polaris`；命令是 `asset` / `assetcli` |
+| `clio` / `Clio` / `Cleo` / `12-clio` | **klio**（过程库） | `~/05.02-klio`；命令 `klio`；`~/.local/bin/clio` 是转发壳，会自动改叫 `klio` 并提示 |
+| `canopus` / `00-canopus` / `repo-lib` / `个人资产库` | **canopus**（内容库，未改名） | `~/05.01-canopus` |
+
+**认名规则（给 AI 和脚本）**：
+1. 先查上表，命中就用规范名。
+2. 认不出就跑 `asset where` —— 它直接打印三个根（机制根 / 内容根 / 过程库），比猜目录可靠。
+3. 环境变量老写法 `CLIO_*` 仍被 `klio` 接受（自动映射成 `KLIO_*` 并在 stderr 提示），但新脚本一律写 `KLIO_*`。
+4. 兼容层只是兜底，不是第二套命名：任何新文档、新脚本都不许再写 `as` / `clio`。
+
 > `05.01` 与 `05.02` 是"货"，不进公开仓：前者 45G 含文件本体，后者含过程流水与脱敏前原文。
 
 ---
