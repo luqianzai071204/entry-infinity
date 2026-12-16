@@ -14,10 +14,13 @@
 <link rel="stylesheet" href="/wi-skin.css?v=20261209-mg4">
 <link rel="stylesheet" href="/merged.css?v=20261209-mg4">
 <link rel="stylesheet" href="/polish.css?v=20261209-mg4">
-<script src="/ui.js?v=20261209-mg4" defer></script>
+<link rel="stylesheet" href="/dual.css?v=20261216-dualview">
+<link rel="stylesheet" href="/showcase.css?v=20261216-show1">
+<link rel="stylesheet" href="/ei-type.css?v=20261216-type1">
+<script src="/ui.js?v=20261216-dualview" defer></script>
 <script src="/nav-model.js?v=20261209-mg4" defer></script>
-<script src="/overview.js?v=20261209-mg4" defer></script>
-<script src="/ops.js?v=20261209-mg4" defer></script>
+<script src="/overview.js?v=20261216-dualview" defer></script>
+<script src="/ops.js?v=20261216-dualview" defer></script>
 <script src="/library.js?v=20261209-mg4" defer></script>
 <script src="/search.js?v=20261209-mg4" defer></script>
 <script src="/reader.js?v=20261209-mg4" defer></script>
@@ -103,14 +106,15 @@
         <aside class="wi-console" aria-label="服务器实时状态">
           <div class="wi-console-head">
             <span>SERVER / LIVE</span>
-            <span class="live"><i></i>ONLINE</span>
+            <span class="live-pair"><span class="live" id="liveCloud"><i></i>云端</span><span class="live" id="liveLocal"><i></i>本地</span></span>
           </div>
           <div class="wi-block">
             <h2>∞</h2>
             <div class="cn">档案 · 记忆 · 会话</div>
           </div>
           <div class="section-head"><h2>系统状态</h2><span class="more" id="statsStamp">每 15 秒更新</span></div>
-          <div class="stats" id="statGrid"></div>
+          <div class="dual-note" id="dualNote" hidden></div>
+          <div class="dual" id="statGrid"></div>
           <div class="backup-slot" id="backupCard" hidden></div>
           <div class="section-head"><h2>快捷入口</h2></div>
           <div class="quick-grid" id="quickLinks"></div>

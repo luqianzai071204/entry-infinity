@@ -66,7 +66,7 @@ html[data-entry-ui="workbench"] .brand{
 }
 html[data-entry-ui="workbench"] .brand .mark{
   width:30px;height:30px;border-radius:0;background:var(--ink);background-image:none;
-  color:var(--bg);font-size:17px;box-shadow:none;font-family:"DejaVu Sans",sans-serif;
+  color:var(--bg);font-size:17px;box-shadow:none;font-family:"MiSans",sans-serif;
 }
 html[data-entry-ui="workbench"] .brand-copy b{font-size:12.5px;letter-spacing:.10em;font-weight:700}
 html[data-entry-ui="workbench"] .brand-copy small{font-size:7.5px;letter-spacing:.16em;color:var(--muted);margin-top:4px}
@@ -79,7 +79,7 @@ html[data-entry-ui="workbench"] .side-compose kbd{display:none}
 html[data-entry-ui="workbench"] .nav{padding:0;gap:0}
 html[data-entry-ui="workbench"] .nav .nav-label{
   padding:12px 16px 7px;font-size:7px;letter-spacing:.22em;color:var(--faint);
-  font-family:"DejaVu Sans Mono",monospace;text-transform:uppercase;
+  font-family:var(--ei-font-mono,Consolas,monospace);text-transform:uppercase;
 }
 html[data-entry-ui="workbench"] .nav a{
   border-radius:0;padding:9px 16px;font-size:11.5px;letter-spacing:.04em;
@@ -107,7 +107,7 @@ html[data-entry-ui="workbench"] .topbar{
   backdrop-filter:blur(8px);border-radius:0;
 }
 html[data-entry-ui="workbench"] .page-heading h1{font-size:15px;letter-spacing:.02em;font-weight:700}
-html[data-entry-ui="workbench"] .page-heading .sub{font-family:"DejaVu Sans Mono",monospace;font-size:8px;letter-spacing:.14em;color:var(--faint)}
+html[data-entry-ui="workbench"] .page-heading .sub{font-family:var(--ei-font-mono,Consolas,monospace);font-size:8px;letter-spacing:.14em;color:var(--faint)}
 html[data-entry-ui="workbench"] .icon-btn{border-radius:0}
 
 /* ---------- 5. 总览：双栏 ---------- */
@@ -135,7 +135,7 @@ html[data-entry-ui="workbench"] .hero{
 html[data-entry-ui="workbench"] .hero::after{display:none}
 html[data-entry-ui="workbench"] .hero-art{display:none}
 html[data-entry-ui="workbench"] .hero-eyebrow{
-  margin-bottom:12px;color:var(--accent);font-family:"DejaVu Sans Mono",monospace;
+  margin-bottom:12px;color:var(--accent);font-family:var(--ei-font-mono,Consolas,monospace);
   font-size:7.5px;letter-spacing:.2em;font-weight:400;
 }
 html[data-entry-ui="workbench"] .hero-eyebrow::before{
@@ -144,7 +144,7 @@ html[data-entry-ui="workbench"] .hero-eyebrow::before{
 html[data-entry-ui="workbench"] .live-dot{border-radius:0;width:5px;height:5px;box-shadow:none;background:var(--accent);transform:rotate(45deg)}
 html[data-entry-ui="workbench"] .hero h1{
   font-size:clamp(36px,4.2vw,64px);line-height:.94;letter-spacing:-.045em;font-weight:700;
-  max-width:none;font-family:"DejaVu Sans","HarmonyOS Sans SC",sans-serif;
+  max-width:none;font-family:"MiSans","HarmonyOS Sans SC",sans-serif;
 }
 html[data-entry-ui="workbench"] .hero-lede{
   margin:12px 0 0;font-size:10.8px;line-height:1.9;max-width:62ch;color:var(--muted);
@@ -160,12 +160,12 @@ html[data-entry-ui="workbench"] .section-head{
 }
 html[data-entry-ui="workbench"] .section-head h2{
   font-size:9.5px;letter-spacing:.18em;font-weight:400;color:var(--ink-2);
-  font-family:"DejaVu Sans Mono",monospace;
+  font-family:var(--ei-font-mono,Consolas,monospace);
 }
 html[data-entry-ui="workbench"] .section-head h2::before{content:"[ ";color:var(--faint)}
 html[data-entry-ui="workbench"] .section-head h2::after{content:" ]";color:var(--faint)}
 html[data-entry-ui="workbench"] .section-head .more{
-  font-family:"DejaVu Sans Mono",monospace;font-size:7.5px;letter-spacing:.12em;color:var(--muted);
+  font-family:var(--ei-font-mono,Consolas,monospace);font-size:7.5px;letter-spacing:.12em;color:var(--muted);
 }
 
 /* ---------- 8. 按钮 / 输入 ---------- */
@@ -198,11 +198,11 @@ html[data-entry-ui="workbench"] .stat{
 html[data-entry-ui="workbench"] .stat:hover{transform:none;border-color:var(--line)}
 html[data-entry-ui="workbench"] .stat .k{
   flex:1 1 auto;min-width:0;font-size:7px;letter-spacing:.2em;color:var(--muted);
-  font-family:"DejaVu Sans Mono",monospace;font-weight:400;gap:0;
+  font-family:var(--ei-font-mono,Consolas,monospace);font-weight:400;gap:0;
 }
 html[data-entry-ui="workbench"] .stat .k .ico{display:none}
 html[data-entry-ui="workbench"] .stat .v{
-  flex:0 1 auto;max-width:70%;text-align:right;font-family:"DejaVu Sans",sans-serif;
+  flex:0 1 auto;max-width:70%;text-align:right;font-family:"MiSans",sans-serif;
   font-size:20px;font-weight:700;margin:0;letter-spacing:-.01em;line-height:1.1;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
@@ -215,7 +215,7 @@ html[data-entry-ui="workbench"] .stat .meter i{border-radius:0;background:var(--
 html[data-entry-ui="workbench"] .stat .meter i.warn{background:var(--warn)}
 html[data-entry-ui="workbench"] .stat .meter i.bad{background:var(--bad)}
 html[data-entry-ui="workbench"] .stat .foot{
-  flex:0 0 100%;font-family:"DejaVu Sans Mono",monospace;font-size:6.5px;
+  flex:0 0 100%;font-family:var(--ei-font-mono,Consolas,monospace);font-size:6.5px;
   letter-spacing:.06em;color:var(--faint);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 
@@ -269,12 +269,12 @@ html[data-entry-ui="workbench"] .wi-console-head{
   background:transparent;color:var(--accent);border-bottom:1px solid var(--line-strong);padding:9px 16px;
 }
 html[data-entry-ui="workbench"] .wi-console-head em{
-  font-style:normal;font-family:"DejaVu Sans Mono",monospace;font-size:6.5px;letter-spacing:.18em;
+  font-style:normal;font-family:var(--ei-font-mono,Consolas,monospace);font-size:6.5px;letter-spacing:.18em;
   opacity:.68;
 }
 html[data-entry-ui="workbench"] .wi-console-head .live{
   display:flex;align-items:center;gap:5px;font-size:6.5px;letter-spacing:.16em;
-  font-family:"DejaVu Sans Mono",monospace;
+  font-family:var(--ei-font-mono,Consolas,monospace);
 }
 html[data-entry-ui="workbench"] .wi-console-head .live i{
   width:4px;height:4px;background:currentColor;border-radius:50%;display:block;
@@ -289,7 +289,7 @@ html[data-entry-ui="workbench"] .wi-block{
   margin-left:16px;
 }
 html[data-entry-ui="workbench"] .wi-block h2{
-  font-family:"DejaVu Sans",sans-serif;font-size:44px;line-height:.84;letter-spacing:-.02em;
+  font-family:"MiSans",sans-serif;font-size:44px;line-height:.84;letter-spacing:-.02em;
   font-weight:700;margin:0;
 }
 html[data-entry-ui="workbench"] .wi-block .cn{font-size:8.5px;letter-spacing:.18em;margin-top:6px;opacity:.75}
@@ -305,10 +305,10 @@ html[data-entry-ui="workbench"] .wi-console .stats{border-top:0;margin-top:0}
 html[data-entry-ui="workbench"] .wi-meta{
   margin-top:auto;padding:10px 16px 0;border-top:1px solid var(--line);
   display:flex;justify-content:space-between;align-items:flex-end;
-  font-family:"DejaVu Sans Mono",monospace;font-size:6px;letter-spacing:.12em;color:var(--faint);
+  font-family:var(--ei-font-mono,Consolas,monospace);font-size:6px;letter-spacing:.12em;color:var(--faint);
 }
 html[data-entry-ui="workbench"] .wi-meta b{
-  font-family:"DejaVu Sans",sans-serif;font-size:22px;line-height:.8;color:var(--accent);letter-spacing:.01em;
+  font-family:"MiSans",sans-serif;font-size:22px;line-height:.8;color:var(--accent);letter-spacing:.01em;
 }
 html[data-entry-ui="workbench"] .wi-meta b i{font-style:normal;font-size:7px;color:var(--faint)}
 
@@ -316,14 +316,14 @@ html[data-entry-ui="workbench"] .wi-meta b i{font-style:normal;font-size:7px;col
 html[data-entry-ui="workbench"] .wi-log{margin:13px 16px 0;flex:0 0 auto;max-height:260px;overflow:hidden;display:flex;flex-direction:column}
 html[data-entry-ui="workbench"] .wi-log-head{
   display:flex;justify-content:space-between;
-  font-family:"DejaVu Sans Mono",monospace;font-size:7.5px;letter-spacing:.18em;
+  font-family:var(--ei-font-mono,Consolas,monospace);font-size:7.5px;letter-spacing:.18em;
   color:var(--muted);padding-bottom:5px;border-bottom:1px solid var(--line-strong);
 }
 html[data-entry-ui="workbench"] .wi-log-head b{color:var(--accent);font-weight:400}
 html[data-entry-ui="workbench"] .wi-log-list{flex:1;display:flex;flex-direction:column;justify-content:flex-start}
 html[data-entry-ui="workbench"] .wi-log-row{
   display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);
-  font-family:"DejaVu Sans Mono",monospace;font-size:8px;letter-spacing:.02em;color:var(--muted);
+  font-family:var(--ei-font-mono,Consolas,monospace);font-size:8px;letter-spacing:.02em;color:var(--muted);
 }
 html[data-entry-ui="workbench"] .wi-log-row .t{width:34px;flex:0 0 auto;color:var(--faint)}
 html[data-entry-ui="workbench"] .wi-log-row .d{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
@@ -423,7 +423,7 @@ html[data-entry-ui="workbench"] .reader .rhead{
 }
 html[data-entry-ui="workbench"] .reader .rhead .title b{font-size:12px;font-weight:700;letter-spacing:.02em}
 html[data-entry-ui="workbench"] .reader .rhead .title span{
-  font-family:"DejaVu Sans Mono",monospace;font-size:7.5px;letter-spacing:.14em;
+  font-family:var(--ei-font-mono,Consolas,monospace);font-size:7.5px;letter-spacing:.14em;
   text-transform:uppercase;color:var(--faint);margin-top:2px;
 }
 html[data-entry-ui="workbench"] .reader .rhead .btn{height:28px;font-size:9.5px;letter-spacing:.04em;padding:0 9px}
@@ -439,7 +439,7 @@ html[data-entry-ui="workbench"] .reader .rtext blockquote{border-radius:0}
 html[data-entry-ui="workbench"] .reader .rtext pre{background:var(--surface-2);border:1px solid var(--line)}
 html[data-entry-ui="workbench"] .reader .rtext blockquote{border-left:3px solid var(--signal);background:var(--surface-2);color:var(--ink-2);padding:10px 14px}
 html[data-entry-ui="workbench"] .reader .rtext a{border-bottom:1px solid var(--line-strong);text-decoration:none;color:var(--accent)}
-html[data-entry-ui="workbench"] .reader .rtext th{background:var(--surface-2);font-family:"DejaVu Sans Mono",monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+html[data-entry-ui="workbench"] .reader .rtext th{background:var(--surface-2);font-family:var(--ei-font-mono,Consolas,monospace);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
 html[data-entry-ui="workbench"] .sheet{background:rgba(5,9,14,.55);backdrop-filter:none}
 html[data-entry-ui="workbench"] .sheet .panel{border-radius:0;border:1px solid var(--line-strong);box-shadow:none;padding:20px 22px}
@@ -465,7 +465,7 @@ html[data-entry-ui="workbench"] #page-ops .card{border:1px solid var(--line)}
 /* ---------- 8. 状态标签与行内图标 ---------- */
 html[data-entry-ui="workbench"] .tag{
   border:1px solid var(--line);border-radius:0;background:var(--surface-2);color:var(--ink-2);
-  font-family:"DejaVu Sans Mono",monospace;font-size:8px;letter-spacing:.08em;height:auto;
+  font-family:var(--ei-font-mono,Consolas,monospace);font-size:8px;letter-spacing:.08em;height:auto;
   padding:2px 6px;text-transform:uppercase;
 }
 html[data-entry-ui="workbench"] .tag.ok{color:var(--accent);border-color:var(--line-strong);background:transparent}
@@ -492,7 +492,7 @@ html[data-entry-ui="workbench"] .reader .rhead #readerModes .btn{
 html[data-entry-ui="workbench"] .reader .rhead #readerModes #fontLabel,
 html[data-entry-ui="workbench"] .reader .rhead #readerModes #zoomLabel{
   flex:0 0 auto;min-width:34px;text-align:center;
-  font-family:"DejaVu Sans Mono",monospace;font-size:8px;letter-spacing:.02em;color:var(--muted);
+  font-family:var(--ei-font-mono,Consolas,monospace);font-size:8px;letter-spacing:.02em;color:var(--muted);
 }
 html[data-entry-ui="workbench"] .reader .rhead .title b{font-size:13px}
 html[data-entry-ui="workbench"] .reader .rhead .title span{font-size:8.5px;letter-spacing:.1em}
@@ -571,13 +571,6 @@ html[data-entry-ui="workbench"][data-theme="dark"] .hero h1 span{
 }
 
 /* ---------- 13. MiSans 内置字体 ---------- */
-@font-face{
-  font-family:"MiSans";
-  src:url("/fonts/MiSansVF.woff2") format("woff2");
-  font-weight:100 900;
-  font-style:normal;
-  font-display:swap;
-}
 html[data-font="misans"] body,
 html[data-font="misans"] button,
 html[data-font="misans"] input,

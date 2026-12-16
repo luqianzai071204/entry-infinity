@@ -4,51 +4,109 @@
   var EI = window.EI;
   EI.pages = EI.pages || {};
 
-  function statCard(key, label, iconName) {
-    return '<div class="stat" id="stat-' + key + '">' +
-      '<div class="k">' + EI.icon(iconName) + label + '</div>' +
-      '<div class="v">—</div><div class="meter"><i style="width:0"></i></div><div class="foot">读取中</div></div>';
-  }
-
-  function setStat(key, value, unit, percent, foot, tone) {
-    var el = document.getElementById('stat-' + key);
-    if (!el) return;
-    el.querySelector('.v').innerHTML = EI.esc(value) + (unit ? '<small>' + EI.esc(unit) + '</small>' : '');
-    var bar = el.querySelector('.meter i');
-    bar.style.width = Math.max(0, Math.min(100, percent || 0)) + '%';
-    bar.className = tone || '';
-    el.querySelector('.foot').textContent = foot || '';
-  }
+  /* ---- 系统状态：云端 / 本地 左右并排 -------------------------------------
+     左列永远是"跑这个页面的机器"（云端 ECS），右列是本机（家庭服务器）推上来的事实。
+     本地靠心跳判定在线：连丢 3 个 30 秒心跳即判离线，此时保留最后已知值并整列压暗，
+     不隐藏、不留空白——离线本身就是要看见的信息。 */
+  function gb(bytes) { return EI.fmt.bytes(bytes); }
 
   function uptimeText(seconds) {
-    var d = Math.floor(seconds / 86400);
-    var h = Math.floor((seconds % 86400) / 3600);
-    if (d > 0) return d + ' 天 ' + h + ' 小时';
-    return h + ' 小时 ' + Math.floor((seconds % 3600) / 60) + ' 分';
+    if (!Number.isFinite(seconds) || seconds <= 0) return '—';
+    var total = Math.round(seconds);
+    var day = Math.floor(total / 86400);
+    var hour = Math.floor((total % 86400) / 3600);
+    if (day) return day + ' 天 ' + hour + ' 小时';
+    var minute = Math.floor((total % 3600) / 60);
+    return hour ? hour + ' 小时 ' + minute + ' 分' : minute + ' 分';
+  }
+
+  function localDisk(facts, mount) {
+    var list = (facts && facts.disks) || [];
+    for (var i = 0; i < list.length; i += 1) {
+      if (list[i].mount === mount) return list[i];
+    }
+    return null;
+  }
+
+  function backupCell(title, foot, tone) {
+    return '<div class="dr-v"><b class="dr-tag ' + (tone || '') + '">' + EI.esc(title) + '</b>' +
+      '<small class="dr-f">' + EI.esc(foot || '') + '</small></div>';
+  }
+
+  function renderDual(data) {
+    var grid = document.getElementById('statGrid');
+    if (!grid) return;
+    var cpu = data.cpu || {}, mem = data.memory || {}, disk = data.disk || {};
+    var local = data.local || {};
+    var lf = local.facts || null;
+    var online = local.online === true;
+    var lcpu = (lf && lf.cpu) || {};
+    var lmem = lf && lf.memory;
+    var ld = localDisk(lf, '/');
+    var cb = data.backup || {};
+    var lb = lf && lf.backup;
+    var cloudLabel = cb.health === 'healthy' ? '正常' : cb.health === 'degraded' ? '降级'
+      : cb.health === 'stale' ? '数据过期' : cb.health ? '异常' : '未就绪';
+
+    EI.dualTable(grid, {
+      localOnline: online,
+      noteEl: document.getElementById('dualNote'),
+      offlineText: local.heartbeatAgeSeconds === null ? '从未收到心跳'
+        : (local.heartbeatAgeSeconds < 60 ? '刚刚失联' : '已 ' + Math.round(local.heartbeatAgeSeconds / 60) + ' 分钟'),
+      lastKnown: local.factsAgeSeconds === null ? '' : '最后值 ' + Math.round(local.factsAgeSeconds / 60) + ' 分钟前',
+      rows: [
+        { label: 'CPU',
+          cloud: EI.dualCell(Math.round(Number(cpu.percent) || 0), '%', Number(cpu.percent) || 0,
+            (cpu.cores || '—') + ' 核 · 负载 ' + (Number((data.loadAverage || [0])[0]) || 0).toFixed(2),
+            EI.dualTone(cpu.percent, 60, 85)),
+          local: lf ? EI.dualCell(Math.round(Number(lcpu.pct) || 0), '%', Number(lcpu.pct) || 0,
+            (lcpu.cores || '—') + ' 核 · 负载 ' + (Number((lf.load || [0])[0]) || 0).toFixed(2),
+            EI.dualTone(lcpu.pct, 60, 85)) : EI.dualGhost('等待首次上报') },
+        { label: '内存',
+          cloud: EI.dualCell(gb(mem.usedBytes), '', Number(mem.percent) || 0,
+            '共 ' + gb(mem.totalBytes) + ' · ' + Math.round(Number(mem.percent) || 0) + '%',
+            EI.dualTone(mem.percent, 70, 88)),
+          local: lmem ? EI.dualCell(Math.round(lmem.used_mb / 102.4) / 10 + '', 'G', lmem.pct,
+            '共 ' + (Math.round(lmem.total_mb / 102.4) / 10) + 'G · ' + lmem.pct + '%',
+            EI.dualTone(lmem.pct, 70, 88)) : EI.dualGhost('等待首次上报') },
+        { label: '磁盘',
+          cloud: EI.dualCell(gb(disk.usedBytes), '', Number(disk.percent) || 0,
+            '共 ' + gb(disk.totalBytes) + ' · ' + Math.round(Number(disk.percent) || 0) + '%',
+            EI.dualTone(disk.percent, 75, 90)),
+          local: ld ? EI.dualCell(Math.round(ld.used_gb) + '', 'G', ld.pct,
+            '共 ' + Math.round(ld.total_gb) + 'G · ' + ld.pct + '%',
+            EI.dualTone(ld.pct, 75, 90)) : EI.dualGhost('等待首次上报') },
+        { label: '运行',
+          cloud: EI.dualCell(uptimeText(Number(data.uptimeSeconds) || 0), '', null,
+            data.host ? data.host.hostname : '', ''),
+          local: lf ? EI.dualCell(uptimeText(Number(lf.uptime_s) || 0), '', null, lf.host || '', '')
+            : EI.dualGhost('等待首次上报') },
+        { label: '备份',
+          cloud: backupCell(cloudLabel,
+            cb.backupSetId ? String(cb.backupSetId).replace('T', ' ').slice(0, 16) : (cb.code || '无快照'),
+            cb.health === 'healthy' ? 'ok' : cb.health ? 'warn' : ''),
+          local: lb ? backupCell(lb.ok ? '成功' : '失败',
+            (lb.snapshot_size || '—') + (lb.finished_at ? ' · ' + String(lb.finished_at).slice(5, 16).replace('T', ' ') : ''),
+            lb.ok ? 'ok' : 'bad') : EI.dualGhost('还没有状态文件') }
+      ]
+    });
+
+    var lampCloud = document.getElementById('liveCloud');
+    var lampLocal = document.getElementById('liveLocal');
+    if (lampCloud) lampCloud.classList.toggle('off', false);
+    if (lampLocal) lampLocal.classList.toggle('off', !online);
+
+    var stamp = document.getElementById('statsStamp');
+    if (stamp) stamp.textContent = online ? '云端 15 秒 · 本地 30 秒' : '本地离线 · 云端 15 秒';
   }
 
   function loadStats() {
     EI.api('/api/overview').then(function (data) {
-      var cpu = data.cpu || {};
-      var mem = data.memory || {};
-      var disk = data.disk || {};
-      var load = Array.isArray(data.loadAverage) ? data.loadAverage[0] : 0;
-      setStat('cpu', Math.round(Number(cpu.percent) || 0), '%', Number(cpu.percent) || 0,
-        (cpu.cores || '—') + ' 核 · 负载 ' + (Number(load) || 0).toFixed(2), Number(cpu.percent) > 85 ? 'bad' : Number(cpu.percent) > 60 ? 'warn' : '');
-      setStat('mem', EI.fmt.bytes(mem.usedBytes), '', Number(mem.percent) || 0,
-        '共 ' + EI.fmt.bytes(mem.totalBytes) + ' · 可用 ' + EI.fmt.bytes(mem.availableBytes),
-        Number(mem.percent) > 88 ? 'bad' : Number(mem.percent) > 70 ? 'warn' : '');
-      setStat('disk', EI.fmt.bytes(disk.usedBytes), '', Number(disk.percent) || 0,
-        '共 ' + EI.fmt.bytes(disk.totalBytes) + ' · 剩余 ' + EI.fmt.bytes(disk.availableBytes),
-        Number(disk.percent) > 90 ? 'bad' : Number(disk.percent) > 75 ? 'warn' : '');
-      setStat('up', uptimeText(Number(data.uptimeSeconds) || 0), '', 100,
-        (data.host ? data.host.hostname + ' · ' + (data.host.node || '') : ''), '');
+      renderDual(data);
       renderBackup(data.backup);
     }).catch(function () {
-      ['cpu', 'mem', 'disk', 'up'].forEach(function (key) {
-        var el = document.getElementById('stat-' + key);
-        if (el) el.querySelector('.foot').textContent = '数据暂不可读';
-      });
+      var stamp = document.getElementById('statsStamp');
+      if (stamp) stamp.textContent = '数据暂不可读';
     });
   }
 
@@ -179,9 +237,7 @@
   EI.pages.overview = {
     mount: function () {
       renderHero();
-      document.getElementById('statGrid').innerHTML =
-        statCard('cpu', 'CPU', 'ops') + statCard('mem', '内存', 'overview') +
-        statCard('disk', '磁盘', 'library') + statCard('up', '运行', 'spark');
+      document.getElementById('statGrid').innerHTML = '';
       loadStats();
       loadReading();
       loadFiles();

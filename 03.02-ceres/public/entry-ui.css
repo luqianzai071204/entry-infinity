@@ -1,4 +1,11 @@
 @font-face {
+  font-family: "MiSans";
+  src: url("/fonts/MiSansVF.woff2") format("woff2");
+  font-weight: 150 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
   font-family: "Entry Harmony";
   src: url("/harmonyos-sans-sc-regular.woff2?v=11584d27") format("woff2");
   font-style: normal;

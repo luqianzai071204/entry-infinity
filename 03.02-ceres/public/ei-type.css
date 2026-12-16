@@ -1,0 +1,181 @@
+/* ei-type.css — Entry Infinity 字排统一层（2026-12-16 · 第四轮界面修）
+ *
+ * 原则：只动"字"，不动骨架。0 圆角、1px 发丝线、实心色块、等宽大写小标签全部保留，
+ *      所以看起来还是同一套纸面皮肤，只是不再糊。
+ *
+ * 解决的三件事：
+ *   1) 字体栈：原样式混用只有 Linux 才有的 DejaVu Sans Mono，Windows 会回退到 Consolas，
+ *      中英混排的字形、字重、基线全变——这是"看着不齐"的主因。
+ *   2) 字号：全站最深处有 6px / 6.5px / 7px 的文字（统计卡标签、控制台元信息），
+ *      在 4K + 缩放 125% 的屏上就是点阵。这里统一设下限。
+ *   3) 字距：原样式散落 .2/.3/.5/.8px 这类半分像素字距，字间空隙天然不匀。
+ *      全部归零，只在纯大写短标签上保留 1px 整数字距。
+ *
+ * 加载顺序：必须放在全站样式之后（index.html 里是最后一个 link）。
+ */
+
+:root{
+  --ei-font-sans:'MiSans','Entry Harmony','HarmonyOS Sans SC','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','Source Han Sans SC',system-ui,sans-serif;
+  --ei-font-mono:'JetBrains Mono','Cascadia Mono',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace;
+}
+
+html{
+  font-family:var(--ei-font-sans);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-size-adjust:100%;
+  -webkit-text-size-adjust:100%;
+}
+body,button,input,select,textarea,optgroup{font-family:inherit}
+code,pre,kbd,samp,.mono{font-family:var(--ei-font-mono)}
+
+/* 文字不再压在玻璃模糊上：字要落在实底，边缘才对得齐 */
+html[data-entry-ui="workbench"] .topbar,
+#topbar,.topbar,.panel,.card,.sheet>.dialog{backdrop-filter:none}
+
+/* 纸面风的"印章"元素：纯大写短标签，保留 1px 整数字距 */
+.mg-kicker,.stat .k,.hero-eyebrow,.section-head .more,.wi-log-head,
+html[data-entry-ui="workbench"] .panel-head h2{letter-spacing:1px}
+
+/* ── 自动生成段：字号下限 + 字距整数化（扫描全部 CSS 生成，勿手改）── */
+.brand-copy small{font-size:11px}
+.side-compose kbd{font-size:11px}
+.nav-label{font-size:11px}
+.user .who span{font-size:11px}
+.mobile-brand-copy small{font-size:11px}
+.hero-eyebrow{font-size:11px}
+.hero-caption{font-size:11px}
+.tag{font-size:11px}
+.stat .foot{font-size:11px}
+.rcard .kind{font-size:11px}
+.rcard .progress{font-size:11px}
+.mode-kicker{font-size:11px}
+.mode-stamp{font-size:11px}
+.table th{font-size:11px}
+#readerNoteCount:not(:empty){font-size:11px}
+.mobile-nav a{font-size:11px}
+.reader .rhead .title span{font-size:11px}
+.dual .dr-h{font-size:10px}
+.dual .dr-k{font-size:10px}
+.dual .dr-v > b small{font-size:10px}
+.dual .dr-f{font-size:10px}
+.dual-note{font-size:10px}
+.dual-note small{font-size:10px}
+.eyebrow{font-size:11px}
+.fineprint{font-size:11px}
+.foot{font-size:11px}
+.mg-kicker{font-size:11px}
+.chip{font-size:11px}
+.mg-hit-foot{font-size:11px}
+.mg-wait{font-size:11px}
+.mg-field{font-size:11px}
+.mg-hub-chip{font-size:11px}
+.mg-hub-chip i{font-size:11px}
+.mg-plus{font-size:11px}
+.mg-source{font-size:11px}
+.mg-source code{font-size:11px}
+.personal-demo,.personal-demo-tag{font-size:11px}
+.personal-activity-row small{font-size:11px}
+.personal-quick-row button{font-size:11px}
+.ws-copy small{font-size:11px}
+.group-label{font-size:11px}
+.demo-dot{font-size:11px}
+.quota-mini small{font-size:11px}
+.profile-copy small{font-size:11px}
+.hostfacts dt{font-size:11px}
+.tag.tiny{font-size:11px}
+thead th{font-size:11px}
+td small{font-size:11px}
+.card-foot{font-size:11px}
+.latency-list .target small{font-size:11px}
+.demo-note span{font-size:11px}
+.stat .sub{font-size:11px}
+.agent-meta{font-size:11px}
+.agent-foot small{font-size:11px}
+.file-cell small{font-size:11px}
+.file-icon{font-size:11px}
+.member-stack i{font-size:11px}
+.model-copy small{font-size:11px}
+.meter small{font-size:11px}
+html[data-entry-ui="workbench"] .brand-copy small{font-size:10px}
+html[data-entry-ui="workbench"] .nav .nav-label{font-size:10px}
+html[data-entry-ui="workbench"] .user .avatar{font-size:11px}
+html[data-entry-ui="workbench"] .page-heading .sub{font-size:11px}
+html[data-entry-ui="workbench"] .hero-eyebrow{font-size:10px}
+html[data-entry-ui="workbench"] .hero-actions .btn{font-size:11px}
+html[data-entry-ui="workbench"] .section-head h2{font-size:11px}
+html[data-entry-ui="workbench"] .section-head .more{font-size:10px}
+html[data-entry-ui="workbench"] .btn{font-size:11px}
+html[data-entry-ui="workbench"] .tabs button{font-size:11px}
+html[data-entry-ui="workbench"] .stat .k{font-size:10px}
+html[data-entry-ui="workbench"] .stat .v small{font-size:11px}
+html[data-entry-ui="workbench"] .stat .foot{font-size:10px}
+html[data-entry-ui="workbench"] .rcard .kind{font-size:11px}
+html[data-entry-ui="workbench"] .rcard .by{font-size:11px}
+html[data-entry-ui="workbench"] .quick-copy b{font-size:11px}
+html[data-entry-ui="workbench"] .quick-copy span{font-size:10px}
+html[data-entry-ui="workbench"] .wi-console-head{font-size:11px}
+html[data-entry-ui="workbench"] .wi-console-head em{font-size:10px}
+html[data-entry-ui="workbench"] .wi-console-head .live{font-size:10px}
+html[data-entry-ui="workbench"] .wi-block .cn{font-size:11px}
+html[data-entry-ui="workbench"] .wi-console .section-head h2{font-size:11px}
+html[data-entry-ui="workbench"] .wi-meta{font-size:10px}
+html[data-entry-ui="workbench"] .wi-meta b i{font-size:10px}
+html[data-entry-ui="workbench"] .wi-log-head{font-size:10px}
+html[data-entry-ui="workbench"] .wi-log-row{font-size:11px}
+html[data-entry-ui="workbench"] .wi-log-row .s{font-size:10px}
+html[data-entry-ui="workbench"] .entry-font-credit{font-size:11px}
+html[data-entry-ui="workbench"] .chip{font-size:11px}
+html[data-entry-ui="workbench"] .tag{font-size:11px}
+html[data-entry-ui="workbench"] .swatch{font-size:11px}
+html[data-entry-ui="workbench"] .mobile-brand-copy small{font-size:10px}
+html[data-entry-ui="workbench"] .hero-lede{font-size:11px}
+html[data-entry-ui="workbench"] .reader .rhead .title span{font-size:10px}
+html[data-entry-ui="workbench"] .reader .rhead .btn{font-size:11px}
+html[data-entry-ui="workbench"] .reader .rtext th{font-size:11px}
+html[data-entry-ui="workbench"] .sheet p.desc{font-size:11px}
+html[data-entry-ui="workbench"] .mobile-nav a{font-size:11px}
+html[data-entry-ui="workbench"] #opsStats .stat .v small{font-size:10px}
+html[data-entry-ui="workbench"] .reader .rhead #readerModes .btn{font-size:11px}
+.source{font-size:11px}
+.metric small{font-size:11px}
+.status-tag{font-size:11px}
+.traffic-top small{font-size:11px}
+.tool-btn small{font-size:11px}
+.panel-foot{font-size:11px}
+.metric label{font-size:11px}
+.console-table th{font-size:11px}
+.panel-head .source{font-size:11px}
+.panel-head h2{letter-spacing:0}
+.eyebrow{letter-spacing:0}
+.fineprint{letter-spacing:0}
+h1{letter-spacing:0}
+.card h2{letter-spacing:0}
+.big{letter-spacing:0}
+.personal-eyebrow,.personal-kicker{letter-spacing:0}
+.personal-demo,.personal-demo-tag{letter-spacing:0}
+.personal-heading h1,.personal-page-heading h1{letter-spacing:0}
+.personal-book-cover small{letter-spacing:0}
+.brand-copy strong{letter-spacing:0}
+.brand-copy small{letter-spacing:0}
+.group-label{letter-spacing:0}
+.demo-dot{letter-spacing:0}
+.page-head h1{letter-spacing:0}
+.hostfacts dt{letter-spacing:0}
+.metric-head h2{letter-spacing:0}
+.metric-value{letter-spacing:0}
+#mUptime{letter-spacing:0}
+.net-value{letter-spacing:0}
+.card-head h2{letter-spacing:0}
+thead th{letter-spacing:0}
+.notes h2{letter-spacing:0}
+.demo-note span{letter-spacing:0}
+.stat-num{letter-spacing:0}
+.stat-num.small-num{letter-spacing:0}
+.file-icon{letter-spacing:0}
+.quota-num{letter-spacing:0}
+.metric strong{letter-spacing:0}
+.brand{letter-spacing:0}
+.console-heading h1{letter-spacing:0}
+.source{letter-spacing:0}
+.metric label{letter-spacing:0}

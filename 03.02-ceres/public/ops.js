@@ -63,12 +63,12 @@
     page.innerHTML =
       '<div class="section-head"><h2>系统状态</h2><span class="more small muted" id="opsStamp">正在读取…</span>' +
         '<button class="btn btn-sm" id="opsRefresh" type="button">刷新</button></div>' +
-      '<div class="stats" id="opsStats">' +
-        statCard('services', '服务', 'ops') + statCard('disk', '磁盘', 'library') +
-        statCard('mem', '内存', 'overview') + statCard('alerts', '告警', 'alert') +
-      '</div>' +
-      '<div class="section-head"><h2>关键服务</h2><span class="more small muted" id="opsServicesMeta"></span></div>' +
+      '<div class="dual-note" id="opsDualNote" hidden></div>' +
+      '<div class="dual" id="opsDual"></div>' +
+      '<div class="section-head"><h2>关键服务 · 云端</h2><span class="more small muted" id="opsServicesMeta"></span></div>' +
       '<div class="list" id="opsServices"></div>' +
+      '<div class="section-head"><h2>关键服务 · 本地</h2><span class="more small muted" id="opsLocalMeta"></span></div>' +
+      '<div class="list" id="opsLocalServices"></div>' +
       '<div class="grid cols-2" style="margin-top:14px">' +
         '<div class="card"><div class="row"><b>监控与主机</b><span class="spacer"></span>' +
           '<a class="btn btn-sm" href="/monitor/" target="_blank" rel="noopener noreferrer">监控面板 ↗</a></div>' +
@@ -79,8 +79,10 @@
         '<div class="card"><b>备份与恢复验证</b><div id="opsBackup" style="margin-top:10px"></div></div>' +
         '<div class="card"><b>告警邮件</b><div id="opsMail" style="margin-top:10px"></div></div>' +
       '</div>' +
-      '<div class="section-head"><h2>本地端口</h2><span class="more small muted">只读探测</span></div>' +
+      '<div class="section-head"><h2>端口 · 云端</h2><span class="more small muted">只读探测</span></div>' +
       '<div class="list" id="opsPorts"></div>' +
+      '<div class="section-head"><h2>端口 · 本地</h2><span class="more small muted" id="opsLocalPortsMeta">来自本机上报</span></div>' +
+      '<div class="list" id="opsLocalPorts"></div>' +
       '<p class="small muted" style="margin-top:14px">数据来自服务器本地巡检快照与只读探测，每 30 秒刷新；此页不写入任何状态。' +
         '完整历史曲线在「监控面板」中。</p>';
     document.getElementById('opsRefresh').addEventListener('click', load);
@@ -91,7 +93,7 @@
     var meta = document.getElementById('opsServicesMeta');
     if (!list) return;
     if (!Array.isArray(services) || !services.length) {
-      list.innerHTML = '<div class="item"><span class="meta"><b>没有服务数据</b><span>巡检快照暂不可读</span></span></div>';
+      list.innerHTML = '<div class="item"><span class="meta"><b>云端快照源已迁走</b><span>dsh 迁移后云端巡检快照不再生成；本机单元见下方</span></span></div>';
       if (meta) meta.textContent = '';
       return;
     }
@@ -185,7 +187,7 @@
     var box = document.getElementById('opsBackup');
     if (!box) return;
     if (!backup) {
-      box.innerHTML = kv([['状态', '尚无备份记录', 'warn']]);
+      box.innerHTML = kv([['状态', '云端快照源已迁走', 'warn'], ['备份灯', '见上方「备份」行（云端 / 本地）', '']]);
       return;
     }
     var rows = [
@@ -245,27 +247,113 @@
     }).join('');
   }
 
-  function renderStats(data, overview) {
+  function localFactsOf(overview) {
+    var local = (overview && overview.local) || {};
+    return {
+      online: local.online === true,
+      heartbeatAgeSeconds: local.heartbeatAgeSeconds,
+      factsAgeSeconds: local.factsAgeSeconds,
+      facts: local.facts || null
+    };
+  }
+
+  function renderDual(data, overview) {
+    var box = document.getElementById('opsDual');
+    if (!box) return;
     var services = Array.isArray(data.services) ? data.services : [];
     var resident = services.filter(function (item) { return item.unit !== ONDEMAND; });
     var active = resident.filter(function (item) { return (item.state || {}).ActiveState === 'active'; }).length;
-    setStat('services', active + '/' + resident.length, '', resident.length ? active / resident.length * 100 : 0,
-      resident.length ? '常驻服务运行中' : '无服务数据', active < resident.length ? 'warn' : '');
     var disk = (data.host && data.host.disk) || (overview && overview.disk) || null;
-    if (disk) {
-      var diskPercent = Number(disk.percent) || 0;
-      setStat('disk', diskPercent, '%', diskPercent,
-        '剩余 ' + EI.fmt.bytes(disk.free), diskPercent >= 90 ? 'bad' : diskPercent >= 75 ? 'warn' : '');
-    } else setStat('disk', '—', '', 0, '不可读');
     var mem = overview && overview.memory;
-    if (mem) {
-      var memPercent = Number(mem.percent) || 0;
-      setStat('mem', memPercent, '%', memPercent,
-        EI.fmt.bytes(mem.usedBytes) + ' / ' + EI.fmt.bytes(mem.totalBytes), memPercent >= 88 ? 'bad' : memPercent >= 70 ? 'warn' : '');
-    } else setStat('mem', '—', '', 0, '不可读');
-    var counts = data.monitorState && data.monitorState.counts;
-    var alertTotal = counts ? Object.keys(counts).reduce(function (sum, key) { return sum + (Number(counts[key]) > 0 ? Number(counts[key]) : 0); }, 0) : 0;
-    setStat('alerts', alertTotal, '项', alertTotal ? 100 : 0, alertTotal ? '需要查看巡检告警' : '当前无告警', alertTotal ? 'bad' : '');
+    var backup = overview && overview.backup;
+    var L = localFactsOf(overview);
+    var lf = L.facts;
+    var lunits = (lf && lf.units) || [];
+    var lactive = lunits.filter(function (u) { return u.state === 'active'; }).length;
+    var ldisk = (lf && (lf.disks || []).filter(function (d) { return d.mount === '/'; })[0]) || null;
+    var lb = lf && lf.backup;
+
+    var cloudBackupLabel = backup && backup.health === 'healthy' ? '正常'
+      : backup && backup.health === 'degraded' ? '降级'
+      : backup && backup.health === 'stale' ? '数据过期' : backup && backup.health ? '异常' : '未就绪';
+
+    EI.dualTable(box, {
+      localOnline: L.online,
+      noteEl: document.getElementById('opsDualNote'),
+      offlineText: L.heartbeatAgeSeconds === null ? '从未收到心跳'
+        : (L.heartbeatAgeSeconds < 60 ? '刚刚失联' : '已 ' + Math.round(L.heartbeatAgeSeconds / 60) + ' 分钟'),
+      lastKnown: L.factsAgeSeconds === null ? '' : '最后值 ' + Math.round(L.factsAgeSeconds / 60) + ' 分钟前',
+      rows: [
+        { label: '服务',
+          cloud: resident.length ? EI.dualCell(active + '/' + resident.length, '', active / resident.length * 100,
+            '常驻单元运行中', active < resident.length ? 'warn' : '') : EI.dualGhost('快照源已迁走'),
+          local: lf ? EI.dualCell(lactive + '/' + lunits.length, '', lunits.length ? lactive / lunits.length * 100 : 0,
+            'user 单元运行中', lactive < lunits.length ? 'warn' : '') : EI.dualGhost('等待首次上报') },
+        { label: '磁盘',
+          cloud: disk ? EI.dualCell(Math.round(Number(disk.percent) || 0), '%', Number(disk.percent) || 0,
+            '剩余 ' + EI.fmt.bytes(disk.free), EI.dualTone(disk.percent, 75, 90)) : EI.dualGhost('不可读'),
+          local: ldisk ? EI.dualCell(Math.round(ldisk.used_gb) + '', 'G', ldisk.pct,
+            '共 ' + Math.round(ldisk.total_gb) + 'G · 剩 ' + Math.round(ldisk.free_gb) + 'G',
+            EI.dualTone(ldisk.pct, 75, 90)) : EI.dualGhost('等待首次上报') },
+        { label: '内存',
+          cloud: mem ? EI.dualCell(Math.round(Number(mem.percent) || 0), '%', Number(mem.percent) || 0,
+            EI.fmt.bytes(mem.usedBytes) + ' / ' + EI.fmt.bytes(mem.totalBytes),
+            EI.dualTone(mem.percent, 70, 88)) : EI.dualGhost('不可读'),
+          local: lf && lf.memory ? EI.dualCell(lf.memory.pct, '%', lf.memory.pct,
+            (Math.round(lf.memory.used_mb / 102.4) / 10) + 'G / ' + (Math.round(lf.memory.total_mb / 102.4) / 10) + 'G',
+            EI.dualTone(lf.memory.pct, 70, 88)) : EI.dualGhost('等待首次上报') },
+        { label: '运行',
+          cloud: EI.dualCell(fmtDuration(Number(overview && overview.uptimeSeconds) || 0), '', null,
+            (overview && overview.host && overview.host.hostname) || '', ''),
+          local: lf ? EI.dualCell(fmtDuration(Number(lf.uptime_s) || 0), '', null, lf.host || '', '')
+            : EI.dualGhost('等待首次上报') },
+        { label: '备份',
+          cloud: '<div class="dr-v"><b class="dr-tag ' + (backup && backup.health === 'healthy' ? 'ok' : backup && backup.health ? 'warn' : '') + '">' +
+            esc(cloudBackupLabel) + '</b><small class="dr-f">' +
+            esc(backup && backup.backupSetId ? String(backup.backupSetId).replace('T', ' ').slice(0, 16) : '无快照') + '</small></div>',
+          local: lb ? '<div class="dr-v"><b class="dr-tag ' + (lb.ok ? 'ok' : 'bad') + '">' + esc(lb.ok ? '成功' : '失败') + '</b>' +
+            '<small class="dr-f">' + esc((lb.snapshot_size || '—') + (lb.finished_at ? ' · ' + String(lb.finished_at).slice(5, 16).replace('T', ' ') : '')) + '</small></div>'
+            : EI.dualGhost('还没有状态文件') }
+      ]
+    });
+  }
+
+  function renderLocalServices(facts, online) {
+    var list = document.getElementById('opsLocalServices');
+    var meta = document.getElementById('opsLocalMeta');
+    if (!list) return;
+    if (!facts) {
+      list.innerHTML = '<div class="item"><span class="meta"><b>还没有本机上报</b><span>本地心跳到达后自动出现</span></span></div>';
+      if (meta) meta.textContent = '';
+      return;
+    }
+    var units = (facts.units || []).concat((facts.timers || []).map(function (t) {
+      return { name: t.name + '.timer', state: t.state, sub: t.next ? '下次 ' + String(t.next).slice(5, 16) : '' };
+    }));
+    var active = units.filter(function (u) { return u.state === 'active'; }).length;
+    list.innerHTML = units.map(function (u) {
+      var running = u.state === 'active';
+      return '<div class="item"><span class="icon">' + EI.icon('ops') + '</span>' +
+        '<span class="meta"><b>' + esc(String(u.name || '').replace(/\.(service|timer)$/, '')) + '</b>' +
+        '<span>' + esc(u.sub || u.state || '—') + '</span></span>' +
+        '<span class="tail">' + tag(running ? '运行中' : String(u.state || '未知'), running ? 'ok' : 'bad') + '</span></div>';
+    }).join('');
+    if (meta) meta.textContent = active + '/' + units.length + ' 运行中 · ' + (online ? '在线' : '离线（最后已知）');
+  }
+
+  function renderLocalPorts(facts) {
+    var list = document.getElementById('opsLocalPorts');
+    if (!list) return;
+    var ports = (facts && facts.ports) || [];
+    if (!ports.length) {
+      list.innerHTML = '<div class="item"><span class="meta"><b>没有本机端口数据</b><span>等待本机上报</span></span></div>';
+      return;
+    }
+    list.innerHTML = ports.map(function (item) {
+      return '<div class="item"><span class="meta"><b>端口 ' + esc(String(item.port)) + '</b>' +
+        '<span>' + esc(String(item.addr || '')) + '</span></span>' +
+        '<span class="tail">' + tag('监听中', 'ok') + '</span></div>';
+    }).join('');
   }
 
   function load() {
@@ -279,7 +367,10 @@
     ]).then(function (results) {
       var data = results[0] || {};
       var overview = results[1];
-      renderStats(data, overview);
+      renderDual(data, overview);
+      var _lf = localFactsOf(overview);
+      renderLocalServices(_lf.facts, _lf.online);
+      renderLocalPorts(_lf.facts);
       renderServices(data.services);
       renderHost(data.host, overview);
       renderAlerts(data.monitorState);

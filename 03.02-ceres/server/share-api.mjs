@@ -854,6 +854,19 @@ async function handleWebItems(req, res, url) {
   json(res, 200, { ok: true, items });
 }
 
+// 对外仓库面：本地推上来的 showcase.json，只读展示，走与 items 相同的登录校验。
+async function handleWebShowcase(req, res) {
+  if (!(await pageAllowed(req, res))) return;
+  const file = process.env.EI_SHOWCASE_FILE || path.resolve(DIR, '..', 'data', 'showcase.json');
+  try {
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!data || !data.repo) throw new Error('schema');
+    json(res, 200, data);
+  } catch {
+    json(res, 200, { repo: null, units: [] });
+  }
+}
+
 const tokenRe = /^\/share\/([A-Za-z0-9_-]{20,24})(?:\/raw)?$/;
 
 const server = http.createServer(async (req, res) => {
@@ -863,6 +876,7 @@ const server = http.createServer(async (req, res) => {
 
   try {
     if (pathname === '/share/api/items' && req.method === 'GET') { await handleWebItems(req, res, url); return; }
+    if (pathname === '/share/api/showcase' && req.method === 'GET') { await handleWebShowcase(req, res); return; }
     if (pathname.startsWith('/api/share/')) { await handleApi(req, res, url); return; }
     if (pathname === '/share' || pathname === '/share/') { await handleHub(req, res); return; }
     if (/^\/share\/gs(?:\/)?$/.test(pathname)) { await handleList(req, res, url, 'github'); return; }

@@ -29,6 +29,7 @@ import * as httpHelpers from './http.mjs';
 import { createAuthStore } from './auth.mjs';
 import { createHostFacts } from './hostfacts.mjs';
 import { createDshBridge } from './dsh-bridge.mjs';
+import { createLocalFacts } from './localfacts.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -44,6 +45,9 @@ const DSH_URL = process.env.DSH_URL || 'http://<server-host>:3000/';
 const DSH_SERVICE_URL = process.env.DSH_SERVICE_URL || 'http://127.0.0.1:3000/dsh-readonly-v4';
 const DSH_TOKEN_FILE = path.join(DATA_DIR, 'dsh-readonly-v4.token');
 const DSH_LAUNCH_TOKEN_FILE = path.join(DATA_DIR, 'dsh-launch-v4.token');
+// 本地服务器推送用的一次性令牌（本地写、云端只读比对；文件不存在即该端点关闭）
+const LOCAL_FACTS_TOKEN_FILE = process.env.EI_LOCAL_FACTS_TOKEN_FILE || '/etc/entry-infinity/local-facts.token';
+const LOCAL_FACTS_MAX_BYTES = 64 * 1024;
 const SESSION_COOKIE = 'ei_session';
 const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
 const MAX_LOGIN_BYTES = 8 * 1024;
@@ -54,6 +58,7 @@ const MONITOR_ROLES = new Set(['admin', 'owner', 'viewer']);
 const ACCOUNT_ROLES = new Set(['user', 'viewer', 'admin']);
 
 const { MIME, isHttps, securityHeaders, sendJson, sendText, readBody, sameOrigin, clientIp } = httpHelpers;
+const localFacts = createLocalFacts({ dataDir: DATA_DIR, tokenFile: LOCAL_FACTS_TOKEN_FILE });
 const authStore = createAuthStore({
   authFile: AUTH_FILE,
   sessionCookieName: SESSION_COOKIE,
@@ -125,7 +130,7 @@ const FONT_ASSETS = new Map([
   ['/harmonyos-sans-sc-regular.woff2', '11584d27'],
   ['/harmonyos-sans-sc-medium.woff2', 'eb9cd5dd'],
 ]);
-const UI_ASSETS = new Set(['/entry-ui.css', '/entry-ui.js', '/harmonyos-sans-license.txt']);
+const UI_ASSETS = new Set(['/entry-ui.css', '/entry-ui.js', '/harmonyos-sans-license.txt', '/ei-type.css', '/showcase.css']);
 
 async function servePublicFont(req, res, url) {
   const pathname = url.pathname;
@@ -549,6 +554,8 @@ async function route(req, res) {
     snapshot.statusSource = { ok: ops.ok, stale: ops.stale, sampledAt: ops.sampledAt };
     // Backup health is shown exactly as published; a successful local job never implies healthy.
     if (canMonitor) snapshot.backup = await readBackupHealth();
+    // 本地面板：本地推上来的事实 + 心跳新鲜度；离线时仍给最后已知值
+    if (canMonitor) snapshot.local = await localFacts.summary();
     const body = Buffer.from(JSON.stringify(snapshot), 'utf8');
     securityHeaders(res);
     res.writeHead(200, {
@@ -890,6 +897,43 @@ async function route(req, res) {
     catch { sendJson(res, 503, { ok: false, error: '服务清单不可读' }); }
     return;
   }
+  // 本地服务器 → 云端 的单向推送口。云端永不回拉：离线只靠"最后一个心跳"判断。
+  // 只接受带 Bearer 令牌的 POST，返回 204 空响应（云出方向只有响应头）。
+  if (pathname === '/api/local-facts') {
+    if (req.method !== 'POST') {
+      sendJson(res, 405, { ok: false, error: '只支持 POST。' });
+      return;
+    }
+    const auth = await localFacts.authorize(req.headers.authorization);
+    if (!auth.ok) {
+      sendJson(res, auth.code === 'NOT_CONFIGURED' ? 503 : 401,
+        { ok: false, error: auth.code === 'NOT_CONFIGURED' ? '本地推送口未配置令牌。' : '令牌无效。', code: auth.code });
+      return;
+    }
+    let payload;
+    try {
+      payload = JSON.parse(await readBody(req, LOCAL_FACTS_MAX_BYTES));
+    } catch {
+      sendJson(res, 400, { ok: false, error: '请求体不是有效 JSON 或超出大小上限。' });
+      return;
+    }
+    const kind = payload?.kind === 'heartbeat' ? 'heartbeat' : 'facts';
+    if (kind === 'facts' && !(typeof payload?.epoch === 'number' && String(payload?.schema || '').startsWith('local-facts/'))) {
+      sendJson(res, 400, { ok: false, error: '事实体的 schema/epoch 不合法。' });
+      return;
+    }
+    try {
+      await localFacts.stash(kind, payload);
+    } catch {
+      sendJson(res, 500, { ok: false, error: '状态落盘失败，请稍后重试。' });
+      return;
+    }
+    securityHeaders(res);
+    res.writeHead(204, { 'Cache-Control': 'no-store' });
+    res.end();
+    return;
+  }
+
   if (pathname.startsWith('/api/')) {
     sendJson(res, 404, { ok: false, error: '接口不存在。' });
     return;
@@ -998,6 +1042,7 @@ async function route(req, res) {
     ['/app.js', 'app.js'],
     ['/merged.css', 'merged.css'],
     ['/polish.css', 'polish.css'],
+    ['/dual.css', 'dual.css'],
     ['/pdlm-page.js', 'pdlm-page.js'],
     ['/share-page.js', 'share-page.js'],
     ['/operations', 'operations.html'],

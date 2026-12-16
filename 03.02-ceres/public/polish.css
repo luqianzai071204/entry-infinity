@@ -32,7 +32,7 @@ html[data-entry-ui="workbench"] .backup-slot .card{border-radius:0}
 /* ---------- 5. 手机顶栏徽标：与桌面 sidebar 同一枚实心方块 ---------- */
 html[data-entry-ui="workbench"] .mobile-brand .mark{
   border-radius:0;background:var(--ink);background-image:none;color:var(--bg);
-  box-shadow:none;font-family:"DejaVu Sans",sans-serif;
+  box-shadow:none;font-family:"MiSans",sans-serif;
 }
 
 /* ---------- 6. 阅读器内的正文块 ---------- */

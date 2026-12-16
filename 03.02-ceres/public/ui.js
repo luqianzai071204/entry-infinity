@@ -302,8 +302,8 @@
   };
 
   /* ---------- 备份健康（BK-04）：只展示已发布的健康文件，不从作业退出码推断 ---------- */
-  var BACKUP_TONE = { fresh: 'ok', passed: 'ok', stale: 'warn', failed: 'bad', missing: 'bad', unknown: '' };
-  var BACKUP_LABEL = { fresh: '新鲜', passed: '通过', stale: '过期', failed: '失败', missing: '缺失', unknown: '未知' };
+  var BACKUP_TONE = { fresh: 'ok', passed: 'ok', stale: 'warn', failed: 'bad', missing: 'bad', unknown: '', retired: '' };
+  var BACKUP_LABEL = { fresh: '新鲜', passed: '通过', stale: '过期', failed: '失败', missing: '缺失', unknown: '未知', retired: '已迁走' };
   var BACKUP_NAME = { library: '资料库', dsh: 'DSH', memos: '笔记', calibre: '书库', offsite: '离站', restore: '恢复演练' };
   EI.renderBackupHealth = function (container, backup) {
     if (!container) return;
@@ -336,6 +336,49 @@
       '<div class="row wrap" style="gap:6px;margin-top:10px">' + sources + '</div>' + reasons + staleNote + '</div>';
     container.onclick = function () { openBackupDetail(backup); };
     container.onkeydown = function (event) { if (event.key === 'Enter' || event.key === ' ') openBackupDetail(backup); };
+  };
+
+  /* ---- 云端/本地 双栏状态表（总览页与运维页共用） -------------------------
+     cell: {main, unit, pct, foot, tone}；pct 为 null 时不画进度条。
+     offline：本地心跳断开时给的提示（不隐藏数字，只压暗并说明"以下为最后已知值"）。 */
+  EI.dualCell = function (main, unit, pct, foot, tone) {
+    return '<div class="dr-v"><b>' + EI.esc(main) + (unit ? '<small>' + EI.esc(unit) + '</small>' : '') + '</b>' +
+      (pct === null || pct === undefined ? '' :
+        '<i class="dual-bar"><em class="' + (tone || '') + '" style="width:' + Math.max(0, Math.min(100, Number(pct) || 0)) + '%"></em></i>') +
+      '<small class="dr-f">' + EI.esc(foot || '') + '</small></div>';
+  };
+
+  EI.dualGhost = function (text) {
+    return '<div class="dr-v off"><b>—</b><small class="dr-f">' + EI.esc(text) + '</small></div>';
+  };
+
+  EI.dualTone = function (pct, warn, bad) {
+    var v = Number(pct) || 0;
+    return v >= bad ? 'bad' : v >= warn ? 'warn' : '';
+  };
+
+  EI.dualTable = function (el, opts) {
+    if (!el) return;
+    var rows = (opts && opts.rows) || [];
+    var online = !(opts && opts.localOnline === false);
+    el.classList.toggle('is-off', !online);
+    var html = '<div class="dual-head"><span class="dr-k"></span>' +
+      '<span class="dr-h"><i class="dot"></i>' + EI.esc((opts && opts.cloudLabel) || '云端') + '</span>' +
+      '<span class="dr-h' + (online ? '' : ' off') + '"><i class="dot"></i>' + EI.esc((opts && opts.localLabel) || '本地') + '</span></div>';
+    rows.forEach(function (row) {
+      html += '<div class="dr"><span class="dr-k">' + EI.esc(row.label) + '</span>' + row.cloud + row.local + '</div>';
+    });
+    el.innerHTML = html;
+    var note = opts && opts.noteEl;
+    if (note) {
+      if (online) {
+        note.hidden = true;
+      } else {
+        note.hidden = false;
+        note.innerHTML = '<b>本地离线</b><span>' + EI.esc((opts && opts.offlineText) || '心跳已断') + '</span>' +
+          '<small>' + EI.esc((opts && opts.lastKnown) || '') + '</small>';
+      }
+    }
   };
 
   function backupWhen(value) { return value ? EI.fmt.when(value) : '—'; }
