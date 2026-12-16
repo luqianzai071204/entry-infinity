@@ -10,21 +10,21 @@
 
 ## 目录结构
 
-| 目录 | 内容 |
-| --- | --- |
-| `01-network-router/` | 应用级 / TUN 网络分流脚本（代理规则、守护、系统代理回退、订阅更新） |
-| `02-asset-system/` | 本地资产库机制层：准入门禁、索引与检索、工具集、服务/面板/调度器 |
-| `03-pdlm/` | PDLM 检索原型与服务端网关、批处理流水线；端侧编排与评测 |
-| `04-android-app/` | Android 端客户端源码（Kotlin + NDK），WebView 外壳与端侧检索/朗读 |
-| `04-web-frontend/` | React/TS 前端工程源码与构建配置 |
-| `04-web-server/` | 原生 Web 服务端与静态前端、站点主题与历史 staging 草稿归档 |
-| `05-server/` | Chat 服务端 v2/v3 源码、探针/运维脚本与部署件；旧分叉归档 |
-| `06-agent-gate/` | Agent 准入门控网关服务 |
-| `07-ei-chat/` | EI Chat 服务端与 CLI 桥接 |
-| `08-legacy-chatapp/` | 早期独立聊天页（旧版前端，存档） |
-| `09-theme/` | 站点主题配色与排版样式 |
-| `10-architecture/` | 架构约定、鉴权契约与路由说明、服务注册表 |
-| `11-ops-config/` | 运维注册表、核验记录与部署历史快照 |
+| 目录 | 代号 | 内容 |
+| --- | --- | --- |
+| `01-network-router/` | II · Altair 牵牛 · B(5) 硼 Boron · alpha→gamma | 应用级 / TUN 网络分流脚本（代理规则、守护、系统代理回退、订阅更新） |
+| `02-asset-system/` | II · Polaris 北极星 · C(6) 碳 Carbon · alpha→gamma | 本地资产库机制层：准入门禁、索引与检索、工具集、服务/面板/调度器 |
+| `03-pdlm/` | II · Vega 织女 · N(7) 氮 Nitrogen · alpha→gamma | PDLM 检索原型与服务端网关、批处理流水线；端侧编排与评测 |
+| `04-android-app/` | III · Mars 火星 · H(1) 氢 Hydrogen · beta→gamma | Android 端客户端源码（Kotlin + NDK），WebView 外壳与端侧检索/朗读 |
+| `04-web-frontend/` | IV · Titan 土卫六 · S(16) 硫 Sulfur · alpha→beta | React/TS 前端工程源码与构建配置 |
+| `04-web-server/` | IV · Ceres 谷神星 · K(19) 钾 Potassium · alpha→beta | 原生 Web 服务端与静态前端、站点主题与历史 staging 草稿归档 |
+| `05-server/` | III · Jupiter 木星 · O(8) 氧 Oxygen · alpha→gamma | Chat 服务端 v2/v3 源码、探针/运维脚本与部署件；旧分叉归档 |
+| `06-agent-gate/` | III · Saturn 土星 · F(9) 氟 Fluorine · alpha→beta | Agent 准入门控网关服务 |
+| `07-ei-chat/` | III · Mercury 水星 · P(15) 磷 Phosphorus · alpha→beta | EI Chat 服务端与 CLI 桥接 |
+| `08-legacy-chatapp/` | IV · Halley 哈雷彗星 · U(92) 铀 Uranium · omega | 早期独立聊天页（旧版前端，存档） |
+| `09-theme/` | IV · Enceladus 土卫二 · Al(13) 铝 Aluminum · omega | 站点主题配色与排版样式 |
+| `10-architecture/` | IV · Vesta 灶神星 · Y(39) 钇 Yttrium · omega | 架构约定、鉴权契约与路由说明、服务注册表 |
+| `11-ops-config/` | IV · Pallas 智神星 · W(74) 钨 Tungsten · omega | 运维注册表、核验记录与部署历史快照 |
 
 ## Release
 

@@ -1,5 +1,7 @@
 # chat-demo
 
+> 代号：IV · Titan 土卫六 · S(16) 硫 Sulfur · alpha→beta　｜　规范见 [../10-architecture/CODENAME.md](../10-architecture/CODENAME.md)
+
 English | [简体中文](README.zh-CN.md)
 
 A static chat demo powered by the DeepSeek API. No application backend is required: the browser connects directly to the configured API service.

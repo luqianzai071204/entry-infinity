@@ -1,5 +1,7 @@
 # Entry Infinity Android
 
+> 代号：III · Mars 火星 · H(1) 氢 Hydrogen · beta→gamma　｜　规范见 [../10-architecture/CODENAME.md](../10-architecture/CODENAME.md)
+
 Entry Infinity 是 `https://entryinfinity.xyz/` 的专用 Android 客户端。它使用设备自带的系统 WebView。applicationId 为 `xyz.entryinfinity.one`（namespace `xyz.entryinfinity.app`），测试包加 `.debug` 后缀。最低 Android 8（API 26）。启动图标为临时的 ∞ 标识。
 
 ## 构建与安装

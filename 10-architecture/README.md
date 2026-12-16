@@ -1,5 +1,7 @@
 # Entry Infinity 架构索引（ei-arch）
 
+> 代号：IV · Vesta 灶神星 · Y(39) 钇 Yttrium · omega　｜　规范见 [../10-architecture/CODENAME.md](../10-architecture/CODENAME.md)
+
 最小改动：**不新建网关；nginx 仍是唯一入口**。2026-12-10 已按 P0/P1 做小改并落地（见下），`ei-arch` 本身保持只读。
 
 ## 文件

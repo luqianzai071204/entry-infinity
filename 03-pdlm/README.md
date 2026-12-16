@@ -1,5 +1,7 @@
 # 03-pdlm · 个人语料库（PDLM）检索与编排
 
+> 代号：II · Vega 织女 · N(7) 氮 Nitrogen · alpha→gamma　｜　规范见 [../10-architecture/CODENAME.md](../10-architecture/CODENAME.md)
+
 本地原型 + 服务器网关/批处理源码。凭据（网关令牌、审阅者令牌）只在运行时从本机/服务器的令牌文件读取，源码内不含明文；数据库与语料路径为部署环境细节，私有仓内保留。
 
 ## 目录
