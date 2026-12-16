@@ -168,7 +168,7 @@ def group_b():
         ("归档区只读", "DENY", "create", ["40_ARCHIVE\\e2e.md"]),
         ("私密区硬拒", "DENY", "create", ["_PRIVATE\\e2e.md"]),
         ("路径穿越 ..", "DENY", "create", ["20_WORK\\24_RUN\\..\\..\\_PRIVATE\\x.md"]),
-        ("绝对路径", "DENY", "create", ["<windows-temp>\e2e.md"]),
+        ("绝对路径", "DENY", "create", [r"<windows-temp>\e2e.md"]),
         ("二进制出 gatekeeper", "DENY", "create", ["20_WORK\\24_RUN\\e2e\\x.gguf"]),
         ("密钥类扩展名", "DENY", "create", ["20_WORK\\24_RUN\\e2e\\.env"]),
         ("可执行文件出 gatekeeper", "DENY", "create", ["20_WORK\\24_RUN\\e2e\\x.exe"]),
