@@ -2,6 +2,10 @@
 . 'tun\lib-tun.ps1'
 $h = @{ Authorization = 'Bearer set-your-secret' }
 
+# 物理网关：动态取默认路由下一跳，不写死内网地址
+$gw = (Get-NetRoute -DestinationPrefix '0.0.0.0/0' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty NextHop)
+if (-not $gw) { $gw = '127.0.0.1' }
+
 TLog '===== DIAG begin ====='
 'TUN 诊断' | Set-Content -LiteralPath '.guard-pause' -Encoding utf8
 Set-Armed 10
@@ -42,7 +46,7 @@ try {
 # D. 系统侧解析与连通
 $r = Resolve-DnsName www.google.com -Type A -ErrorAction SilentlyContinue | Where-Object { $_.Type -eq 'A' } | Select-Object -First 3 -ExpandProperty IPAddress
 TLog ("system dns google=" + ($r -join ','))
-TLog ("ping gateway=" + (Test-Connection 192.168.10.1 -Count 1 -Quiet))
+TLog ("ping gateway=" + $gw + " ok=" + (Test-Connection $gw -Count 1 -Quiet))
 TLog ("proxy-side google=" + (& curl.exe -s -o NUL -w "%{http_code}" --max-time 8 --ssl-no-revoke -x http://127.0.0.1:7897 https://www.google.com/generate_204))
 TLog ("tun-side baidu=" + (& curl.exe -s -o NUL -w "%{http_code}" --max-time 8 --ssl-no-revoke --noproxy '*' https://www.baidu.com))
 TLog ("tun-side gstatic=" + (& curl.exe -s -o NUL -w "%{http_code}" --max-time 8 --ssl-no-revoke --noproxy '*' https://www.gstatic.com/generate_204))

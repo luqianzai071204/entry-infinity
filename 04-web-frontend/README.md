@@ -1,6 +1,6 @@
-# chat-demo
+# 04-web-frontend · Titan 土卫六
 
-> 代号：IV · Titan 土卫六 · S(16) 硫 Sulfur · alpha→beta　｜　规范见 [../10-architecture/CODENAME.md](../10-architecture/CODENAME.md)
+> 分类号 **03.01** · Titan 土卫六 · 前台　｜　规范见 [../10-architecture/CLASSIFICATION.md](../10-architecture/CLASSIFICATION.md)
 
 English | [简体中文](README.zh-CN.md)
 

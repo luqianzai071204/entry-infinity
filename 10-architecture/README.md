@@ -1,6 +1,6 @@
-# Entry Infinity 架构索引（ei-arch）
+# 10-architecture · Vesta 灶神星（架构索引 ei-arch）
 
-> 代号：IV · Vesta 灶神星 · Y(39) 钇 Yttrium · omega　｜　规范见 [../10-architecture/CODENAME.md](../10-architecture/CODENAME.md)
+> 分类号 **04.01** · Vesta 灶神星 · 档案　｜　规范见 [../10-architecture/CLASSIFICATION.md](../10-architecture/CLASSIFICATION.md)
 
 最小改动：**不新建网关；nginx 仍是唯一入口**。2026-12-10 已按 P0/P1 做小改并落地（见下），`ei-arch` 本身保持只读。
 

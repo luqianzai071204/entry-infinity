@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# pre-push 门禁入口（版本化在 .githooks/，安装：git config core.hooksPath .githooks）
+# 逐条处理待推引用，先跑只读体检；任一条不通过即阻断本次 push。
+set -uo pipefail
+root=$(git rev-parse --show-toplevel) || exit 0
+check="$root/11-ops-config/tools/prepublish-check.sh"
+[ -x "$check" ] || [ -f "$check" ] || { echo "门禁脚本缺失，跳过：$check"; exit 0; }
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  # 删除远端分支不需要检查
+  [ "$local_sha" = "0000000000000000000000000000000000000000" ] && continue
+  echo "→ 待推：$remote_ref ($local_sha)"
+done
+
+echo
+bash "$check"

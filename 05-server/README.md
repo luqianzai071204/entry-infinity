@@ -1,6 +1,6 @@
-# 05-server · 服务器部署工程
+# 05-server · Jupiter 木星（服务器部署工程）
 
-> 代号：III · Jupiter 木星 · O(8) 氧 Oxygen · alpha→gamma　｜　规范见 [../10-architecture/CODENAME.md](../10-architecture/CODENAME.md)
+> 分类号 **02.01** · Jupiter 木星 · 服务　｜　规范见 [../10-architecture/CLASSIFICATION.md](../10-architecture/CLASSIFICATION.md)
 
 线上服务器上的网关服务、部署脚本、systemd unit、nginx 片段与维护/迁移/备份脚本。
 

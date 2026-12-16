@@ -3,6 +3,10 @@
 $ErrorActionPreference = 'Continue'
 . 'tun\lib-tun.ps1'
 
+# 物理网关：动态取默认路由下一跳，不写死内网地址
+$gw = (Get-NetRoute -DestinationPrefix '0.0.0.0/0' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty NextHop)
+if (-not $gw) { throw 'no default route' }
+
 $log = 'tun\fire2.log'
 function W($m) { Add-Content -LiteralPath $log -Value ('[{0}] {1}' -f (Get-Date -Format 'HH:mm:ss'), $m) -Encoding UTF8 }
 Set-Content -LiteralPath $log -Value '' -Encoding UTF8
@@ -89,8 +93,8 @@ W "A) node tcp = $tcpA"
 
 # ===== 探针 B：加 /32 主机路由走物理网关 =====
 if ($hostIp) {
-    & route.exe add $hostIp mask 255.255.255.255 192.168.10.1 metric 1 if 17 | Out-Null
-    W "added host route $hostIp -> 192.168.10.1 if 17"
+    & route.exe add $hostIp mask 255.255.255.255 $gw metric 1 if 17 | Out-Null
+    W "added host route $hostIp -> $gw if 17"
     Start-Sleep -Seconds 2
     $tcpB = Test-Tcp $hostIp $target.Port
     W "B) node tcp = $tcpB"
