@@ -20,11 +20,13 @@
 
 2026-12-16T17:23+08:00 | W5 | 完成 | 文档与仓库收尾：CLASSIFICATION 三处状态改「已迁移」并换实测值（8 用户单元、385 文件），对照表补三行；五云端包验包全 OK 后 rsync 搬备份盘（home 3.75G / var 2.73G / dsh-migrate 1.29G / root 227M / srv 262M），源 raw 已空，系统盘 57G→49G、备份盘 31G→39G；staging 暂存副本 diff 已盘：28 个单元不同，全部为旧分类号路径 + ${HOME} 写法滞后，无功能实质差异；仅现役多 backup-20261215、default/timers.target.wants、两个 xdg-desktop-portal 系统服务；删除待拍板；commit 61a0110，pre-push 门禁 C 段初拦 handoff 真实路径/IP，已换 ${HOME}/${EI_CLOUD_HOST} 占位符，门禁六段全绿 | 阻塞：_PRIVATE 方案待选；staging 删除待批；W3 sudo 四条待 tailscale
 
+2026-12-16T19:55+08:00 | MAIN | 完成 | 四项拍板落地：①W3 sudo 四条——lm-sensors 装好、coretemp 写 modules-load.d 持久化（Core0-3 温度 35-39°C 可读）；sessions 14 个 root 属主归 lu；journald SystemMaxUse=500M；snap 固件通知器 service+timer 停用、failed 清空。②_PRIVATE 方案 A：rsync --ignore-existing 只补不覆盖，live 3912→4110，双向差 0，knowledge-git .git 对象 fsck 完整。③staging 70 文件整体入 TRASH 隔离可回滚，现役 57 user 单元、15 ops 脚本不受影响。④GitHub Actions CI：push/PR 到 main 在 ubuntu runner 跑同一份 prepublish-check 六段门禁。vibe-kanban@0.1.48 前置核查通过（node≥20.19），Web 看板录入试点待回笔电 | 阻塞：rescued 副本 1.3G 是否删待确认；vibe GUI 试点待笔电
+
 ---
 
 ## 待本人决定
 
-- `_PRIVATE` 合并方案：A 只补 .git（推荐）/ B 全量覆盖 / C 保留两份 → 见 `W5-文档与仓库收尾.md` 第 3 条
-- 是否试 `npx vibe-kanban`（零安装）→ 见 `W4-AI编排选型.md`
-- 是否给仓库接 GitHub CI（`agent-orchestrator` 的前置）→ 见 `W4-AI编排选型.md`
-- `publish-staging-20261216/` 暂存副本整体删除（diff 已盘：28 单元全为旧路径/写法滞后，无功能差异）→ 现役 `~/.config/systemd/user/` 为唯一真相
+- `_PRIVATE.rescued-20261216` 副本（1.3G）：方案 A 合并已完成，是否删除回收空间待确认；删除前保留回滚窗口
+- vibe-kanban GUI 试点：npm 包 `vibe-kanban@0.1.48` 公开、node≥20.19，前置核查通过；第一步（启动 Web 看板、录入卡片、识别 codex/opencode/qwen、看 worktree 落点与 Review 视图）需回笔电执行，无头服务器不代录
+- CI 已接入：`.github/workflows/gate.yml`，push/PR 跑同一份门禁；`agent-orchestrator` 等 CI 跑稳后再上；`claude-squad` 缺 WSL 发行版先放着
+- staging 暂存副本已入 TRASH（可回滚：移回 ops 目录）；待 TRASH 轮转后 purge
