@@ -13,14 +13,14 @@ if [ -d /tmp/restore-test ]; then
   rm -rf -- /tmp/restore-test
 fi
 echo '=== SAFE CLEANUP: old dist snapshots ==='
-for p in <srv-dir>/chat-infinity-v2/dist.prev-*; do
+for p in "<srv-dir>"/chat-infinity-v2/dist.prev-*; do
   [ -e "$p" ] || continue
   size=$(du -sh "$p" 2>/dev/null | awk '{print $1}')
   echo "removing $p ($size)"
   rm -rf -- "$p"
 done
 echo '=== SAFE CLEANUP: superseded deploy copies ==='
-for p in <home>/ci-deploy-1.0.0 <home>/ci-deploy-1.4.2; do
+for p in "<home>"/ci-deploy-1.0.0 "<home>"/ci-deploy-1.4.2; do
   [ -e "$p" ] || continue
   size=$(du -sh "$p" 2>/dev/null | awk '{print $1}')
   echo "removing $p ($size)"

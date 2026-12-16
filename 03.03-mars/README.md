@@ -61,3 +61,45 @@ debug 包用于测试侧载。正式侧载包由所有者在 Android Studio 的 
 - `keystore/` 与签名口令：release 签名 keystore 本体与口令不入库；口令改从 gradle 属性或环境变量（`EI_STORE_PASSWORD` / `EI_KEY_PASSWORD`）读取。本仓无法直接复现正式签名包。
 - 内嵌 `cpp/llama.cpp/`：上游第三方源码，不整体复制；本地按上游 llama.cpp 引入。`cpp/ei_llama.cpp` 为本项目 JNI 包装。
 - `app/libs/sherpa.aar`（端侧朗读预编译库）、`res/font/` 字体二进制、编译中间产物（`.cxx/`、`build/`）未入库；`res/raw/` 仅保留字体许可文本。
+
+## 这是什么
+
+`https://entryinfinity.xyz/` 的**专用 Android 客户端**：一层薄壳，用设备自带系统 WebView 加载本站页面，补上原生侧才有的能力（下载、外链、返回栈、离线提示）。`applicationId = xyz.entryinfinity.one`，namespace `xyz.entryinfinity.app`，版本 1.0.0。
+
+## 结构
+
+| 路径 | 内容 |
+| --- | --- |
+| `app/` | 应用模块：`build.gradle.kts`（compileSdk / applicationId / 签名）、Kotlin 源码、资源与 `AndroidManifest.xml` |
+| `core/` | 与界面无关的公共逻辑 |
+| `gradle/` + `gradlew` / `gradlew.bat` | Wrapper，锁定 Gradle 版本 |
+| `docs/` `RELEASE.md` | 说明与发版记录 |
+
+体量：70 个文件 / 1.1M，Kotlin 41、Markdown 10、XML 7。
+
+## 怎么跑
+
+需要 JDK 17 + Android API 35 + Build Tools 35.0.0：
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+```
+
+装到手机：`adb install -r app\build\outputs\apk\debug\app-debug.apk`。
+
+## 数据与凭据
+
+- 无内嵌账号、无硬编码密钥；登录态走 WebView 里的站点 Cookie。
+- 签名文件（`*.jks` / `keystore.properties`）不入库，发版机本地保管。
+
+## 实测
+
+2026-12-16：
+
+- 工程结构核对：Gradle Wrapper、`settings.gradle.kts`、`app/build.gradle.kts` 均在，`applicationId` / `versionName` 与发版记录一致。
+- **未构建、未装真机**：本机是 Ubuntu 服务器，没有 Android SDK 与 Build Tools 35，也没有连接设备。构建需在你 Windows 侧做，本仓不写"已通过 lint/单测"这种没跑过的话。
+
+## 相关
+
+- `03.02-ceres` — 客户端加载的页面由它提供。
+- `03.04-enceladus` — 页面配色排版，客户端内观感随它变。

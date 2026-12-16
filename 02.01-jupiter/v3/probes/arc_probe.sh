@@ -1,4 +1,4 @@
 #!/bin/bash
 set -euo pipefail
-python3 <home>/chat-v3/arc_probe.py
+python3 "<home>"/chat-v3/arc_probe.py
 

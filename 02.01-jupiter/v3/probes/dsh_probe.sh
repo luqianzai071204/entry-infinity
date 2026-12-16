@@ -10,7 +10,7 @@ done
 echo '=== MEM ==='
 free -h
 echo '=== DSH HOME ==='
-ls -la <home>/.dsh/profiles/web 2>/dev/null || true
+ls -la "<home>"/.dsh/profiles/web 2>/dev/null || true
 echo '=== WEB HELP ==='
 timeout 12 /usr/bin/dsh web --help 2>&1 | head -60 || true
 echo '=== SERVICE ==='

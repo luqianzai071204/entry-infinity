@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SRC=<home>/chat-infinity-v2
-DST=<srv-dir>/chat-infinity-v2
-DATA=<data-dir>
+SRC="<home>"/chat-infinity-v2
+DST="<srv-dir>"/chat-infinity-v2
+DATA="<data-dir>"
 STAMP=$(date +%Y%m%d-%H%M%S)
 
 if ! id -u ei-web >/dev/null 2>&1; then
@@ -27,8 +27,8 @@ fi
 sed "s|__CLI_TOKEN__|$TOKEN|" "$SRC/deploy/chat-infinity-v2.service" > /etc/systemd/system/chat-infinity-v2.service
 chmod 0644 /etc/systemd/system/chat-infinity-v2.service
 
-cp -a <srv-dir>/ei-chat/ei-cli-bridge.mjs "<srv-dir>/ei-chat/ei-cli-bridge.mjs.bak-$STAMP"
-install -m 0644 "$SRC/server/ei-cli-bridge.mjs" <srv-dir>/ei-chat/ei-cli-bridge.mjs
+cp -a "<srv-dir>"/ei-chat/ei-cli-bridge.mjs "<srv-dir>/ei-chat/ei-cli-bridge.mjs.bak-$STAMP"
+install -m 0644 "$SRC/server/ei-cli-bridge.mjs" "<srv-dir>"/ei-chat/ei-cli-bridge.mjs
 
 cp -a /etc/nginx/sites-enabled/entryinfinity.xyz "/etc/nginx/sites-enabled/entryinfinity.xyz.bak-chatinfinity-v2-$STAMP"
 python3 - "$SRC/deploy/nginx-chat-infinity-v2.block" <<'PY'

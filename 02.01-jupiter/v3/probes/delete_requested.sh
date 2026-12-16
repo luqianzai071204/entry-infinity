@@ -14,18 +14,18 @@ for entry in *; do
   esac
 done
 echo '=== DELETE chatgpt.rar ==='
-if [ -f <home>/uploads/2026-12-01/chatgpt.rar ]; then
-  rm -f -- <home>/uploads/2026-12-01/chatgpt.rar
+if [ -f "<home>"/uploads/2026-12-01/chatgpt.rar ]; then
+  rm -f -- "<home>"/uploads/2026-12-01/chatgpt.rar
   echo 'removed chatgpt.rar'
 fi
 echo '=== DELETE 345M test copies ==='
-if [ -d <home>/chat-v3/test ]; then
-  rm -rf -- <home>/chat-v3/test
-  echo 'removed <home>/chat-v3/test'
+if [ -d "<home>"/chat-v3/test ]; then
+  rm -rf -- "<home>"/chat-v3/test
+  echo 'removed "<home>"/chat-v3/test'
 fi
 echo '=== DELETE Russian TTS ==='
 systemctl disable --now ei-tts.service 2>/dev/null || true
-rm -rf -- <srv-dir>/ei-tts /var/cache/ei-tts
+rm -rf -- "<srv-dir>"/ei-tts /var/cache/ei-tts
 rm -f -- /etc/systemd/system/ei-tts.service
 rm -rf -- /etc/systemd/system/ei-tts.service.d
 rm -f -- /etc/systemd/system/multi-user.target.wants/ei-tts.service

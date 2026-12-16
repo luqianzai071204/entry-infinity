@@ -75,3 +75,43 @@ src/
 ## License
 
 [MIT](LICENSE). The build copies the license to `dist/LICENSE`; include it when distributing the app. Third-party dependencies are subject to their own licenses.
+
+## 这是什么
+
+本站 Chat 前端的**上游底座**：DeepSeek 官方静态 chat-demo 的副本（`package.json` 仍是 `chat-demo@0.1.4`，`private: true`）。它是纯前端——浏览器直连 API，不需要应用后端，正好适合本站"前端直连网关"的形态。
+
+当前状态：**原样保留，未做本地改造**（`git log` 里本目录只出现过目录改名一次提交）。真要做自定义界面，改这里再构建；不打算改就只当参考基线。
+
+## 结构
+
+- `src/` — TS/TSX 源码：会话、消息流、Markdown 渲染、设置面板。
+- `rspack.config.ts` — 构建配置；`pnpm-lock.yaml` 锁依赖。
+- `README.md` / `README.zh-CN.md` — 上游原版说明，保留未改。
+
+体量：170 个文件 / 1.3M，TS 76、TSX 46、CSS 36。
+
+## 怎么跑
+
+```bash
+pnpm install
+pnpm dev      # rspack serve
+pnpm build    # 产出 dist/
+pnpm type     # tsc 类型检查
+```
+
+## 数据与凭据
+
+- 不含任何密钥：API 地址与 key 在运行时由用户在页面里填。
+- 无后端、无数据库、无用户数据。
+
+## 实测
+
+2026-12-16：
+
+- 结构核对：`package.json` 入口与 scripts 完整（dev / build / type / lint / format），`src/` 下 TS 76 + TSX 46。
+- **未做构建与类型检查**：本机未装 `node_modules`，也没有 `tsc`（`which tsc` 为空）。装依赖拉几百 MB，为一次校验不值得，故如实标注为"未验证"，不写"构建通过"。
+
+## 相关
+
+- `03.02-ceres` — 真正在线的 Web 前端与账户体系在这里，titan 是它的上游参考。
+- `02.01-jupiter` — 前端直连的网关。

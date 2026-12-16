@@ -2,12 +2,12 @@
 set -Eeuo pipefail
 
 SERVICE=chat-infinity-v2
-BASE=<srv-dir>/chat-infinity-v2
+BASE="<srv-dir>"/chat-infinity-v2
 SERVER=$BASE/server
-DATA=<data-dir>
+DATA="<data-dir>"
 DB=$DATA/memory.sqlite
-STAGE=<home>/chat-v3/stage
-WORK=<home>/chat-v3
+STAGE="<home>"/chat-v3/stage
+WORK="<home>"/chat-v3
 TS=$(date +%Y%m%d-%H%M%S)
 BACKUP=/var/backups/chat-infinity
 CODE_BACKUP=$BACKUP/server-pre-v3-$TS

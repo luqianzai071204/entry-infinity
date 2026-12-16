@@ -9,6 +9,6 @@ for d in /var/backups/chat-infinity/daily/20261203-*; do
 done
 echo '=== OTHER ==='
 du -sh /var/backups/chat-infinity 2>/dev/null
-du -sh <user-home>/.local 2>/dev/null
+du -sh "<user-home>"/.local 2>/dev/null
 echo '=== FREE ==='
 df -h /

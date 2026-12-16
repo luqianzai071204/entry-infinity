@@ -10,8 +10,8 @@ for f in /etc/systemd/system/dsh-web.service.d/*.conf; do echo "--- $f"; sed -n 
 echo '=== DSH WEB START SCRIPT ==='
 sed -n '1,120p' /usr/local/bin/dsh-web-start.sh
 echo '=== DSH USER PROFILE ==='
-find <data-dir>/.dsh/profiles/web -maxdepth 1 -type f -print -exec sh -c 'echo ---; sed -n "1,100p" "$1"' _ {} \; 2>/dev/null
+find "<data-dir>"/.dsh/profiles/web -maxdepth 1 -type f -print -exec sh -c 'echo ---; sed -n "1,100p" "$1"' _ {} \; 2>/dev/null
 echo '=== DSH USER SIZE ==='
-du -sh <data-dir> 2>/dev/null || true
+du -sh "<data-dir>" 2>/dev/null || true
 echo '=== PORT 8093 ==='
 ss -ltnp 2>/dev/null | grep 8093 || true

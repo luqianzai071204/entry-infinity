@@ -20,9 +20,9 @@ find /var /home /opt /tmp -xdev -type f -size +50M -printf '%s\t%p\n' 2>/dev/nul
 echo '=== TMP OLD ==='
 find /tmp /var/tmp -xdev -type f -mtime +14 -printf '%TY-%Tm-%Td\t%s\t%p\n' 2>/dev/null | sort | tail -40
 echo '=== HOME DESK ==='
-ls -lah <home> 2>/dev/null || true
-echo '=== HOME <user> ==='
-ls -lah <user-home> 2>/dev/null || true
+ls -lah "<home>" 2>/dev/null || true
+echo '=== HOME "<user>" ==='
+ls -lah "<user-home>" 2>/dev/null || true
 echo '=== JOURNAL ==='
 journalctl --disk-usage 2>/dev/null || true
 echo '=== DONE ==='
