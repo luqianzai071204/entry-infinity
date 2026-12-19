@@ -70,7 +70,14 @@ tot=$(git ls-files -z | xargs -0 -r du -cb 2>/dev/null | tail -1 | cut -f1)
 tot=${tot:-0}
 echo "  合计 $((tot/1048576))MB / 上限 50MB"
 [ "$tot" -gt 52428800 ] && { hit "仓库超 50MB"; d=$((d+1)); }
-[ "$d" -eq 0 ] && echo "  通过" || block=$((block+d))
+# 单目录分档：任何一个模块（01.01-polaris 这类顶层目录）超过 3MB 就提醒，
+# 防止某一模块靠"总量还没到 50MB"偷偷长成巨石。
+while IFS= read -r dir; do
+  dsz=$(git ls-files -z "$dir" | xargs -0 -r du -cb 2>/dev/null | tail -1 | cut -f1)
+  dsz=${dsz:-0}
+  if [ "$dsz" -gt 3145728 ]; then hit "$dir 单目录 $((dsz/1048576))MB > 3MB"; d=$((d+1)); fi
+done < <(git ls-files | cut -d/ -f1 | sort -u | grep -E '^[0-9]{2}\.[0-9]{2}-')
+[ "$d" -eq 0 ] && echo "  通过（单文件 5MB / 单目录 3MB / 合计 50MB）" || block=$((block+d))
 
 # ---------- E 运行态与垃圾文件 ----------
 sec "E 运行态与临时文件（不应入库）"

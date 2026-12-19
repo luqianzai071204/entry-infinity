@@ -1,7 +1,7 @@
 {
-  "current": "20261124-website-v23",
-  "previous": "20261124-website-v22",
-  "updated": "2026-11-24T16:29:59.885604+00:00",
+  "current": "20261216-show1",
+  "previous": "20261216-type1",
+  "updated": "2026-12-16T22:58:47+00:00",
   "history": [
     {
       "time": "2026-10-28T06:56:52.537258+00:00",
@@ -361,6 +361,54 @@
       "from": "20261124-website-v22",
       "to": "20261124-website-v23",
       "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-12-10T18:16:06+00:00",
+      "action": "deploy",
+      "from": "20261201-website-v24",
+      "to": "20261210-qqsearch",
+      "result": "degraded",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-12-10T18:18:32+00:00",
+      "action": "deploy",
+      "from": "20261210-qqsearch",
+      "to": "20261210-qqsearch",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-12-16T22:28:36+00:00",
+      "action": "deploy",
+      "from": "20261210-qqsearch",
+      "to": "20261216-dualview",
+      "result": "failed",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-12-16T22:29:19+00:00",
+      "action": "deploy",
+      "from": "20261210-qqsearch",
+      "to": "20261216-dualview",
+      "result": "ok",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-12-16T22:42:04+00:00",
+      "action": "deploy",
+      "from": "20261216-dualview",
+      "to": "20261216-type1",
+      "result": "degraded",
+      "actor": "owner"
+    },
+    {
+      "time": "2026-12-16T22:58:47+00:00",
+      "action": "deploy",
+      "from": "20261216-type1",
+      "to": "20261216-show1",
+      "result": "degraded",
       "actor": "owner"
     }
   ]

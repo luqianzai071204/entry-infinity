@@ -1,0 +1,23 @@
+# Python 依赖清单（2026-12-19 建立）
+#
+# 全仓 Python 侧只有这 5 个第三方包，其余全是标准库。版本取自线上实际安装的
+# venv（<srv-dir>/markitdown/venv，锁定文件为 requirements.lock），不是猜的。
+#
+# 用法：python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# 注意：本仓是研究归档，不含 venv、不含模型与字体二进制；文档解析链路
+#       （03.02-ceres/server/parse-document.py）通过 EI 环境变量指向这个解释器。
+
+# 文档解析：docx/xlsx/pptx/pdf → 文本
+markitdown==0.1.9
+
+# PDF 渲染与 OCR 取字（01.01-polaris/index）
+PyMuPDF>=1.24
+
+# 向量检索原型与索引（01.02-vega/local-prototype）
+numpy==2.5.4
+
+# 表格读写（03.02-ceres/test/make-documents.py）
+openpyxl==3.1.5
+
+# 演示文稿生成（03.02-ceres/test/make-documents.py）
+python-pptx==1.0.2

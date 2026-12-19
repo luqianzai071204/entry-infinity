@@ -6,7 +6,11 @@ on:
   pull_request:
     branches: [main]
 
-# 公开仓库推送前门禁：与本地 prepublish-check.sh 同一份判据（六段），离线只读不改文件
+# 公开仓库推送前门禁 + 发布测试电池。
+# 门禁判据与本地 04.02-pallas/tools/prepublish-check.sh 是同一份（六段），离线只读不改文件。
+# 测试电池就是 03.02-ceres/test/run-all.sh：静态不变量 + 真起进程的接口/重启留存 + 卡片 UI 逻辑。
+# CI 里设 EI_STRICT_ASSETS=0（没有部署产物，字体/备案图/pdf.js 记 SKIP）；
+# 部署机上必须 EI_STRICT_ASSETS=1，缺一个就拦住。
 jobs:
   prepublish-check:
     runs-on: ubuntu-latest
@@ -16,3 +20,53 @@ jobs:
 
       - name: 推送前门禁（A 凭据名 / B 密钥内容 / C 地址路径 / D 体积 / E 运行态垃圾 / F 说明件结构）
         run: bash 04.02-pallas/tools/prepublish-check.sh
+
+  test-battery:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 准备 Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 发布测试电池（静态不变量 / 独立启动 / 会话卡片 / 冒烟 / 并发）
+        working-directory: 03.02-ceres
+        env:
+          EI_STRICT_ASSETS: '0'
+        run: sh test/run-all.sh
+
+  repo-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 准备 Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 全仓最小冒烟（JS/MJS 过 node --check，Shell 过 bash -n，Python 过 py_compile）
+        run: bash 04.02-pallas/tools/smoke-all.sh
+
+  python-deps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 准备 Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: requirements.txt 可安装（证明依赖清单没写错）
+        run: |
+          python3 -m pip install --disable-pip-version-check -q -r requirements.txt
+          python3 -c "import markitdown, numpy, openpyxl, pptx, pymupdf; print('python deps ok')"
+
+      - name: 全仓 Python 语法编译（不执行、不联网）
+        run: python3 -m compileall -q $(git ls-files '*.py')

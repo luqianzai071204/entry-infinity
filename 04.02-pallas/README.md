@@ -97,20 +97,26 @@ sudo python3 /var/backups/dsh-recovery/20261025-operations/rollback.py
 
 | 文件 | 内容 |
 | --- | --- |
-| `tools/prepublish-check.sh` | **发布门禁**：A 凭据文件名 / B 密钥内容 / C 内网地址与个人路径 / D 体积上限 / E 运行态与临时文件 / F 模块六段结构 |
+| `tools/prepublish-check.sh` | **发布门禁**：A 凭据文件名 / B 密钥内容 / C 内网地址与个人路径 / D 体积上限（单文件 5MB / 单模块 3MB / 全仓 50MB）/ E 运行态与临时文件 / F 模块六段结构 |
+| `tools/path-audit.sh` | **路径引用审计**：把全部 Markdown 反引号里的路径分七类（仓内 / 服务器 / 本机 / HTTP 路由 / 占位 / 目录前缀 / 未知），未知项才可能是笔误 |
+| `tools/smoke-all.sh` | **全仓语法冒烟**：`node --check` / `bash -n` / `py_compile` 逐文件过一遍（`03.01-titan` 为上游原件，跳过） |
 | `deploy-history/state.json` / `deploy-archives.md` | 部署流水（当前版、上一版与历史动作）与归档包清单 |
 | `apps-verification.json` / `document-verification.json` / `mail-verification.json` / `verification.json` | 各面验证记录 |
 | `services.json` | 部署侧服务台账（端口/单元/健康判据） |
 | `node-red-README.md` / `mail-README.md` / `files-and-documents-README.md` | 三个子系统的说明 |
 
-体量：12 个文件 / 80K。
+体量：19 个文件 / 约 106K（含 `tools/` 三个脚本、`handoff/` 五份交接）。
 
 ## 怎么跑
 
 ```bash
 bash 04.02-pallas/tools/prepublish-check.sh              # 提醒模式，退出码 0 = 可推
 EI_GATE_STRICT=1 bash 04.02-pallas/tools/prepublish-check.sh   # 严格模式，F 段也阻断
+bash 04.02-pallas/tools/path-audit.sh                    # 路径审计；加 --list-unknown 看明细
+bash 04.02-pallas/tools/smoke-all.sh                     # 全仓冒烟，末行给出三类计数与失败数
 ```
+
+当前基线（2026-12-19 实测）：门禁 `提醒 0 项`；路径审计 `仓内 44 / 服务器 23 / 本机 39 / 接口 34 / 占位 31 / 前缀 85 / 未知 21`；冒烟 `JS 80 / Shell 81 / Python 85，失败 0`。未知项不是笔误——都是服务器运行期资产（`/ei-*.css`、`sherpa.aar`、`cpp/llama.cpp`）与本仓不入库的二进制。
 
 已挂 `.githooks/pre-push`（`git config --local core.hooksPath .githooks`），`git push` 自动跑，不通过直接拦下。
 

@@ -18,9 +18,9 @@
       "prefix": "/harness/",
       "unit": "dsh-web.service",
       "port": 3000,
-      "activation": "always",
+      "activation": "idle",
       "auth": "ei",
-      "note": "唯一重内存常驻；备份窗口会短暂降级为维护页"
+      "note": "冷备：空闲 30 分钟自动停机，访问 /harness/ 或巡检时自动拉起"
     },
     {
       "name": "monitor",
@@ -47,11 +47,11 @@
       "name": "pdlm",
       "label": "文档库",
       "prefix": "/pdlm/",
-      "unit": "pdlm-gateway.service",
-      "port": 8100,
+      "unit": null,
+      "port": 9102,
       "activation": "always",
       "auth": "ei",
-      "note": "PDLM 检索网关；/api/pdlm/* 直连 8100，不经过 8090"
+      "note": "三亚本机网关，经隧道 9102 送达（云端 8100 仅作断链备份）"
     },
     {
       "name": "share",

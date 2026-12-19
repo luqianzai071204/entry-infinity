@@ -1,12 +1,22 @@
 # Entry Infinity
 
-> **系统总代号：Cygnus（天鹅座）**　｜　分类体系见 [`04.01-vesta/CLASSIFICATION.md`](04.01-vesta/CLASSIFICATION.md)（v2.0，2026-12-16 定稿）。
-> 读法：**数字管排架，天体名管称呼。** 写法 `分类号 · 天体名 · 类目`，例如 `01.01 · Polaris 北极星 · 底座`。
-> 标识符只用拉丁字母 / 数字 / 连字符；阶段（alpha / beta / gamma / omega）只记台账，不进标识。
+个人项目集合的公开工程归档：**一套本地资产 / 知识管理系统 + 端侧检索与边缘推理 + 一个跑在自家服务器上的阅读站 + 一个 Android 薄壳客户端**。全部自建、自用、自己运维，这里放代码、构建配置和踩坑记录，不放运行数据。
 
-个人项目集合：围绕一套本地资产 / 知识管理系统、端侧检索与边缘推理、应用级网络分流、配套 Web 与 Android 客户端的工程归档。
+## 三十秒看懂
 
-> 本仓库由分散在本机与服务器上的多个工程整理而成，仅收录源码、构建配置与必要的说明文档；运行态数据、凭据、模型与构建产物不入库（见 `.gitignore`）。
+| 想看什么 | 从这里进 |
+| --- | --- |
+| 这堆东西到底怎么拼起来的 | [`04.01-vesta/`](04.01-vesta/) — 分类体系、鉴权契约、路由清单、两份服务台账的分工 |
+| 网站服务端与服务状态怎么管 | [`03.02-ceres/`](03.02-ceres/) — Node 22 原生服务、测试电池（`sh test/run-all.sh`）、已知债务 |
+| Android 客户端与发布包 | [`03.03-mars/`](03.03-mars/) — Kotlin + NDK 源码、`RELEASE.md`（包名/SHA-256/证书指纹）、版本号八层对照 |
+| 检索与索引怎么做的 | [`01.01-polaris/`](01.01-polaris/)（资产准入与索引）、[`01.02-vega/`](01.02-vega/)（PDLM 原型与网关）、[`02.03-saturn/`](02.03-saturn/)（Agent 门控） |
+| 部署与门禁怎么查 | [`04.02-pallas/`](04.02-pallas/) — 部署历史、发布门禁、路径审计与全仓冒烟脚本 |
+
+三条值得先知道的约束：**门禁在 push 前跑**（`.githooks/pre-push` → `04.02-pallas/tools/prepublish-check.sh`）；**测试电池在 `03.02-ceres` 一家为真**，其余模块只有语法级冒烟（`04.02-pallas/tools/smoke-all.sh`）；**部署产物不入库**（字体、pdf.js、备案图、keystore、模型），补齐方式写在各自 README。
+
+> 分类体系见 [`04.01-vesta/CLASSIFICATION.md`](04.01-vesta/CLASSIFICATION.md)（v2.0，2026-12-16 定稿）。读法：**数字管排架，天体名管称呼**，写作 `分类号 · 天体名 · 类目`，例如 `01.01 · Polaris 北极星 · 底座`。标识符只用拉丁字母 / 数字 / 连字符；阶段（alpha / beta / gamma / omega）只记台账，不进标识。
+
+> 运行态数据、凭据、模型与构建产物不入库（见 `.gitignore`）；10 个中文文件名按既有口径保留、不改名，对照见 [`FILENAMES.md`](FILENAMES.md)。
 
 ## 目录结构
 
@@ -48,6 +58,9 @@
 - `pre-push` 钩子调用 `04.02-pallas/tools/prepublish-check.sh`，六段判据：凭据文件名、密钥内容、内网地址与个人路径、体积、运行态与垃圾文件、模块 README 结构。
 - 钩子路径需在新克隆时重设：`git config --local core.hooksPath .githooks`。
 - 退出码非 0 即阻断；`EI_GATE_STRICT=1` 可把 README 结构提醒升为阻断。
+- 体积分三档：单文件 5MB / 单个模块目录 3MB / 全仓 50MB。
+- CI 跑四件事：门禁、`03.02-ceres` 测试电池、全仓语法冒烟、`requirements.txt` 安装 + `compileall`。
+- 两个自检工具：`04.02-pallas/tools/path-audit.sh`（文档里的路径引用分六类，指出"仓内应有却没有"）、`04.02-pallas/tools/smoke-all.sh`（全仓 JS/Shell/Python 可解析性）。
 
 ## 许可与原创性
 
@@ -55,7 +68,19 @@
 - `03.01-titan/` 为上游 `deepseek-ai/chat-demo` 原样收录（MIT，DeepSeek 版权所有），**非本项目原创**，其内 `LICENSE` 优先；第三方清单与运行期依赖见 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
 - 除 `03.01-titan/` 外，其余模块为本项目自研代码；`02.01-jupiter/` 为已退役工程（P4），保留作研究档案。
 
+## 已知历史暴露（不重写历史，但要说清）
+
+本仓的**当前树**是干净的：`prepublish-check.sh` 的 A/B/C 三段每次 push 都会扫。但**历史提交**里有两类信息，删除需要 `force push` 重写全部提交，代价大于收益，所以保留并在此声明：
+
+| 位置 | 内容 | 为什么不重写 | 应对 |
+| --- | --- | --- | --- |
+| 初版提交 `76b9ff8` 及其后共 4 个提交 | 一个内网网段地址（`192.168.10.x`）与作者本机家目录用户名 `/home/<user>` | 重写会让另外两台构建机上的克隆全部分叉，且这些地址在 NAT 后已失效 | 地址属于不可路由私网；用户名不含口令。现行树已用占位符替换，门禁 C 段会拦住同类新增 |
+| `03.01-titan/` | 上游 `deepseek-ai/chat-demo` 原件（MIT，DeepSeek 版权所有） | 搬迁会打断历史链接与 blame | 已在 `THIRD-PARTY.md` 标明归属，`03.01-titan/LICENSE` 优先 |
+
+除此之外没有密钥、令牌、证书、keystore、数据库或用户语料入过库（`03.02-ceres/README.md`「数据与凭据」段有逐项说明）。
+
 ## 说明
 
 - 历史交接文档中出现的内网地址、设备信息与个人语料已在入库前剥离；如需完整运维记录，见本地私有备份。
 - 内嵌的第三方推理框架源码以上游项目为准，本仓库不重复收录其全量源码。
+- Python 依赖集中在根目录 [`requirements.txt`](requirements.txt)（5 个第三方包，版本取自线上 venv 的 lock）。

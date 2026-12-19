@@ -1,150 +1,228 @@
 {
-  "version": 1,
-  "updated": "2026-12-10",
-  "site_conf": "/etc/nginx/sites-enabled/entryinfinity.xyz",
-  "release": {
-    "current": "<srv-dir>/web-entryinfinity/current",
-    "version_url": "http://127.0.0.1:8090/api/version.json",
-    "release_md": "RELEASE.md"
+ "status": "reference-only",
+ "canonical": "../04.02-pallas/services.json",
+ "updated": "2026-12-10",
+ "note": "服务启停与端口口径以 04.02-pallas/services.json（线上 /var/lib/dsh-ops-public/services.json 的逐字镜像）为准；本文件只保留部署面视图：代码路径、数据目录、静态站点与 nginx 归属。",
+ "version": 1,
+ "site_conf": "/etc/nginx/sites-enabled/entryinfinity.xyz",
+ "release": {
+  "current": "<srv-dir>/web-entryinfinity/current",
+  "version_url": "http://127.0.0.1:8090/api/version.json",
+  "release_md": "RELEASE.md"
+ },
+ "retrieval_owner": "pdlm",
+ "retrieval_note": "8100 owns archive/corpus/memory/chat; 8090 calls /api/pdlm/unified/search?mode=corpus; qqsearch.mjs 已下线",
+ "services": {
+  "nginx": {
+   "label": "nginx（静态文件 / 跳转 / 退役路径）",
+   "ports": [],
+   "bind": null,
+   "units": [
+    "nginx.service"
+   ],
+   "code": "/etc/nginx/sites-enabled/entryinfinity.xyz",
+   "data": [
+    "/var/www/ei-edge",
+    "/var/www/ei-models",
+    "/var/www/ei-app",
+    "/var/www/oauth-policy",
+    "<srv-dir>/entryinfinity-theme"
+   ],
+   "role": "static, redirect, retired"
   },
-  "retrieval_owner": "pdlm",
-  "retrieval_note": "8100 owns archive/corpus/memory/chat; 8090 calls /api/pdlm/unified/search?mode=corpus; qqsearch.mjs 已下线",
-  "services": {
-    "nginx": {
-      "label": "nginx（静态文件 / 跳转 / 退役路径）",
-      "ports": [],
-      "bind": null,
-      "units": ["nginx.service"],
-      "code": "/etc/nginx/sites-enabled/entryinfinity.xyz",
-      "data": ["/var/www/ei-edge", "/var/www/ei-models", "/var/www/ei-app", "/var/www/oauth-policy", "<srv-dir>/entryinfinity-theme"],
-      "role": "static, redirect, retired"
-    },
-    "web-static": {
-      "label": "主站静态页（nginx 读盘）",
-      "ports": [],
-      "bind": null,
-      "units": [],
-      "code": "<srv-dir>/web-entryinfinity/current/public",
-      "data": [],
-      "role": "HTML/JS/CSS from current release; nginx reads per request"
-    },
-    "chatapp": {
-      "label": "ChatApp 静态页",
-      "ports": [],
-      "bind": null,
-      "units": [],
-      "code": "<srv-dir>/entryinfinity-chatapp",
-      "data": [],
-      "role": "static chatapp; auth via web"
-    },
-    "web": {
-      "label": "主站 / 门户 / 鉴权",
-      "ports": [8090],
-      "bind": "127.0.0.1",
-      "units": ["web-entryinfinity.service"],
-      "code": "<srv-dir>/web-entryinfinity/current/server",
-      "data": ["<data-dir>/data", "<data-dir>/library", "<data-dir>/knowledge"],
-      "role": "portal + auth provider; corpus caller -> 8100"
-    },
-    "pdlm": {
-      "label": "PDLM 检索网关",
-      "ports": [8100],
-      "bind": "127.0.0.1",
-      "units": ["pdlm-gateway.service"],
-      "code": "<home>/pdlm/pdlm_gateway.py",
-      "data": ["<srv-dir>/library", "<data-dir>/knowledge", "<home>/Documents/archives/chatgpt/library"],
-      "role": "retrieval owner: archive/corpus/memory/chat search API"
-    },
-    "share": {
-      "label": "分享阅读器",
-      "ports": [8110],
-      "bind": "127.0.0.1",
-      "units": ["share-entryinfinity.service"],
-      "code": "<srv-dir>/web-entryinfinity/current/server/share-api.mjs",
-      "data": ["<data-dir>/share"],
-      "role": "public share reader",
-      "notes": "unit 已对齐 current；发布后随 current 切换"
-    },
-    "dsh": {
-      "label": "DSH Web UI",
-      "ports": [3000],
-      "bind": "127.0.0.1",
-      "units": ["dsh-web.service"],
-      "code": "/usr/local/bin/dsh-web-start.sh",
-      "data": ["<data-dir>"],
-      "role": "DSH UI + WebSocket"
-    },
-    "dsh-boot": {
-      "label": "DSH 唤醒 socket",
-      "ports": [8093],
-      "bind": "127.0.0.1",
-      "units": ["dsh-boot.socket", "dsh-boot@.service"],
-      "code": "/usr/local/sbin/dsh-boot",
-      "data": ["/run/dsh-boot"],
-      "role": "wake-on-request"
-    },
-    "monitor": {
-      "label": "监控 shim",
-      "ports": [19998],
-      "bind": "127.0.0.1",
-      "units": ["entry-monitor-shim.service"],
-      "code": "/usr/local/bin/entry-monitor-shim",
-      "data": [],
-      "role": "read-only /proc monitor"
-    },
-    "calibre": {
-      "label": "Calibre-Web 书库",
-      "ports": [8083, 8091],
-      "bind": "127.0.0.1",
-      "units": ["calibre-web.service", "calibre-wake.socket"],
-      "code": "<srv-dir>/calibre-web/venv/lib/python3.12/site-packages/calibreweb/cps",
-      "data": ["<data-dir>", "<srv-dir>"],
-      "role": "ebook library; 8091 is socket proxy to 8083"
-    },
-    "agent-gate": {
-      "label": "Agent 租户门禁",
-      "ports": [8095],
-      "bind": "127.0.0.1",
-      "units": ["agent-gate.service"],
-      "code": "<srv-dir>/agent-gate/agent-gate.mjs",
-      "data": ["/run"],
-      "role": "single-active FIFO gate for DSH"
-    },
-    "cli-bridge": {
-      "label": "CLI → SSE 桥",
-      "ports": [8096],
-      "bind": "127.0.0.1",
-      "units": ["ei-cli-bridge.service"],
-      "code": "<srv-dir>/ei-chat/ei-cli-bridge.mjs",
-      "data": ["/etc/ei-cli-bridge.env"],
-      "role": "Doubao CLI SSE bridge; no nginx entry"
-    }
+  "web-static": {
+   "label": "主站静态页（nginx 读盘）",
+   "ports": [],
+   "bind": null,
+   "units": [],
+   "code": "<srv-dir>/web-entryinfinity/current/public",
+   "data": [],
+   "role": "HTML/JS/CSS from current release; nginx reads per request"
   },
-  "auth": {
-    "/_calibre_whoami": {
-      "service": "web",
-      "endpoint": "/api/internal/whoami",
-      "kind": "session",
-      "chain": ["web"]
-    },
-    "/_entryinfinity_dsh_auth": {
-      "service": "agent-gate",
-      "endpoint": "/gate/dsh",
-      "kind": "session + queue",
-      "chain": ["agent-gate", "web"]
-    },
-    "/_entryinfinity_monitor_auth": {
-      "service": "web",
-      "endpoint": "/api/dsh/status",
-      "kind": "session + role",
-      "chain": ["web"]
-    }
+  "chatapp": {
+   "label": "ChatApp 静态页",
+   "ports": [],
+   "bind": null,
+   "units": [],
+   "code": "<srv-dir>/entryinfinity-chatapp",
+   "data": [],
+   "role": "static chatapp; auth via web"
   },
-  "notes": {
-    "/pdlm/": "页面由 nginx 读盘（WEB/public）；检索数据走 /api/pdlm/* → 8100，不在 8090。",
-    "/api/pdlm/": "13 条 rewrite 后交给 8100；/api/pdlm/chat/search 在 8100 固定 410。",
-    "/share/": "无 auth_request；8110 自校验 token/Cookie。",
-    "/harness/": "精确匹配走 N:69；更深的路径走 N:171 前缀块。",
-    "/monitor/": "用 /api/dsh/status 当门禁，鉴权路径附带业务探测。"
+  "web": {
+   "label": "主站 / 门户 / 鉴权",
+   "ports": [
+    8090
+   ],
+   "bind": "127.0.0.1",
+   "units": [
+    "web-entryinfinity.service"
+   ],
+   "code": "<srv-dir>/web-entryinfinity/current/server",
+   "data": [
+    "<data-dir>/data",
+    "<data-dir>/library",
+    "<data-dir>/knowledge"
+   ],
+   "role": "portal + auth provider; corpus caller -> 8100"
+  },
+  "pdlm": {
+   "label": "PDLM 检索网关",
+   "ports": [
+    8100
+   ],
+   "bind": "127.0.0.1",
+   "units": [
+    "pdlm-gateway.service"
+   ],
+   "code": "<home>/pdlm/pdlm_gateway.py",
+   "data": [
+    "<srv-dir>/library",
+    "<data-dir>/knowledge",
+    "<home>/Documents/archives/chatgpt/library"
+   ],
+   "role": "retrieval owner: archive/corpus/memory/chat search API"
+  },
+  "share": {
+   "label": "分享阅读器",
+   "ports": [
+    8110
+   ],
+   "bind": "127.0.0.1",
+   "units": [
+    "share-entryinfinity.service"
+   ],
+   "code": "<srv-dir>/web-entryinfinity/current/server/share-api.mjs",
+   "data": [
+    "<data-dir>/share"
+   ],
+   "role": "public share reader",
+   "notes": "unit 已对齐 current；发布后随 current 切换"
+  },
+  "dsh": {
+   "label": "DSH Web UI",
+   "ports": [
+    3000
+   ],
+   "bind": "127.0.0.1",
+   "units": [
+    "dsh-web.service"
+   ],
+   "code": "/usr/local/bin/dsh-web-start.sh",
+   "data": [
+    "<data-dir>"
+   ],
+   "role": "DSH UI + WebSocket"
+  },
+  "dsh-boot": {
+   "label": "DSH 唤醒 socket",
+   "ports": [
+    8093
+   ],
+   "bind": "127.0.0.1",
+   "units": [
+    "dsh-boot.socket",
+    "dsh-boot@.service"
+   ],
+   "code": "/usr/local/sbin/dsh-boot",
+   "data": [
+    "/run/dsh-boot"
+   ],
+   "role": "wake-on-request"
+  },
+  "monitor": {
+   "label": "监控 shim",
+   "ports": [
+    19998
+   ],
+   "bind": "127.0.0.1",
+   "units": [
+    "entry-monitor-shim.service"
+   ],
+   "code": "/usr/local/bin/entry-monitor-shim",
+   "data": [],
+   "role": "read-only /proc monitor"
+  },
+  "calibre": {
+   "label": "Calibre-Web 书库",
+   "ports": [
+    8083,
+    8091
+   ],
+   "bind": "127.0.0.1",
+   "units": [
+    "calibre-web.service",
+    "calibre-wake.socket"
+   ],
+   "code": "<srv-dir>/calibre-web/venv/lib/python3.12/site-packages/calibreweb/cps",
+   "data": [
+    "<data-dir>",
+    "<srv-dir>"
+   ],
+   "role": "ebook library; 8091 is socket proxy to 8083"
+  },
+  "agent-gate": {
+   "label": "Agent 租户门禁",
+   "ports": [
+    8095
+   ],
+   "bind": "127.0.0.1",
+   "units": [
+    "agent-gate.service"
+   ],
+   "code": "<srv-dir>/agent-gate/agent-gate.mjs",
+   "data": [
+    "/run"
+   ],
+   "role": "single-active FIFO gate for DSH"
+  },
+  "cli-bridge": {
+   "label": "CLI → SSE 桥",
+   "ports": [
+    8096
+   ],
+   "bind": "127.0.0.1",
+   "units": [
+    "ei-cli-bridge.service"
+   ],
+   "code": "<srv-dir>/ei-chat/ei-cli-bridge.mjs",
+   "data": [
+    "/etc/ei-cli-bridge.env"
+   ],
+   "role": "Doubao CLI SSE bridge; no nginx entry"
   }
+ },
+ "auth": {
+  "/_calibre_whoami": {
+   "service": "web",
+   "endpoint": "/api/internal/whoami",
+   "kind": "session",
+   "chain": [
+    "web"
+   ]
+  },
+  "/_entryinfinity_dsh_auth": {
+   "service": "agent-gate",
+   "endpoint": "/gate/dsh",
+   "kind": "session + queue",
+   "chain": [
+    "agent-gate",
+    "web"
+   ]
+  },
+  "/_entryinfinity_monitor_auth": {
+   "service": "web",
+   "endpoint": "/api/dsh/status",
+   "kind": "session + role",
+   "chain": [
+    "web"
+   ]
+  }
+ },
+ "notes": {
+  "/pdlm/": "页面由 nginx 读盘（WEB/public）；检索数据走 /api/pdlm/* → 8100，不在 8090。",
+  "/api/pdlm/": "13 条 rewrite 后交给 8100；/api/pdlm/chat/search 在 8100 固定 410。",
+  "/share/": "无 auth_request；8110 自校验 token/Cookie。",
+  "/harness/": "精确匹配走 N:69；更深的路径走 N:171 前缀块。",
+  "/monitor/": "用 /api/dsh/status 当门禁，鉴权路径附带业务探测。"
+ }
 }

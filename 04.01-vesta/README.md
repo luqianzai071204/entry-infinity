@@ -8,7 +8,7 @@
 
 | 文件 | 作用 |
 |---|---|
-| `<srv-dir>/entry-infinity-arch/services.json` | 唯一手写文件：服务 → 端口 / unit / 代码 / 数据。改服务归属只改这里。 |
+| `<srv-dir>/entry-infinity-arch/services.json` | 部署面台账：服务 → 代码路径 / 数据目录 / 静态归属。仓内镜像见本目录 `services.json`（路径已脱敏）。 |
 | `/usr/local/bin/ei-arch` | Python3 标准库 CLI，解析 nginx 配置 + services.json。 |
 | `<srv-dir>/entry-infinity-arch/ROUTES.md` | 由 `ei-arch snapshot --write` 生成的当前路由清单。 |
 | `/usr/local/bin/ei-put` | 统一文本落盘：stdin -> 去 CRLF/CR -> 原子替换；跨 Windows/Linux 写文件走它。 |
@@ -77,7 +77,10 @@ sudo ei-arch dump-nginx
 ## 设计边界
 
 - 路由的**唯一事实源仍是 nginx**。`ei-arch` 不复制 location 表，而是每次解析 `/etc/nginx/sites-enabled/entryinfinity.xyz`，所以不会出现“清单和 nginx 各说各话”。
-- 服务归属的**唯一事实源是 `services.json`**。端口、unit、代码路径、数据目录只在这里写一次。
+- 台账分两份、各写一件事，**不要互相抄**：
+  - **启停与端口**的唯一源是主站读的注册表 `<data-dir>/services.json`（8 项，带 `prefix` / `activation` / `unit` / `port`），仓内镜像 `04.02-pallas/services.json`；
+  - **代码路径与数据目录**的唯一源是本目录的 `services.json`（12 项，`nginx` / `web-static` / `chatapp` / `dsh-boot` 这些不进主站注册表的也在里面）；
+  - 判据：问「这个服务现在该不该活着、在哪个端口」查 04.02；问「它的代码和数据在哪」查这里。
 - 检索的**唯一 owner 是 8100 `pdlm`**：archive/corpus/memory/chat 都在 `/api/pdlm/unified/search`。8090 只通过 `pdlm-corpus-client.mjs` 调 `mode=corpus`，不再直接读 `qq-archive.sqlite` / `archive.sqlite`。
 - `check` 的三方对齐用的是 `ss -tlnpe` 的 cgroup 字段，不是 `systemctl is-active`，也不是 `healthz`。
 - `list` / `explain` 里的 `active` 只表示该 location 未退役、有上游；**不表示 HTTP 200**。受保护页面在未登录时通常是 302/401，这是门禁存在的证据，不是链路打通的证据。
@@ -102,7 +105,7 @@ sudo ei-arch dump-nginx
 | `CLASSIFICATION.md` | **分类体系 v2.0 权威规范**：七类目、15 个项目、子分类号规则、命名纪律、取号流程、迁移批次 |
 | `CODENAME.md` | v1.0 旧代号体系的**废弃指针**（约 25 行），只留废止理由与翻历史的命令 |
 | `ROUTES.md` | 路由清单，自动生成：入口路径 → 上游服务 |
-| `services.json` | 服务台账：端口、绑定地址、单元名、健康判据 |
+| `services.json` | 部署面台账：代码路径、数据目录、绑定地址、单元名（启停与端口口径以 `04.02-pallas/services.json` 为准，文件头 `status: reference-only` 即此意） |
 | `AUTH-CONTRACT.md` | 认证契约：Cookie 形态、令牌哈希、会话生命周期 |
 
 体量：6 个文件 / 52K。

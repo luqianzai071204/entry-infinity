@@ -79,6 +79,16 @@ cd 03.02-ceres && sh test/run-all.sh    # 末行 release test battery passed，�
 - **SKIP** 用于部署产物未入库的项（`beian-gongan.png`、`vendor/pdfjs/*`、两个 woff2 字体）。公开仓只保留引用契约，缺失记为 SKIP 并打印原因；**部署前自检要设 `EI_STRICT_ASSETS=1`**，把 SKIP 升级为 FAIL，防止带病上线。
 - **WARN** 用于趋势性债务：`server.mjs` 超过 900 行提醒线（当前 1108 行）会打印 WARN 但不阻断，超过 1200 行硬线则 FAIL。
 
+### Python 依赖
+
+本模块 Python 侧只用标准库，唯一例外是 `test/make-documents.py`（造测试文档用）需要 `openpyxl` 与 `python-pptx`；`server/parse-document.py` 需要 `markitdown`。三者都在根目录 [`requirements.txt`](../requirements.txt) 里，装法：
+
+```bash
+pip install -r requirements.txt    # 5 个包，版本取自线上 venv 的 lock
+```
+
+缺这几个包时电池里相关用例会直接报错，不会静默跳过。
+
 ## 已知债务
 
 | 项 | 现状 | 影响 | 下一步 |
