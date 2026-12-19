@@ -1,0 +1,333 @@
+{
+  "schema": "gate-v1",
+  "mode": "enforce",
+  "root": "@HOME@/00-canopus",
+  "updated_at": "2026-12-16",
+  "note": "交集模型：一个目标必须同时通过【路径范围】和【扩展名风险分级】两道判定才可能被放行。record 模式只判定不落权，enforce 模式对 ALLOW 签发 approval 令牌。 ｜ 2026-12-15 POSIX 迁移：root 改真实路径（repo-lib 为同库软链别名），scope 分隔符统一为 /。 ｜ 2026-12-16 登记扩展名：.rpy 入 code（Ren'Py 纯文本源码，可 diff），.save 入 binary（Ren'Py 压缩存档，不可 diff）。 ｜ 2026-12-16 收敛：gk 只保留单份 Qwen3-1.7B-Q4_K_M（1.1 GB），BF16/1.7B-Q8_0/0.6B-Q8_0 已入 TRASH；p-site 冻结为 none；删除 binary 档内重复的 .aab。",
+  "limits": {
+    "max_files": 50,
+    "max_mb": 20,
+    "note": "单次提案上限。超限即拒，逼提案拆分——一次改全库的提案无法被审阅。"
+  },
+  "tiers": {
+    "safe": [
+      ".md",
+      ".markdown",
+      ".txt",
+      ".csv",
+      ".log",
+      ".jsonl",
+      ".diff",
+      ".patch"
+    ],
+    "code": [
+      ".ps1",
+      ".psm1",
+      ".py",
+      ".js",
+      ".mjs",
+      ".cjs",
+      ".ts",
+      ".tsx",
+      ".jsx",
+      ".vue",
+      ".sh",
+      ".bat",
+      ".cmd",
+      ".java",
+      ".kt",
+      ".gradle",
+      ".xml",
+      ".yml",
+      ".yaml",
+      ".toml",
+      ".ini",
+      ".conf",
+      ".cfg",
+      ".json",
+      ".sql",
+      ".html",
+      ".htm",
+      ".css",
+      ".scss",
+      ".svelte",
+      ".dart",
+      ".rs",
+      ".go",
+      ".c",
+      ".h",
+      ".cpp",
+      ".lua",
+      ".rpy"
+    ],
+    "binary": [
+      ".exe",
+      ".dll",
+      ".so",
+      ".dylib",
+      ".zip",
+      ".7z",
+      ".rar",
+      ".apk",
+      ".aab",
+      ".apks",
+      ".iso",
+      ".img",
+      ".gguf",
+      ".bin",
+      ".tgz",
+      ".tar",
+      ".gz",
+      ".bz2",
+      ".xz",
+      ".mp4",
+      ".mkv",
+      ".mov",
+      ".avi",
+      ".psd",
+      ".jar",
+      ".class",
+      ".dex",
+      ".ttf",
+      ".otf",
+      ".woff",
+      ".woff2",
+      ".pdf",
+      ".epub",
+      ".mobi",
+      ".azw3",
+      ".docx",
+      ".xlsx",
+      ".pptx",
+      ".db",
+      ".sqlite",
+      ".sqlite3",
+      ".save"
+    ],
+    "secret": [
+      ".env",
+      ".key",
+      ".pem",
+      ".pfx",
+      ".p12",
+      ".jks",
+      ".token",
+      ".keystore",
+      ".kdbx",
+      ".ovpn",
+      ".crt",
+      ".cer"
+    ]
+  },
+  "scopes": [
+    {
+      "id": "inbox",
+      "path": "90_INBOX",
+      "actions": [
+        "create",
+        "update"
+      ],
+      "max_tier": "code",
+      "why": "唯一允许随手放新东西的地方"
+    },
+    {
+      "id": "drafts",
+      "path": "20_WORK/23_草稿",
+      "actions": [
+        "create",
+        "update"
+      ],
+      "max_tier": "code"
+    },
+    {
+      "id": "gk",
+      "path": "20_WORK/23_草稿/gatekeeper",
+      "actions": [
+        "create",
+        "update"
+      ],
+      "max_tier": "binary",
+      "why": "本地守门模型工作区：必须能放 .gguf/.exe/.dll（2026-12-16 清理后 models 留两份：Qwen3-1.7B-Q4_K_M 1.1 GB + Qwen3-4B-Q4_K_M 2.5 GB，合计约 3.6 GB）。这是全库唯一允许 binary 的可写区，别的区一律不许——避免把'模型文件'当成先例。"
+    },
+    {
+      "id": "run",
+      "path": "20_WORK/24_RUN",
+      "actions": [
+        "create",
+        "update"
+      ],
+      "max_tier": "code",
+      "why": "运行时产物，可重建"
+    },
+    {
+      "id": "tools",
+      "path": "20_WORK/22_工具",
+      "actions": [
+        "create",
+        "update"
+      ],
+      "max_tier": "safe",
+      "why": "工具目录：文档可写，脚本必须人点头——防止有人往这里塞一个以后会被执行的 .ps1"
+    },
+    {
+      "id": "p-entry",
+      "path": "20_WORK/21_工程/entry-infinity",
+      "actions": [
+        "create",
+        "update"
+      ],
+      "max_tier": "code",
+      "why": "工程区：AI 要在这里写代码（.py/.js/.ts…）。.exe/.dll/.zip 仍 DENY，密钥类任何位置 DENY。"
+    },
+    {
+      "id": "p-chat",
+      "path": "20_WORK/21_工程/chat-infinity",
+      "actions": [
+        "create",
+        "update"
+      ],
+      "max_tier": "code",
+      "why": "工程区：AI 要在这里写代码（.py/.js/.ts…）。.exe/.dll/.zip 仍 DENY，密钥类任何位置 DENY。"
+    },
+    {
+      "id": "p-dsh",
+      "path": "20_WORK/21_工程/dsh",
+      "actions": [
+        "create",
+        "update"
+      ],
+      "max_tier": "code",
+      "why": "工程区：AI 要在这里写代码（.py/.js/.ts…）。.exe/.dll/.zip 仍 DENY，密钥类任何位置 DENY。"
+    },
+    {
+      "id": "p-wbos",
+      "path": "20_WORK/21_工程/wbos",
+      "actions": [],
+      "max_tier": "none",
+      "why": "P6 pending，边界未定不得写入"
+    },
+    {
+      "id": "p-site",
+      "path": "20_WORK/21_工程/site",
+      "actions": [],
+      "max_tier": "none",
+      "why": "已冻结：目标目录实际不存在（2026-12-16 实测 21_工程/ 下无 site）。给不存在目录留 code 可写权=潜在误写口。恢复前须先建目录并在提案单登记。"
+    },
+    {
+      "id": "p-design",
+      "path": "20_WORK/21_工程/design",
+      "actions": [
+        "create",
+        "update"
+      ],
+      "max_tier": "code",
+      "why": "工程区：AI 要在这里写代码（.py/.js/.ts…）。.exe/.dll/.zip 仍 DENY，密钥类任何位置 DENY。"
+    },
+    {
+      "id": "p-settings",
+      "path": "20_WORK/21_工程/设定集",
+      "actions": [
+        "create",
+        "update"
+      ],
+      "max_tier": "code",
+      "why": "工程区：AI 要在这里写代码（.py/.js/.ts…）。.exe/.dll/.zip 仍 DENY，密钥类任何位置 DENY。"
+    },
+    {
+      "id": "p-repos",
+      "path": "20_WORK/21_工程/_repos",
+      "actions": [],
+      "max_tier": "none"
+    },
+    {
+      "id": "out-school",
+      "path": "30_OUTPUT/31_交付/学业",
+      "actions": [
+        "create",
+        "update"
+      ],
+      "max_tier": "safe"
+    },
+    {
+      "id": "out-creative",
+      "path": "30_OUTPUT/31_交付/创作",
+      "actions": [
+        "create",
+        "update"
+      ],
+      "max_tier": "safe"
+    },
+    {
+      "id": "out-eng",
+      "path": "30_OUTPUT/31_交付/工程",
+      "actions": [
+        "create",
+        "update"
+      ],
+      "max_tier": "safe"
+    },
+    {
+      "id": "out-nav",
+      "path": "30_OUTPUT/31_交付/资料导航",
+      "actions": [
+        "create",
+        "update"
+      ],
+      "max_tier": "safe",
+      "note": "2026-12-15 补：导航类交付件与学业/创作/工程同级，之前漏登记"
+    },
+    {
+      "id": "retro",
+      "path": "30_OUTPUT/32_复盘",
+      "actions": [
+        "create",
+        "update"
+      ],
+      "max_tier": "safe"
+    },
+    {
+      "id": "source",
+      "path": "10_SOURCE",
+      "actions": [],
+      "max_tier": "none",
+      "why": "导入与参考是事实源，只读"
+    },
+    {
+      "id": "archive",
+      "path": "40_ARCHIVE",
+      "actions": [],
+      "max_tier": "none",
+      "why": "归档即冻结"
+    }
+  ],
+  "hard_deny_prefix": [
+    "_PRIVATE",
+    "00_ATLAS",
+    "TRASH",
+    "03_工具与环境",
+    "07_设备与系统"
+  ],
+  "owner_only_actions": [
+    "delete",
+    "move",
+    "rename",
+    "chmod"
+  ],
+  "deny_ext_anywhere": [
+    ".env",
+    ".key",
+    ".pem",
+    ".pfx",
+    ".p12",
+    ".jks",
+    ".token",
+    ".keystore",
+    ".kdbx"
+  ],
+  "deny_path_fragments": [
+    ".git/",
+    ".ssh",
+    "AppData",
+    "node_modules"
+  ]
+}

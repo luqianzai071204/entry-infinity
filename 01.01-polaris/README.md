@@ -20,6 +20,7 @@
 | `FROZEN.md` | 归档标记（说明本目录为快照） |
 
 体量：48 个文件，脚本 7339 行（PowerShell 20 / Python 17 / Markdown 8 / CMD 2 / VBS 1）。
+另有 `linux/` 子树：36 个文件、33 个 Python 共 7806 行，是同一套机制在 Linux 上的**实跑版本**（不是镜像）。
 
 ## 怎么跑
 
@@ -32,7 +33,13 @@ pwsh -File tools\check-index.ps1    # 索引与台账一致性
 python tools\e2e.py                 # 端到端判定矩阵
 ```
 
-Linux 下只能做语法/编译校验（见「实测」）：门禁依赖 Windows 路径语义与 ACL，不能在 Linux 上得出有效判定。
+Linux 侧不用模拟：`linux/` 里是同机制的另一份实现，门禁、审计、索引、心跳都能真跑。
+```bash
+bash linux/deploy.sh          # 铺到 $HOME/02-polaris，并把 @HOME@ 换成真实家目录
+python3 tools/scan_linux.py   # 22 万文件全量索引约 9.5 秒
+```
+细节见 `linux/README.md`。Windows 侧的 `.ps1` 依旧是 Windows 专用（依赖 ACL 与路径语义），
+在 Linux 上只能做语法校验。
 
 ## 数据与凭据
 
