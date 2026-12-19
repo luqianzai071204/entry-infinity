@@ -38,7 +38,7 @@
 
 ## 怎么跑
 
-服务端不手工起，由 systemd 用户单元常驻；单元与部署脚本都在本目录。
+服务端不手工起，由 systemd 单元常驻（系统级，单元文件在 `/etc/systemd/system/`）；单元与部署脚本都在本目录。
 
 ```bash
 node server/gateway.mjs                  # 前台试跑
@@ -60,7 +60,7 @@ bash v3/probes/dsh_probe.sh              # 探针示例
 - `node --check` 21 个 `.mjs`：**全部通过**。
 - `python3 -m compileall` 20 个 `.py`：**全部通过**。
 - `bash -n` 78 个 `.sh`：**首轮 8 个语法错误**。根因是脱敏把路径写成裸占位符（`DATA=<data-dir>`、`ls -lah <home>`），`<` 被 bash 当成重定向。修法：占位符加引号，全目录共 80 处、涉及 27 个脚本；改后 **78/78 通过**。
-- 服务侧在跑：网关、素材、PDLM 等 8 个用户单元全部 active，公网入口 302 正常。
+- 服务侧在跑：网关、素材、PDLM 等 8 个 systemd 单元，2026-11 记录为 active（这套属旧架构，现由 `01.02-vega` 接替），公网入口 302 正常。
 
 ## 相关
 

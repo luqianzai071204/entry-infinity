@@ -30,7 +30,9 @@ python3 eval.py --help
 python3 server-gateway/pdlm_gateway.py --help
 ```
 
-服务器侧不用手起，由 systemd 用户单元常驻（`pdlm-gateway`）、端口 `8100`，经隧道与 caddy 暴露到 `https://entryinfinity.xyz/pdlm/`。首次运行需先放好令牌文件，否则网关拒启。
+服务器侧不用手起，由**系统级** systemd 单元常驻（`pdlm-gateway.service`，单元文件在 `/etc/systemd/system/`）、只绑 `127.0.0.1:8100`，由 nginx 反代暴露到 `https://entryinfinity.xyz/pdlm/`。首次运行需先放好令牌文件，否则网关拒启。
+
+> 2026-12-19 实测：`pdlm-gateway.service` 为 `disabled`/`inactive`，即当前未上线；同机 `pdlm-cards`、`pdlm-index`、`pdlm-ocr`、`pdlm-token-rotate` 同属这套。
 
 ## 数据与凭据
 

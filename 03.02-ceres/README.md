@@ -44,7 +44,7 @@ node server/server.mjs        # 端口由 EI_PORT 环境变量决定
 node server/init-auth.mjs     # 首次建账户
 ```
 
-生产侧由 systemd 用户单元常驻，caddy 在前做 TLS 与路径分发。
+生产侧是**系统级** systemd 单元 `web-entryinfinity.service`（单元文件在 `/etc/systemd/system/`，不在用户目录），nginx 1.24.0 在前做 TLS 与路径分发；`/opt/web-entryinfinity/current` 软链指向当前 release。
 
 ## 数据与凭据
 
@@ -61,6 +61,31 @@ node server/init-auth.mjs     # 首次建账户
 - `python3 -m compileall` 11 个 `.py`：**通过**。
 - 线上在跑：`/` 与 `/share/` 正常响应，认证跳转正常。
 - **未做**：浏览器端 30 个 `.js` 的语法校验。这些是 CJS/ESM 混用的页面脚本，`node --check` 误报率高，改由线上运行与门禁覆盖；不把它算作"已验证"。
+
+2026-12-19，Node 22，干净克隆直接跑电池：
+
+```bash
+cd 03.02-ceres && sh test/run-all.sh    # 末行 release test battery passed，退出码 0
+```
+
+- `static-check.mjs`：36 个前端资产，**5 SKIP / 1 WARN / 0 FAIL**。
+- `standalone.mjs`：起真进程跑接口、桥失败分级、备份健康保鲜、重启留存，全过。
+- `chat-card.mjs`：DSH 卡片轮询、退避、隐藏页、愈合后重载会话列表，全过。
+- `smoke.mjs` / `concurrency.mjs`：本仓不含 `plugin/`、`deploy/` 夹具，**skip 并说明原因**，不伪装成通过。
+
+### 测试约定：SKIP / WARN / FAIL 三档
+
+- **FAIL** 才会让电池退出非 0：断言的是"仓内可验证的不变量"。
+- **SKIP** 用于部署产物未入库的项（`beian-gongan.png`、`vendor/pdfjs/*`、两个 woff2 字体）。公开仓只保留引用契约，缺失记为 SKIP 并打印原因；**部署前自检要设 `EI_STRICT_ASSETS=1`**，把 SKIP 升级为 FAIL，防止带病上线。
+- **WARN** 用于趋势性债务：`server.mjs` 超过 900 行提醒线（当前 1108 行）会打印 WARN 但不阻断，超过 1200 行硬线则 FAIL。
+
+## 已知债务
+
+| 项 | 现状 | 影响 | 下一步 |
+| --- | --- | --- | --- |
+| `server.mjs` 组合根偏胖 | 1108 行（提醒线 900、硬线 1200） | 改动面集中，评审时难定位 | 按 `hostfacts` / `library` 的既有模式再拆 2–3 个模块 |
+| 配额端点退役 | `/api/dsh/codex-quota` 已删，`chat.js` 的 `quotaBits` 同步删除 | 无功能影响；桥错误分类仍由 `/api/dsh/status` 覆盖 | 已成历史，后续如需额度展示再按新接口重做 |
+| 前端脚本未做语法校验 | 30 个页面脚本 | 只能靠线上运行与门禁发现 | 逐个模块改成 ESM 后再接 `node --check` |
 
 ## 相关
 

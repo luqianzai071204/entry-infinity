@@ -13,14 +13,17 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const source = fs.readFileSync(path.join(root, 'public', 'chat.js'), 'utf8');
 
 let status = null;
-let quota = null;
 let sessionsCalls = 0;
 let hidden = false;
 const listeners = {};
 const timers = new Map();
 let nextTimer = 1;
+const classListStub = () => {
+  const set = new Set();
+  return { add: (c) => set.add(c), remove: (c) => set.delete(c), contains: (c) => set.has(c), toggle: (c, on) => { if (on === undefined) { set.has(c) ? set.delete(c) : set.add(c); } else if (on) set.add(c); else set.delete(c); }, get value() { return [...set].join(' '); } };
+};
 const nodes = {
-  dshCard: { innerHTML: '', insertAdjacentHTML() {} },
+  dshCard: { innerHTML: '', insertAdjacentHTML() {}, classList: classListStub() },
   chatSessions: { innerHTML: '' },
   chatMeta: { textContent: '' },
 };
@@ -42,7 +45,6 @@ const EI = {
   api(route) {
     if (route === '/api/dsh/sessions') { sessionsCalls += 1; return Promise.resolve({ ok: true, sessions: [] }); }
     if (route === '/api/dsh/status') return status instanceof Error ? Promise.reject(status) : Promise.resolve(status);
-    if (route === '/api/dsh/codex-quota') return quota instanceof Error ? Promise.reject(quota) : Promise.resolve(quota);
     return Promise.reject(new Error('unexpected route ' + route));
   },
 };
@@ -65,9 +67,17 @@ const apiError = (data) => Object.assign(new Error(data.error || 'failed'), { da
 const render = async () => { EI.pages.chat.mount(); await flush(); };
 const pending = () => [...timers.entries()];
 
+// Clearing the timer map alone leaves chat.js's own dshTimer set, so the next
+// case silently never re-schedules. Heal the card first, then drain: with a
+// healthy status every fired timer stops instead of re-arming.
+const settle = async () => {
+  status = { ok: true, serviceActive: true, checkedAt: '2026-01-01T00:00:05.000Z', bridge: { ok: true } };
+  for (let i = 0; i < 40 && pending().length; i += 1) { pending()[0][1].fn(); await flush(); }
+  assert.equal(pending().length, 0, 'settle must leave no pending retry');
+};
+
 // 1. Healthy: running, no polling scheduled.
 status = { ok: true, serviceActive: true, checkedAt: '2026-01-01T00:00:00.000Z', bridge: { ok: true } };
-quota = { ok: true, percent: 12 };
 await render();
 assert.match(nodes.dshCard.innerHTML, /运行中/);
 assert.equal(pending().length, 0, 'a healthy card must not poll');
@@ -97,7 +107,7 @@ assert.match(nodes.dshCard.innerHTML, /需要运维或管理员角色/);
 assert.equal(pending().length, 0, 'a permission error must not poll');
 
 // 5. Down for a while: 5s for the first minute, then 15s, never two timers.
-timers.clear();
+await settle();
 status = { ok: false, serviceActive: true, checkedAt: '2026-01-01T00:00:00.000Z', bridge: { ok: false, code: 'BRIDGE_DOWN', status: null } };
 await render();
 for (let attempt = 1; attempt <= 13; attempt += 1) {
@@ -108,17 +118,22 @@ for (let attempt = 1; attempt <= 13; attempt += 1) {
   await flush();
 }
 
-// 6. The quota error from the bridge reaches the card instead of being swallowed.
-timers.clear();
-status = { ok: true, serviceActive: true, checkedAt: '2026-01-01T00:00:00.000Z', bridge: { ok: true } };
-quota = apiError({ ok: false, code: 'BRIDGE_HTTP', error: 'DSH 服务暂时不可用，请稍后重试。' });
+// 6. A bridge 5xx is classified on the card instead of being swallowed.
+// （额度端点 2026-12-19 退役，这里改用同一套桥错误分类：BRIDGE_HTTP。）
+await settle();
+status = { ok: false, serviceActive: true, checkedAt: '2026-01-01T00:00:00.000Z', bridge: { ok: false, code: 'BRIDGE_HTTP', status: 502 } };
 await render();
-assert.match(nodes.dshCard.innerHTML, /DSH 服务暂时不可用/);
+assert.match(nodes.dshCard.innerHTML, /DSH 暂时返回错误/);
+assert.equal(pending().length, 1, 'a classified 5xx keeps polling until it heals');
+// 让它自己愈合一次，把 chat.js 里的 dshTimer 归零，后面的用例才能干净地重新排期。
+status = { ok: true, serviceActive: true, checkedAt: '2026-01-01T00:00:05.000Z', bridge: { ok: true } };
+pending()[0][1].fn();
+await flush();
+assert.equal(pending().length, 0, 'healing stops the poll');
 
 // 7. A plain network failure (fetch rejects without a payload) is transient.
-timers.clear();
+await settle();
 status = new TypeError('fetch failed');
-quota = new TypeError('fetch failed');
 await render();
 assert.match(nodes.dshCard.innerHTML, /网络异常，正在自动重试/);
 assert.equal(pending().length, 1, 'a network failure must schedule a retry');
@@ -129,7 +144,7 @@ assert.match(nodes.dshCard.innerHTML, /运行中/);
 assert.equal(pending().length, 0, 'recovery after a network failure must stop polling');
 
 // 8. Recovering from an outage reloads the session list (it froze with the card).
-timers.clear();
+await settle();
 status = { ok: false, serviceActive: true, checkedAt: '2026-01-01T00:00:00.000Z', bridge: { ok: false, code: 'BRIDGE_DOWN', status: null } };
 await render();
 const afterDown = sessionsCalls;
@@ -139,7 +154,7 @@ await flush();
 assert.equal(sessionsCalls, afterDown + 1, 'recovery must reload the session list');
 
 // 9. A hidden tab pauses polling; becoming visible probes again immediately.
-timers.clear();
+await settle();
 status = { ok: false, serviceActive: true, checkedAt: '2026-01-01T00:00:00.000Z', bridge: { ok: false, code: 'BRIDGE_DOWN', status: null } };
 await render();
 assert.equal(pending().length, 1);
@@ -155,12 +170,10 @@ await flush();
 assert.match(nodes.dshCard.innerHTML, /运行中/);
 assert.equal(pending().length, 0, 'visible recovery must stop polling');
 
-// 10. A raw upstream quota error is translated, never leaked verbatim.
-timers.clear();
-status = { ok: true, serviceActive: true, checkedAt: '2026-01-01T00:00:05.000Z', bridge: { ok: true } };
-quota = { ok: false, code: 'BRIDGE_HTTP', error: 'DSH 服务暂时不可用，请稍后重试。', upstreamStatus: 502, detail: 'cannot get property "credentials" without inject' };
+// 10. A bridge error never leaks the raw upstream message to the reader.
+await settle();
+status = { ok: false, serviceActive: true, checkedAt: '2026-01-01T00:00:05.000Z', bridge: { ok: false, code: 'BRIDGE_HTTP', status: 502, detail: 'cannot get property "credentials" without inject' } };
 await render();
-assert.match(nodes.dshCard.innerHTML, /配额暂不可读/);
 assert.doesNotMatch(nodes.dshCard.innerHTML, /credentials/);
 
 console.log('chat card UI tests passed');

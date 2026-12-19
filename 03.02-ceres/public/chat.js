@@ -38,26 +38,6 @@
     return { up: false, label: '状态未知', detail: '暂时无法确认 DSH 状态' };
   }
 
-  function quotaBits(data) {
-    var bits = [];
-    if (!data) return bits;
-    if (typeof data.percent === 'number') bits.push('已用 ' + Math.round(data.percent) + '%');
-    if (typeof data.used === 'number' && typeof data.limit === 'number') bits.push(data.used + ' / ' + data.limit);
-    if (typeof data.remaining === 'number') bits.push('剩余 ' + data.remaining);
-    if (!bits.length && data.ok === false) {
-      var detail = String(data.detail || '');
-      // The quota route can fail inside a DSH extension and answer with a raw
-      // Node message ("cannot get property \"credentials\" without inject").
-      // That is not actionable for a reader; say what it means instead.
-      if (data.code === 'BRIDGE_HTTP' && /credentials/.test(detail)) {
-        bits.push('配额暂不可读（DSH 扩展尚未就绪）');
-      } else {
-        bits.push(String(data.error || '额度不可读'));
-      }
-    }
-    return bits;
-  }
-
   function renderDsh() {
     var card = document.getElementById('dshCard');
     if (!card) return;

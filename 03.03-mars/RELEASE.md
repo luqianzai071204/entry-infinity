@@ -7,6 +7,23 @@
 - 本地调试侧载仍可用 debug 构建（`applicationIdSuffix = .debug`）；正式签名包挂到 Release `1.0.0`。
 - 发布标签（git ref）为 `v1.0.0`，Release 展示名与对外版本号为 `1.0.0`；下载地址 `releases/download/v1.0.0/entry-infinity-1.0.0.apk`。
 
+## 版本号分层对照（八层各管一件事，互不代表对方）
+
+仓里同时能看到多套数字，它们不属于同一个维度。读任何一个数字前先确认它在哪一层：
+
+| 层 | 取值 | 谁在用 | 变了意味着什么 |
+| --- | --- | --- | --- |
+| 对外 Release | `1.0.0`，tag `v1.0.0`，`versionCode 100001` | GitHub Release、README「发布」段 | 对外发版，包内容有实质变化 |
+| 内部迭代 | `0.1.0`–`4.5.3`，`versionCode 1`–`59` | `docs/` 里的历史实测记录 | 只在本机侧载验证，不随 Release 分发 |
+| Gradle | `8.11.1` | `gradle/wrapper/gradle-wrapper.properties` | 构建脚本能力变化，与 App 版本无关 |
+| 构建工具链 | SDK `35`、build-tools `35.0.0`、NDK `27.3.13750724`、CMake `3.22.1`、JDK `21` | `app/build.gradle.kts`、出包环境 | 只影响能否复现同一个 APK |
+| 端侧第三方 | `sherpa-onnx 2.0.4`（`libs/sherpa.aar`，42,076,452 B）、内嵌 `cpp/llama.cpp`（上游，未钉版本） | 朗读与端侧推理 | 升级会改包体与音色/模型行为 |
+| 测试机型系统 | Android 16（API 36）、HyperOS `OS3.0.308.0.WNACNXM`、ColorOS `V16.1.0`、WebView `156.0.8078.47` | `docs/TEST-RECORD*.md` | 只是被测环境，不是产品版本 |
+| 站点 release | `20261216-show1` 这类时间戳名 | 服务器 `/opt/web-entryinfinity/releases/` | 服务端部署批次，与 APK 版本无对应关系 |
+| 数据契约 | `backup-health/1`、`ops snapshot version: 1` 等 | `server/`、`04.02-pallas/` | 文件格式版本，改了就破坏兼容 |
+
+> 易混点：`1.0.0` 与 `4.5.3` 不是「新旧」关系，前者是对外发布基线、后者是内部迭代末位；APK 的 `versionCode 100001` 与站点 release 名之间没有任何换算规则，查部署批次请去 `04.02-pallas/deploy-history/`。
+
 ## 1.0.0 构建指纹（本次出包）
 
 - 包名：`xyz.entryinfinity.one`

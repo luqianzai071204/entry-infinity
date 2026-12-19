@@ -63,7 +63,7 @@ fs.writeFileSync(backupHealthFile, JSON.stringify({
   schema: 'backup-health/1',
   health: 'degraded',
   backup_set_id: '20261115T034500Z',
-  computed_at: '2026-11-15T19:00:00.000Z',
+  computed_at: new Date().toISOString(),
   reasons: ['source:offsite:stale'],
   sources: {
     library: { job_status: 'success', source_status: 'fresh', snapshot_at: '2026-11-15T03:45:00.000Z', last_success_at: '2026-11-15T03:45:00.000Z' },
@@ -73,11 +73,11 @@ fs.writeFileSync(backupHealthFile, JSON.stringify({
 }), { mode: 0o600 });
 // mode switches make the bridge misbehave the way the real one can:
 //   ok        healthy
-//   upstream  HTTP 502 with a DSH-internal error string (the real codex-quota bug)
+//   upstream  HTTP 502 with a DSH-internal error string (the real DSH-extension bug)
 //   unauth    HTTP 401 (token no longer paired)
 //   slow      accept the connection but never answer (listener present, not ready)
 let bridgeMode = 'ok';
-const bridgeHits = { status: 0, 'login-url': 0, 'codex-quota': 0 };
+const bridgeHits = { status: 0, 'login-url': 0 };
 const mockBridge = http.createServer((req, res) => {
   const pathname = new URL(req.url || '/', 'http://mock.local').pathname;
   const name = pathname.replace('/dsh-readonly-v4/', '');
@@ -102,11 +102,6 @@ const mockBridge = http.createServer((req, res) => {
   if (pathname === '/dsh-readonly-v4/login-url') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ url: `http://127.0.0.1:${bridgePort}/?token=test-launch` }));
-    return;
-  }
-  if (pathname === '/dsh-readonly-v4/codex-quota') {
-    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-    res.end(JSON.stringify({ ok: true, at: '2026-01-01T00:00:00.000Z', quota: { remaining: 42, resetsAt: '2026-01-02T00:00:00.000Z' } }));
     return;
   }
   res.writeHead(404, { 'Content-Type': 'application/json' });
@@ -398,14 +393,14 @@ try {
 
   // A 5xx from the bridge is upstream trouble: retry the page, but keep the
   // bridge's own explanation on the API response instead of discarding it.
+  // 额度端点（/api/dsh/codex-quota）已于 2026-12-19 随 feature 一起退役，
+  // 桥上游 5xx 的分类改由状态探测观察：必须仍判成 BRIDGE_HTTP 并把上游状态码带出来。
   bridgeMode = 'upstream';
-  const quotaUpstream = await fetch(`${base}/api/dsh/codex-quota`, { headers: authHeaders });
-  assert.equal(quotaUpstream.status, 503);
-  assert.equal(quotaUpstream.headers.get('retry-after'), '5');
-  const quotaUpstreamBody = await quotaUpstream.json();
-  assert.equal(quotaUpstreamBody.code, 'BRIDGE_HTTP');
-  assert.equal(quotaUpstreamBody.upstreamStatus, 502);
-  assert.match(quotaUpstreamBody.detail || '', /credentials/, 'the upstream reason must survive');
+  await new Promise((resolve) => setTimeout(resolve, 250)); // 让短探针缓存过期
+  const statusUpstream = await (await fetch(`${base}/api/dsh/status`, { headers: { Cookie: ownerLogin.cookie } })).json();
+  assert.equal(statusUpstream.ok, false);
+  assert.equal(statusUpstream.bridge.code, 'BRIDGE_HTTP');
+  assert.equal(statusUpstream.bridge.status, 502, 'the upstream status must not be swallowed');
   const launchUpstream = await fetch(`${base}/dsh`, { headers: { Cookie: ownerLogin.cookie }, redirect: 'manual' });
   assert.equal(launchUpstream.status, 503);
   const launchUpstreamBody = await launchUpstream.text();
@@ -416,19 +411,16 @@ try {
   // forever would never heal it, so the page must not auto-refresh.
   for (const key of Object.keys(bridgeHits)) bridgeHits[key] = 0;
   bridgeMode = 'unauth';
-  const quotaAuth = await fetch(`${base}/api/dsh/codex-quota`, { headers: authHeaders });
-  assert.equal(quotaAuth.status, 503);
-  assert.equal(quotaAuth.headers.get('retry-after'), null);
-  const quotaAuthBody = await quotaAuth.json();
-  assert.equal(quotaAuthBody.code, 'BRIDGE_AUTH');
-  assert.match(quotaAuthBody.error, /重新配对/);
+  await new Promise((resolve) => setTimeout(resolve, 250));
+  const statusAuth = await (await fetch(`${base}/api/dsh/status`, { headers: { Cookie: ownerLogin.cookie } })).json();
+  assert.equal(statusAuth.ok, false);
+  assert.equal(statusAuth.bridge.code, 'BRIDGE_AUTH');
   const launchAuth = await fetch(`${base}/dsh`, { headers: { Cookie: ownerLogin.cookie }, redirect: 'manual' });
   assert.equal(launchAuth.status, 503);
   const launchAuthBody = await launchAuth.text();
   assert.match(launchAuthBody, /DSH 只读凭据需要更新/);
   assert.doesNotMatch(launchAuthBody, /http-equiv="refresh"/, 'a rejected credential must not self-refresh');
   assert.equal(bridgeHits['login-url'], 1, 'a rejected credential must be tried exactly once');
-  assert.equal(bridgeHits['codex-quota'], 1, 'a rejected credential must be tried exactly once');
 
   // A listener that accepts connections but never answers is still "starting":
   // the probe must time out into BRIDGE_DOWN rather than hanging the request.
@@ -465,8 +457,8 @@ try {
   const logsUnauth = await fetch(`${base}/api/ops/logs`);
   assert.equal(logsUnauth.status, 401);
 
-  const unauthQuota = await fetch(`${base}/api/dsh/codex-quota`);
-  assert.equal(unauthQuota.status, 401);
+  const unauthStatus = await fetch(`${base}/api/dsh/status`);
+  assert.equal(unauthStatus.status, 401);
 
   for (const asset of ['app.js', 'ui.js', 'nav-model.js', 'overview.js', 'library.js', 'reader.js', 'chat.js', 'settings.js', 'app.css']) {
     assert.equal((await fetch(`${base}/${asset}`, { headers: authHeaders })).status, 200, asset + ' must be served');
@@ -479,11 +471,6 @@ try {
   assert.match(shell, /beian\.miit\.gov\.cn/);
   assert.match(shell, /id="page-overview"/);
 
-  const codexQuota = await fetch(`${base}/api/dsh/codex-quota`, { headers: authHeaders });
-  assert.equal(codexQuota.status, 200);
-  const quotaContract = await codexQuota.json();
-  assert.equal(quotaContract.ok, true);
-  assert.deepEqual(quotaContract.quota, { remaining: 42, resetsAt: '2026-01-02T00:00:00.000Z' });
 
   // A malformed DSH_URL must fail closed as a config error (502, no refresh),
   // not fall into the retryable "bridge down" page (BUG-1: used to loop).
@@ -545,6 +532,16 @@ try {
   const offsite = snapshot.backup.sources.find(item => item.key === 'offsite');
   assert.equal(offsite.job, 'success');
   assert.equal(offsite.status, 'stale', 'a successful job with a stale source must not read as fresh');
+
+  // 健康文档自身过期：聚合器停摆后不能继续展示绿色，26 小时线要降到 stale。
+  const aged = JSON.parse(fs.readFileSync(backupHealthFile, 'utf8'));
+  aged.computed_at = new Date(Date.now() - 48 * 3600 * 1000).toISOString();
+  fs.writeFileSync(backupHealthFile, JSON.stringify(aged), { mode: 0o600 });
+  const agedOverview = await (await fetch(`${base}/api/overview`, { headers: authHeaders })).json();
+  assert.equal(agedOverview.backup.health, 'stale', 'an aged health document must not read as healthy');
+  assert.equal(agedOverview.backup.healthRaw, 'degraded', 'the raw document value stays visible');
+  assert.match(agedOverview.backup.reasons[0] || '', /^snapshot:\d+h-old$/, 'an aged document must explain itself');
+  fs.writeFileSync(backupHealthFile, JSON.stringify({ ...aged, computed_at: new Date().toISOString() }), { mode: 0o600 });
 
   const unauthCommand = await fetch(`${base}/api/ops/command`, {
     method: 'POST',

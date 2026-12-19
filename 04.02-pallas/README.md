@@ -98,7 +98,7 @@ sudo python3 /var/backups/dsh-recovery/20261025-operations/rollback.py
 | 文件 | 内容 |
 | --- | --- |
 | `tools/prepublish-check.sh` | **发布门禁**：A 凭据文件名 / B 密钥内容 / C 内网地址与个人路径 / D 体积上限 / E 运行态与临时文件 / F 模块六段结构 |
-| `deploy-history.md` / `deploy-archives.md` | 部署流水与归档包清单 |
+| `deploy-history/state.json` / `deploy-archives.md` | 部署流水（当前版、上一版与历史动作）与归档包清单 |
 | `apps-verification.json` / `document-verification.json` / `mail-verification.json` / `verification.json` | 各面验证记录 |
 | `services.json` | 部署侧服务台账（端口/单元/健康判据） |
 | `node-red-README.md` / `mail-README.md` / `files-and-documents-README.md` | 三个子系统的说明 |
