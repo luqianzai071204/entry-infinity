@@ -102,7 +102,7 @@ sudo python3 /var/backups/dsh-recovery/20261025-operations/rollback.py
 | `tools/smoke-all.sh` | **全仓语法冒烟**：`node --check` / `bash -n` / `py_compile` 逐文件过一遍（`03.01-titan` 为上游原件，跳过） |
 | `deploy-history/state.json` / `deploy-archives.md` | 部署流水（当前版、上一版与历史动作）与归档包清单 |
 | `apps-verification.json` / `document-verification.json` / `mail-verification.json` / `verification.json` | 各面验证记录 |
-| `services.json` | 部署侧服务台账（端口/单元/健康判据） |
+| `services.json` | 部署侧服务台账（端口/单元/健康判据）——**只登记站点面 8 项**；云端另有 44 个 timer（含系统自带）与 `mihomo`、`gall` 等运维面单元不入册，实时数以 `systemctl list-units` 为准 |
 | `node-red-README.md` / `mail-README.md` / `files-and-documents-README.md` | 三个子系统的说明 |
 
 体量：19 个文件 / 约 106K（含 `tools/` 三个脚本、`handoff/` 五份交接）。
