@@ -117,6 +117,46 @@ def systemctl_unit(name):
     return last
 
 
+
+def net_block():
+    """代理可用性 / 订阅更新结果 / 失败的用户单元。
+
+    代理要真发一次请求：内核活着但节点全挂时 is-active 依然是 active，
+    2026-12-19 的教训就是"看着在跑"和"真能出网"是两件事。
+    """
+    out = {'proxy': None, 'proxy_s': 0.0, 'sub': None, 'sub_detail': None, 'failed_units': []}
+    t0 = time.time()
+    try:
+        r = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}',
+                            '-x', 'http://127.0.0.1:7890', '-m', '4',
+                            'http://www.gstatic.com/generate_204'],
+                           capture_output=True, text=True, timeout=8)
+        out['proxy'] = r.stdout.strip() in ('200', '204')
+        out['proxy_s'] = round(time.time() - t0, 1)
+    except Exception:
+        out['proxy'] = False
+    try:
+        r = subprocess.run(['systemctl', '--user', 'show', 'ei-sub',
+                            '-p', 'Result', '-p', 'ExecMainStatus'],
+                           capture_output=True, text=True, timeout=5)
+        d = dict(l.split('=', 1) for l in r.stdout.strip().splitlines() if '=' in l)
+        if d.get('Result') == 'success':
+            out['sub'] = 'ok'
+        elif d.get('Result'):
+            out['sub'] = 'failed'
+            out['sub_detail'] = 'Result=%s exit=%s' % (d.get('Result'), d.get('ExecMainStatus'))
+    except Exception:
+        pass
+    try:
+        r = subprocess.run(['systemctl', '--user', 'list-units', '--state=failed',
+                            '--no-legend', '--plain'],
+                           capture_output=True, text=True, timeout=5)
+        out['failed_units'] = [l.split()[0] for l in r.stdout.splitlines() if l.strip()]
+    except Exception:
+        pass
+    return out
+
+
 def doctor(full):
     root = str(LIB)
     if os.path.isdir(root):
@@ -179,7 +219,31 @@ def doctor(full):
 
     owner_probe()
 
-    add('OK', '本地摘要模型未启动（POSIX 按需，走标题+首段兜底）')
+    add('OK', '本地摘要模型已归档（~/cold-archive/20261219-summary-models），摘要走云端/兜底')
+
+    # 网络侧：代理与订阅。2026-12-19 发现 ei-sub 从 04:16 起连续失败（机场订阅域名挂了），
+    # 心跳却一直报"干净"——外网抓取悄悄退化成直连，没人知道。这里补上。
+    net = net_block()
+    if net['proxy'] is True:
+        add('OK', '本机代理 7890 通（%.1fs，节点组自动测速在跑）' % net['proxy_s'])
+    elif net['proxy'] is False:
+        add('WARN', '本机代理 7890 不通，外网抓取会退化成直连：systemctl --user restart mihomo')
+    if net['sub'] == 'failed':
+        add('WARN', '订阅自动更新上次失败（%s）：机场域名可能失效，查 journalctl --user -u ei-sub'
+            % (net['sub_detail'] or 'ei-sub'))
+    elif net['sub'] == 'ok':
+        add('OK', '订阅自动更新上次成功')
+    if net['failed_units']:
+        add('WARN', '失败的用户单元 %d 个：%s'
+            % (len(net['failed_units']), '、'.join(net['failed_units'][:4])))
+
+    # 冷归档在备份盘上：盘没挂载时 ~/cold-archive 软链会断，模型恢复/长期归档都指着它
+    ca = os.path.expanduser('~/cold-archive/20261219-summary-models')
+    if os.path.exists(ca):
+        real = os.path.realpath(ca)
+        add('OK', '冷归档可达（%s）' % ('备份盘' if real.startswith('/media/') else '本机'))
+    else:
+        add('WARN', '冷归档不可达：~/cold-archive/20261219-summary-models（备份盘 /media/lu/EI-BACKUP 没挂？）')
 
     du = shutil.disk_usage('/')
     pct = du.used / du.total * 100
@@ -342,7 +406,8 @@ def git_block(root):
     out = {}
     repos = (('sys', SYS), ('library', root),
              ('output', os.path.join(root, '30_OUTPUT')),
-             ('frozen', '@HOME@/projects/entry-infinity'))
+             ('frozen', os.path.join(os.path.expanduser('~'),
+                                     'projects', 'entry-infinity')))
     for name, path in repos:
         if not os.path.isdir(os.path.join(path, '.git')):
             out[name] = {'git': False, 'dirty': 0}

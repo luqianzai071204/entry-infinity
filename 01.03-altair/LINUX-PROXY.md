@@ -57,3 +57,58 @@ curl -s 127.0.0.1:9090/proxies/稳 | jq -r .now       # 当前实际出口
 journalctl --user -u ei-sub -n 30 --no-pager         # 每次尝试的状态码
 tail -3 ~/network-router/state/history.jsonl         # 真正应用过的订阅指纹
 ```
+
+## 节点"半死"：能测速通、真请求全 000（2026-12-19 晚）
+
+现象：`mihomo` 是 `active`，组里节点的 `history` 显示 `delay: 108`（测速通过），
+但 `curl -x 127.0.0.1:7890 https://github.com` 一律 `000`。原因是**测速探针本身不可信**：
+
+- 组测速用的是 `http://www.gstatic.com/generate_204`（明文 HTTP）。mihomo 自己在日志里就警告：
+  "It is recommended to use HTTPS for provider.health-check.url and group.url … 部分机场会劫持
+  测速地址、且不兼容重复 HEAD 请求，用 HTTP 会得到假阴性/假阳性"。
+- 于是「HTTP 探针通、HTTPS 实连不通」的节点会被 url-test 一直留在出口位置，fallback 也不会换，
+  因为它们的判据都是那个失真的 HTTP 探针。
+
+已改（`~/mihomo/override.yaml`，`proxy-groups` 段 3 处）：
+
+```yaml
+url: 'https://www.gstatic.com/generate_204'   # 原为 http://
+interval: 120                                  # 原为 300
+```
+
+实测：重启后第 1 次 `gstatic=502 / github=000`（内核刚起、组还在探测），第 2、3 次稳定 `204 / 200`。
+把间隔从 300 秒压到 120 秒，是为了让「节点在两次探测之间死掉」的窗口不超过 2 分钟。
+
+## 兜底链（四道，缺一层就会"看起来没事"）
+
+| 层 | 机制 | 触发条件 | 记录位置 |
+|---|---|---|---|
+| 组内 | `自动选择`=url-test / `稳`=fallback | 探针失败 | `curl -s 127.0.0.1:9090/proxies/稳` |
+| 守护 | `ops/ei-link-guard.sh` → `restart-mihomo` | `7890` 实发请求非 200/204 | `ops/link-guard.log` 的 `proxy=` 字段 |
+| 订阅 | `ei-sub.timer` 04:12 主跑 + 04:52 重试 | 同日第二次机会 | `journalctl --user -u ei-sub` |
+| 通知 | 心跳 `net_block()` + `ei-alert` | 代理实测/订阅退出码/失败单元 | `service/state/status.json` |
+
+要点：
+
+- **`link-guard` 也会管代理了**：以前它只看 tunnel / dsh / pdlm / 公网入口；节点半死时这些可能
+  全绿（尤其公网入口走 ECS）。现在先实测一次 `7890`，不通就 `systemctl --user restart mihomo`，
+  并且这条优先级排在其它动作之前——代理断了，其它告警多半是它的下游症状。共享 600 秒冷却，
+  不会和 tunnel 重启抢。
+- **订阅定时器有了同夜第二次机会**：机场域名会轮换、TLS 会随机被断，04:12 失败一次就要等一整天，
+  代价太大。现在 `OnCalendar` 两条（04:12、04:52），`RandomizedDelaySec` 从 20 分钟收到 6 分钟，
+  避免重试被抖到五点半以后。
+- **`getSubscribe` 不再一次定生死**：原来每个通道只试一次，实测同一域名下「登录刚成功、
+  getSubscribe 直连一次 `TimeoutError`、代理一次 `RemoteDisconnected`」就退出码 4。
+  现在 3 轮 × (代理, 直连)、每轮间隔 2 秒、每次记录异常名；多轮仍失败则退化为**沿用上次订阅地址**
+  （token 很少变），把"面板接口抖动"和"真挂"分开。
+- **心跳检查冷归档是否可达**：`~/cold-archive/20261219-summary-models` 指向备份盘，盘没挂载时软链会断。
+
+## 一次完整实测（可复现）
+
+```sh
+~/.local/bin/ei-sub update
+# 活面板: dgavac.462345.xyz → 登录成功 → 订阅地址 …/sub?token=…
+# 第1次 代理/curl -> 200 40.2 KB → 86 个节点
+# 订阅内容与上次一致（0bbb08f2449c…），跳过应用
+echo $?          # 0
+```
