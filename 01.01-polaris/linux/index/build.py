@@ -83,10 +83,16 @@ def ensure_server():
             # 一条 45 字摘要要跑几分钟。默认不启用，宁可写兜底文本；确实要跑
             # 模型摘要时显式 EI_SUMMARY_SERVER=1（或换到有显卡的机器上跑）。
             raise RuntimeError('POSIX 默认不启用本地摘要模型（太慢）；如要强行启用设 EI_SUMMARY_SERVER=1')
-        srv = os.environ.get('EI_LLAMA_SERVER', '@HOME@/ei-eval/bin/llama-b13407/llama-server')
-        mdl = os.environ.get('EI_SUMMARY_MODEL', '@HOME@/cygnus-models/qwen3-1.7b-q4_k_m.gguf')
+        # 2026-12-19：本机 gguf 与 llama.cpp 二进制已整体归档到
+        #   ~/cold-archive/20261219-summary-models/（1.7B 实测 0.25 token/s，留着只占盘）。
+        # 要恢复本地摘要：把 models/bin 解归档回来，并显式给这两个环境变量。
+        srv = os.environ.get('EI_LLAMA_SERVER', '')
+        mdl = os.environ.get('EI_SUMMARY_MODEL', '')
+        if not (srv and mdl):
+            raise RuntimeError('本地摘要模型已归档到 ~/cold-archive/20261219-summary-models/；'
+                               '要启用需设 EI_LLAMA_SERVER 与 EI_SUMMARY_MODEL 指回归档后的实体')
         if not (os.path.exists(srv) and os.path.exists(mdl)):
-            raise RuntimeError('POSIX 摘要缺二进制或模型：设 EI_LLAMA_SERVER / EI_SUMMARY_MODEL')
+            raise RuntimeError('EI_LLAMA_SERVER / EI_SUMMARY_MODEL 指向的实体不存在')
         print('启动摘要 %s …' % os.path.basename(mdl))
         _PROC = subprocess.Popen([srv, '-m', mdl, '--host', '127.0.0.1', '--port', str(PORT),
                                   '-c', '4096', '-t', '4'],
