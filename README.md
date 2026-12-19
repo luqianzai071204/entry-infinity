@@ -1,6 +1,6 @@
 # Entry Infinity
 
-> **系统总代号：Cygnus（天鹅座）**　｜　分类体系见 [`10-architecture/CLASSIFICATION.md`](10-architecture/CLASSIFICATION.md)（v2.0，2026-12-16 定稿）。
+> **系统总代号：Cygnus（天鹅座）**　｜　分类体系见 [`04.01-vesta/CLASSIFICATION.md`](04.01-vesta/CLASSIFICATION.md)（v2.0，2026-12-16 定稿）。
 > 读法：**数字管排架，天体名管称呼。** 写法 `分类号 · 天体名 · 类目`，例如 `01.01 · Polaris 北极星 · 底座`。
 > 标识符只用拉丁字母 / 数字 / 连字符；阶段（alpha / beta / gamma / omega）只记台账，不进标识。
 
@@ -20,7 +20,7 @@
 | `02.01` | `02.01-jupiter/` | Jupiter 木星 | Chat 服务端 v2/v3 源码、探针/运维脚本与部署件；旧分叉归档 |
 | `02.02` | `02.02-mercury/` | Mercury 水星 | EI Chat 服务端与 CLI 桥接 |
 | `02.03` | `02.03-saturn/` | Saturn 土星 | Agent 准入门控网关服务 |
-| `03.01` | `03.01-titan/` | Titan 土卫六 | React/TS 前端工程源码与构建配置 |
+| `03.01` | `03.01-titan/` | Titan 土卫六 | 上游 `deepseek-ai/chat-demo` 前端原件（React/TS + rspack），**非本项目原创**，见 `THIRD-PARTY.md` |
 | `03.02` | `03.02-ceres/` | Ceres 谷神星 | 原生 Web 服务端与静态前端、站点主题与历史 staging 草稿归档 |
 | `03.03` | `03.03-mars/` | Mars 火星 | Android 端客户端源码（Kotlin + NDK），WebView 外壳与端侧检索/朗读 |
 | `03.04` | `03.04-enceladus/` | Enceladus 土卫二 | 站点主题配色与排版样式 |
@@ -34,7 +34,7 @@
 
 - 首个公开研究发布版：对外版本号 `1.0.0`，git 标签 `v1.0.0`。
 - Android 签名包 `entry-infinity-1.0.0.apk` 挂在 Release `v1.0.0`；包名 `xyz.entryinfinity.one`，versionCode `100001` / versionName `1.0.0`，支持 `arm64-v8a`、`x86_64`。
-- 包名、大小、SHA-256 与证书指纹见 `04-android-app/RELEASE.md`；公开下载无需登录。
+- 包名、大小、SHA-256 与证书指纹见 [`03.03-mars/RELEASE.md`](03.03-mars/RELEASE.md)；公开下载无需登录。
 - 仓内源码不直接复现正式签名包（缺 keystore / 口令 / 预编译依赖）；密钥材料、运行态数据与模型不入库。
 
 ## 本地开发
@@ -48,6 +48,12 @@
 - `pre-push` 钩子调用 `04.02-pallas/tools/prepublish-check.sh`，六段判据：凭据文件名、密钥内容、内网地址与个人路径、体积、运行态与垃圾文件、模块 README 结构。
 - 钩子路径需在新克隆时重设：`git config --local core.hooksPath .githooks`。
 - 退出码非 0 即阻断；`EI_GATE_STRICT=1` 可把 README 结构提醒升为阻断。
+
+## 许可与原创性
+
+- 本项目自有部分：MIT，见 [`LICENSE`](LICENSE)。
+- `03.01-titan/` 为上游 `deepseek-ai/chat-demo` 原样收录（MIT，DeepSeek 版权所有），**非本项目原创**，其内 `LICENSE` 优先；第三方清单与运行期依赖见 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
+- 除 `03.01-titan/` 外，其余模块为本项目自研代码；`02.01-jupiter/` 为已退役工程（P4），保留作研究档案。
 
 ## 说明
 
