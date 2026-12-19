@@ -391,6 +391,12 @@ try {
   assert.equal(statusHead.status, 200);
   assert.equal((await statusHead.arrayBuffer()).byteLength, 0, 'HEAD must not carry a body');
 
+  // 退役端点不得复活：/api/dsh/codex-quota 已于 2026-12-19 移除，
+  // 额度展示改为不做（见 README「已知债务」）。这条断言防的是"默默加回来"。
+  const retired = await fetch(`${base}/api/dsh/codex-quota`, { headers: { Cookie: ownerLogin.cookie } });
+  assert.equal(retired.status, 404, 'retired quota endpoint must stay 404');
+  assert.equal((await retired.json()).ok, false, 'retired endpoint must answer with the API 404 shape');
+
   // A 5xx from the bridge is upstream trouble: retry the page, but keep the
   // bridge's own explanation on the API response instead of discarding it.
   // 额度端点（/api/dsh/codex-quota）已于 2026-12-19 随 feature 一起退役，

@@ -2,7 +2,7 @@
 
 > **（历史文档）** 本文写于 2026-12-16 早，文中 `12-clio` / `clio` 已被统一为 `05.02-klio` / `klio`，`as`/`AssetSystem` 统一为 `polaris`。原文不追改，仅作过程留痕。
 
-> **开窗第一句**：读 `${HOME}/projects/entry-infinity/04.02-pallas/handoff/W1-目录改名.md`，从「任务」一节开始执行。这是独占任务，先抢 `handoff/.LOCK` 锁；抢不到就停手汇报。
+> **开窗第一句**：读 `${HOME}/projects/entry-infinity/04.02-pallas/handoff/W1-dir-rename.md`，从「任务」一节开始执行。这是独占任务，先抢 `handoff/.LOCK` 锁；抢不到就停手汇报。
 
 ## 任务
 

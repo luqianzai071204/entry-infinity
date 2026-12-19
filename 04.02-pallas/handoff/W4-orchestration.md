@@ -1,6 +1,6 @@
 # W4 · 多 AI 并发编排：编排层跑在笔电上
 
-> **开窗第一句**：读 `${HOME}/projects/entry-infinity/04.02-pallas/handoff/W4-AI编排选型.md`。先别装东西，看「结论」和「试点」两节。
+> **开窗第一句**：读 `${HOME}/projects/entry-infinity/04.02-pallas/handoff/W4-orchestration.md`。先别装东西，看「结论」和「试点」两节。
 
 ## 更正（2026-12-16 修订）
 

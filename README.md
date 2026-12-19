@@ -16,7 +16,7 @@
 
 > 分类体系见 [`04.01-vesta/CLASSIFICATION.md`](04.01-vesta/CLASSIFICATION.md)（v2.0，2026-12-16 定稿）。读法：**数字管排架，天体名管称呼**，写作 `分类号 · 天体名 · 类目`，例如 `01.01 · Polaris 北极星 · 底座`。标识符只用拉丁字母 / 数字 / 连字符；阶段（alpha / beta / gamma / omega）只记台账，不进标识。
 
-> 运行态数据、凭据、模型与构建产物不入库（见 `.gitignore`）；10 个中文文件名按既有口径保留、不改名，对照见 [`FILENAMES.md`](FILENAMES.md)。
+> 运行态数据、凭据、模型与构建产物不入库（见 `.gitignore`）；文件名统一为可打印 ASCII，原 10 个中文名的旧→新对照见 [`FILENAMES.md`](FILENAMES.md)。
 
 ## 目录结构
 
@@ -55,7 +55,7 @@
 
 ## 入库门禁
 
-- `pre-push` 钩子调用 `04.02-pallas/tools/prepublish-check.sh`，六段判据：凭据文件名、密钥内容、内网地址与个人路径、体积、运行态与垃圾文件、模块 README 结构。
+- `pre-push` 钩子调用 `04.02-pallas/tools/prepublish-check.sh`，七段判据：凭据文件名、密钥内容、内网地址与个人路径、体积、运行态与垃圾文件、模块 README 结构、文件名只用可打印 ASCII。
 - 钩子路径需在新克隆时重设：`git config --local core.hooksPath .githooks`。
 - 退出码非 0 即阻断；`EI_GATE_STRICT=1` 可把 README 结构提醒升为阻断。
 - 体积分三档：单文件 5MB / 单个模块目录 3MB / 全仓 50MB。

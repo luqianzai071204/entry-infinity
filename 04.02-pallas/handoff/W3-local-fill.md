@@ -1,6 +1,6 @@
 # W3 · 本机补齐（等 tailscale 通了再做）
 
-> **开窗第一句**：读 `${HOME}/projects/entry-infinity/04.02-pallas/handoff/W3-本机补齐.md`。本任务**全都要 sudo**，当前 agent 会话执行不了（`NoNewPrivileges` 阻断 `sudo -n`），等本人从 tailscale 接入后逐条执行。
+> **开窗第一句**：读 `${HOME}/projects/entry-infinity/04.02-pallas/handoff/W3-local-fill.md`。本任务**全都要 sudo**，当前 agent 会话执行不了（`NoNewPrivileges` 阻断 `sudo -n`），等本人从 tailscale 接入后逐条执行。
 
 ## 为什么压着
 

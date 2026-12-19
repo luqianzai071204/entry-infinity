@@ -1,6 +1,6 @@
 # W2 · 云端流量可观测（可与 W1 并行）
 
-> **开窗第一句**：读 `${HOME}/projects/entry-infinity/04.02-pallas/handoff/W2-云端流量可观测.md`，按「任务」执行。目标是阿里云 `${EI_CLOUD_HOST}`，本机 `~/.ssh/id_ed25519` 可 root 直连，不需要密码。
+> **开窗第一句**：读 `${HOME}/projects/entry-infinity/04.02-pallas/handoff/W2-cloud-traffic.md`，按「任务」执行。目标是阿里云 `${EI_CLOUD_HOST}`，本机 `~/.ssh/id_ed25519` 可 root 直连，不需要密码。
 
 ## 任务
 

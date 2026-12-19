@@ -97,7 +97,7 @@ sudo python3 /var/backups/dsh-recovery/20261025-operations/rollback.py
 
 | 文件 | 内容 |
 | --- | --- |
-| `tools/prepublish-check.sh` | **发布门禁**：A 凭据文件名 / B 密钥内容 / C 内网地址与个人路径 / D 体积上限（单文件 5MB / 单模块 3MB / 全仓 50MB）/ E 运行态与临时文件 / F 模块六段结构 |
+| `tools/prepublish-check.sh` | **发布门禁**：A 凭据文件名 / B 密钥内容 / C 内网地址与个人路径 / D 体积上限（单文件 5MB / 单模块 3MB / 全仓 50MB）/ E 运行态与临时文件 / F 模块六段结构 / G 文件名只用可打印 ASCII |
 | `tools/path-audit.sh` | **路径引用审计**：把全部 Markdown 反引号里的路径分七类（仓内 / 服务器 / 本机 / HTTP 路由 / 占位 / 目录前缀 / 未知），未知项才可能是笔误 |
 | `tools/smoke-all.sh` | **全仓语法冒烟**：`node --check` / `bash -n` / `py_compile` 逐文件过一遍（`03.01-titan` 为上游原件，跳过） |
 | `deploy-history/state.json` / `deploy-archives.md` | 部署流水（当前版、上一版与历史动作）与归档包清单 |
@@ -116,7 +116,11 @@ bash 04.02-pallas/tools/path-audit.sh                    # 路径审计；加 --
 bash 04.02-pallas/tools/smoke-all.sh                     # 全仓冒烟，末行给出三类计数与失败数
 ```
 
-当前基线（2026-12-19 实测）：门禁 `提醒 0 项`；路径审计 `仓内 44 / 服务器 23 / 本机 39 / 接口 34 / 占位 31 / 前缀 85 / 未知 21`；冒烟 `JS 80 / Shell 81 / Python 85，失败 0`。未知项不是笔误——都是服务器运行期资产（`/ei-*.css`、`sherpa.aar`、`cpp/llama.cpp`）与本仓不入库的二进制。
+当前基线（2026-12-19 实测）：门禁 `提醒 0 项`；路径审计 `仓内 66 / 服务器 30 / 本机 63 / 接口 34 / 占位 34 / 前缀 98 / 未知 45`；冒烟 `JS 80 / Shell 83 / Python 85，失败 0`。
+
+未知项不是笔误——绝大多数是服务器运行期资产（`/ei-*.css`、`sherpa.aar`、`cpp/llama.cpp`）与本仓不入库的二进制；另有一批是 `app/.../Xxx.kt` 这种缩写路径和交接书里指向**别的仓**的路径（`02-polaris/docs/STATUS.md`、`00_ATLAS/gate/changes.jsonl`）。
+
+> 口径修正：改名之前这份审计报的是「仓内 44 / 未知 21」，比现在少。原因是旧脚本用 `git ls-files` 直接喂 `xargs grep`，而 10 个中文文件名默认被转成八进制转义，`grep` 打不开这些路径又静默失败——**那 10 篇文档当时根本没被扫到**。现在 `git -c core.quotepath=false ls-files -z | xargs -0` 才扫全，所以数字变大是补上了漏项，不是新增问题。
 
 已挂 `.githooks/pre-push`（`git config --local core.hooksPath .githooks`），`git push` 自动跑，不通过直接拦下。
 

@@ -14,6 +14,8 @@ repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "不在 git 仓
 cd "$repo_root" || exit 1
 STRICT=${EI_GATE_STRICT:-0}
 
+shopt -s globasciiranges 2>/dev/null || true
+
 if [ -t 1 ]; then R=$'\033[31m'; Y=$'\033[33m'; G=$'\033[32m'; N=$'\033[0m'; else R=; Y=; G=; N=; fi
 block=0
 warn=0
@@ -102,6 +104,16 @@ for dir in */; do
   [ -n "$missing" ] && { printf '  %s%s → 缺:%s%s\n' "$Y" "${dir%/}" "$missing" "$N"; f6=$((f6+1)); }
 done
 [ "$f6" -eq 0 ] && echo "  通过" || { if [ "$STRICT" = "1" ]; then block=$((block+f6)); else warn=$((warn+f6)); fi; }
+
+# ---------- G 文件名只用 ASCII ----------
+sec "G 文件名只用可打印 ASCII（禁中文、全角、空格）"
+g=0
+for f in "${files[@]}"; do
+  case "$f" in
+    *[!\ -~]*|*" "*) hit "$f"; g=$((g+1));;
+  esac
+done
+[ "$g" -eq 0 ] && echo "  通过" || block=$((block+g))
 
 # ---------- 结论 ----------
 echo

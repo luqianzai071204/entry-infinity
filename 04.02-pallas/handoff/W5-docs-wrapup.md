@@ -1,6 +1,6 @@
 # W5 · 文档与仓库收尾（必须在 W1 之后）
 
-> **开窗第一句**：读 `${HOME}/projects/entry-infinity/04.02-pallas/handoff/W5-文档与仓库收尾.md`。前提：W1 已完成并在 `STATUS.md` 里记过。若 W1 未完成，只做第 1、2 条，其余等。
+> **开窗第一句**：读 `${HOME}/projects/entry-infinity/04.02-pallas/handoff/W5-docs-wrapup.md`。前提：W1 已完成并在 `STATUS.md` 里记过。若 W1 未完成，只做第 1、2 条，其余等。
 
 ## 五件事，按这个顺序
 

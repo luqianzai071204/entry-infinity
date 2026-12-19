@@ -27,7 +27,7 @@ LIST_UNKNOWN=0
 
 FILES=$(mktemp); UNKNOWN_FILE=$(mktemp); REFS=$(mktemp)
 trap 'rm -f "$FILES" "$UNKNOWN_FILE" "$REFS"' EXIT
-git ls-files > "$FILES"
+git -c core.quotepath=false ls-files > "$FILES"  # 关掉八进制转义，否则中文名文件会被 grep 静默漏掉
 
 declare -A COUNTS=([仓内]=0 [机器]=0 [本机]=0 [接口]=0 [占位]=0 [其它]=0 [未知]=0)
 
@@ -38,7 +38,7 @@ in_repo() { # 仓根或任一模块下存在同名路径即算仓内
   grep -qE "(^|/)$ref/?$" "$FILES"
 }
 
-git ls-files '*.md' | xargs -r grep -ohE '`[^`]*/[^`]*`' 2>/dev/null \
+git -c core.quotepath=false ls-files -z '*.md' | xargs -0 -r grep -ohE '`[^`]*/[^`]*`' 2>/dev/null \
   | sed 's/^`//; s/`$//' | sort -u > "$REFS"
 
 while IFS= read -r ref; do

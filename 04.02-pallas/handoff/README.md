@@ -12,11 +12,11 @@
 
 | 窗口 | 任务书 | 能否并行 | 谁来执行 | 预计 |
 |---|---|---|---|---|
-| W1 | `W1-目录改名.md` | **独占，不许并行** | 任意窗口，但必须整段跑完 | 60–90 分钟 |
-| W2 | `W2-云端流量可观测.md` | 可与 W1 并行（改的是云端，不碰本机文件） | 任意窗口，需云端 root | 40 分钟 |
-| W3 | `W3-本机补齐.md` | 等 tailscale 通再做 | 需本机 sudo | 20 分钟 |
-| W4 | `W4-AI编排选型.md` | 完全独立，纯调研 | 任意窗口 | 30 分钟 |
-| W5 | `W5-文档与仓库收尾.md` | **必须在 W1 之后** | 任意窗口 | 30 分钟 |
+| W1 | `W1-dir-rename.md` | **独占，不许并行** | 任意窗口，但必须整段跑完 | 60–90 分钟 |
+| W2 | `W2-cloud-traffic.md` | 可与 W1 并行（改的是云端，不碰本机文件） | 任意窗口，需云端 root | 40 分钟 |
+| W3 | `W3-local-fill.md` | 等 tailscale 通再做 | 需本机 sudo | 20 分钟 |
+| W4 | `W4-orchestration.md` | 完全独立，纯调研 | 任意窗口 | 30 分钟 |
+| W5 | `W5-docs-wrapup.md` | **必须在 W1 之后** | 任意窗口 | 30 分钟 |
 
 依赖只有两条，别搞复杂：
 
@@ -80,4 +80,4 @@ git -c user.name=lu -c user.email=luqianzai071204@users.noreply.github.com commi
 - 云端 `${EI_CLOUD_HOST}`，本机 `~/.ssh/id_ed25519` 可 root 直连（`ssh -o BatchMode=yes root@${EI_CLOUD_HOST}` 通）。
 - 分类规范权威文件：`04.01-vesta/CLASSIFICATION.md`（v2.0）。**改号、改名一律以它为准**，不要另立说法。
 - 20 个用户 timer 目前全 success；系统级失败单元 0；用户级唯一失败是 `snap.firmware-updater.firmware-notifier.service`（W3 处理）。
-- **两台机器分工**：笔电（ASUS TUF F15，i7-11800H 8C/16T / 23.7G / Win11，已装 codex、opencode、qwen）负责编排、编码、文档；`lu-All-Series`（8G/4C4T）只承载运行态与被操作；云端只被 SSH 操作。**编排不要跑在服务器上**，详见 `W4-AI编排选型.md`。
+- **两台机器分工**：笔电（ASUS TUF F15，i7-11800H 8C/16T / 23.7G / Win11，已装 codex、opencode、qwen）负责编排、编码、文档；`lu-All-Series`（8G/4C4T）只承载运行态与被操作；云端只被 SSH 操作。**编排不要跑在服务器上**，详见 `W4-orchestration.md`。

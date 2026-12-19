@@ -1,31 +1,34 @@
-# 中文文件名对照表
+# 文件名旧→新对照（已统一为 ASCII）
 
-仓里有 **10 个**中文文件名。它们是历史产物，**不改名**（改名会让本地 `05.01-canopus` 的软链、`ei-arch` 的解析结果与历史提交里的链接同时错位），但对外引用时容易踩编码坑，这里给一份对照与绕法。
+2026-12-19：仓里原有的 **10 个中文文件名已全部改成 ASCII**，引用同步改完，历史按原样保留（不 force push）。现全仓 `git ls-files` 的非 ASCII 文件名为 **0**。
 
 ## 对照
 
-| 路径 | 建议的 ASCII 写法（仅用于 URL / 脚本引用，不改文件） | 内容 |
+| 旧名 | 新名 | 内容 |
 | --- | --- | --- |
-| `03.03-mars/docs/2026-12-11-OCR-TTS选型实测.md` | `2026-12-11-ocr-tts.md` | 端侧 OCR 与朗读引擎选型实测 |
-| `03.03-mars/docs/2026-12-11-q3收尾与断网清单.md` | `2026-12-11-q3-offline-checklist.md` | Q3 收尾与断网可用性清单 |
-| `03.03-mars/docs/2026-12-11-三语朗读落地.md` | `2026-12-11-tts-3lang.md` | 三语朗读落地记录 |
-| `03.03-mars/docs/2026-12-11-朗读接入与OCR同批对比.md` | `2026-12-11-tts-ocr-compare.md` | 朗读接入与 OCR 同批对比 |
-| `04.01-vesta/门禁与留痕规则.md` | `gate-and-trace-rules.md` | 公开仓门禁判据与留痕约定 |
-| `04.02-pallas/handoff/W1-目录改名.md` | `handoff-w1-dir-rename.md` | 交接：目录改名批次 |
-| `04.02-pallas/handoff/W2-云端流量可观测.md` | `handoff-w2-traffic.md` | 交接：云端流量可观测 |
-| `04.02-pallas/handoff/W3-本机补齐.md` | `handoff-w3-local.md` | 交接：本机补齐项 |
-| `04.02-pallas/handoff/W4-AI编排选型.md` | `handoff-w4-orchestration.md` | 交接：AI 编排选型 |
-| `04.02-pallas/handoff/W5-文档与仓库收尾.md` | `handoff-w5-docs.md` | 交接：文档与仓库收尾 |
+| `03.03-mars/docs/2026-12-11-OCR-TTS选型实测.md` | `03.03-mars/docs/2026-12-11-ocr-tts-eval.md` | 端侧 OCR 与朗读引擎选型实测 |
+| `03.03-mars/docs/2026-12-11-q3收尾与断网清单.md` | `03.03-mars/docs/2026-12-11-q3-wrapup-offline.md` | Q3 收尾与断网可用性清单 |
+| `03.03-mars/docs/2026-12-11-三语朗读落地.md` | `03.03-mars/docs/2026-12-11-tts-3lang.md` | 三语朗读落地记录 |
+| `03.03-mars/docs/2026-12-11-朗读接入与OCR同批对比.md` | `03.03-mars/docs/2026-12-11-tts-ocr-compare.md` | 朗读接入与 OCR 同批对比 |
+| `04.01-vesta/门禁与留痕规则.md` | `04.01-vesta/gate-and-trace-rules.md` | 公开仓门禁判据与留痕约定 |
+| `04.02-pallas/handoff/W1-目录改名.md` | `04.02-pallas/handoff/W1-dir-rename.md` | 交接：目录改名批次 |
+| `04.02-pallas/handoff/W2-云端流量可观测.md` | `04.02-pallas/handoff/W2-cloud-traffic.md` | 交接：云端流量可观测 |
+| `04.02-pallas/handoff/W3-本机补齐.md` | `04.02-pallas/handoff/W3-local-fill.md` | 交接：本机补齐项 |
+| `04.02-pallas/handoff/W4-AI编排选型.md` | `04.02-pallas/handoff/W4-orchestration.md` | 交接：AI 编排选型 |
+| `04.02-pallas/handoff/W5-文档与仓库收尾.md` | `04.02-pallas/handoff/W5-docs-wrapup.md` | 交接：文档与仓库收尾 |
 
-## 引用时的坑
+## 改名时做了什么
 
-- **`git ls-files` 默认会把中文名转成八进制转义**（`"04.02-pallas/handoff/W1-\347\233\256..."`）。要按原样输出得加参数：
-  ```bash
-  git -c core.quotepath=false ls-files
-  ```
-- **脚本里别用正则匹配中文名**：`grep -P '[\u4e00-\u9fa5]'` 在部分 locale 下匹配不到（本机实测 0 命中），改用 Python 或 `LC_ALL=C.UTF-8`。
-- **URL 引用**（GitHub 页面）会自动百分号转义，点得开；但手写 Markdown 链接时建议直接粘中文，不要自己拼 `%E9%97%A8` 这类转义，容易错一位。
+- `git mv` 逐个改，**保留文件历史**（GitHub 上显示为 rename，blame 不断）。
+- 引用同步改：`04.02-pallas/handoff/README.md` 的窗口表、五份交接书开头的「开窗第一句」绝对路径、`README.md` 与 `04.02-pallas/README.md` 的说明，共 7 个文件。
+- 文件名之外的内容一字未动——**只改路径不改正文**，免得把内容改动混进 rename 提交里，看不出它在改名。
+- 门禁加了 **G 段**：`git ls-files` 里出现中文、全角字符或空格即阻断，防止以后再长回来。
 
-## 要不要以后统一改成 ASCII
+## 代价与遗留
 
-不建议现在动。真要动，一次性做：`git mv` 全部 10 个 → 同一提交里改所有引用 → 本地 `05.01-canopus` 的软链同步 → 跑一遍 `04.02-pallas/tools/path-audit.sh` 确认没有新增未知项。半途改一半，比不改更糟。
+- **旧提交里的链接会 404**。`git show 861aedf:04.01-vesta/门禁与留痕规则.md` 仍能取到内容，但在 GitHub 页面直接点旧链接就是 404。可接受——本仓没有对外承诺过单篇文档的永久 URL。
+- 仓内没有任何软链指向这些文件（改名前后各扫过一遍），本地工作区若有自己建的书签，按上表改一次即可。
+
+## 现行规则
+
+新建文件：**文件名只用 `A-Z a-z 0-9 . _ -`**，中文标题写进文件第一行的 `#` 标题里。要按日期排序就用 `YYYY-MM-DD-` 前缀（现仓内 `docs/` 都是这个形状）。
