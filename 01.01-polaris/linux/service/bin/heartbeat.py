@@ -237,6 +237,24 @@ def doctor(full):
         add('WARN', '失败的用户单元 %d 个：%s'
             % (len(net['failed_units']), '、'.join(net['failed_units'][:4])))
 
+    # 订阅"多久没成功过"：systemd 的 Result 会被 reset-failed 洗掉，时间戳骗不了人。
+    # >36h 说明两次机会（04:12 / 04:52）都没成，该去看机场是不是换域名了。
+    lk = os.path.expanduser('~/network-router/state/last-ok.txt')
+    if os.path.exists(lk):
+        try:
+            txt = open(lk, encoding='utf-8').read().split()
+            ts = time.mktime(time.strptime(txt[0], '%Y-%m-%dT%H:%M:%S'))
+            hours = (time.time() - ts) / 3600
+            if hours > 36:
+                add('WARN', '订阅已 %.0f 小时没成功跑通（%s）：先跑 ei-sub domains 看机场是否换域名'
+                    % (hours, txt[1] if len(txt) > 1 else '?'))
+            else:
+                add('OK', '订阅最近成功 %.1f 小时前（%s）' % (hours, txt[1] if len(txt) > 1 else '?'))
+        except Exception:  # noqa
+            add('WARN', '订阅成功时间戳读不出来：%s' % lk)
+    else:
+        add('WARN', '缺订阅成功时间戳（~/network-router/state/last-ok.txt），更新链没跑通过')
+
     # 冷归档在备份盘上：盘没挂载时 ~/cold-archive 软链会断，模型恢复/长期归档都指着它
     ca = os.path.expanduser('~/cold-archive/20261219-summary-models')
     if os.path.exists(ca):
