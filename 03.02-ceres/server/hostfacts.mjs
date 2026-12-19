@@ -5,11 +5,14 @@ import net from 'node:net';
 import tls from 'node:tls';
 import { X509Certificate } from 'node:crypto';
 
+// 内网主机名由环境变量注入，仓库内不保留真实地址（见 README「本地开发」与 THIRD-PARTY.md）
+const DSH_HOST = process.env.EI_DSH_HOST || 'dsh-web.internal';
+
 export const HOST_PORTS = [
   ['站点服务', '127.0.0.1', 8090],
   ['监控采集', '127.0.0.1', 19998],
-  ['DSH Web', '172.25.14.200', 3000],
-];;
+  ['DSH Web', DSH_HOST, 3000],
+];
 export const CERT_PATH = '/etc/letsencrypt/live/entryinfinity.xyz/fullchain.pem';
 
 export function createHostFacts({ dshServiceUrl, dshTokenFile, trafficFile, backupHealthFile }) {
@@ -133,7 +136,7 @@ export function createHostFacts({ dshServiceUrl, dshTokenFile, trafficFile, back
   const HOST_PORTS = [
     ['站点服务', '127.0.0.1', 8090],
     ['监控采集', '127.0.0.1', 19998],
-    ['DSH Web', '172.25.14.200', 3000],
+    ['DSH Web', DSH_HOST, 3000],
   ];
   const CERT_PATH = '/etc/letsencrypt/live/entryinfinity.xyz/fullchain.pem';
 
@@ -185,7 +188,7 @@ export function createHostFacts({ dshServiceUrl, dshTokenFile, trafficFile, back
     };
     const readCertViaTls = () => new Promise((resolve) => {
       const socket = tls.connect({
-        host: '172.25.14.200',
+        host: DSH_HOST,
         port: 443,
         servername: 'entryinfinity.xyz',
         rejectUnauthorized: false,
