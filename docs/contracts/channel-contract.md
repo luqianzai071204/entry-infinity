@@ -21,9 +21,11 @@
 ## 产物要求
 
 - 架构：`arm64-v8a`；最低 Android API 26。
-- 发布物不进入 Git；只在 GitHub Releases 发布，并附 `SHA256SUMS`。
+- 发布物不进入 Git；未来只在 GitHub Releases 发布，并附 `SHA256SUMS`。当前 Releases 尚未启用。
+- 预定的 GitHub Release 只面向 Cygnus alpha 系列；`beta` / `gamma` / `omega` / России tools 与数据补丁是否公开另行决定。
+- 数据补丁与完整 APK 分开标注适用范围，不伪装成完整包。
 - 发布前用 `cygnus` 的校验脚本回读 APK 的 `applicationId`、`versionCode`、`versionName`、`label`，必须与版本文件一致。
-- Release tag 采用可读命名，例如 `alpha-1.0.77`、`russia-tools-1.0.2`、`ru-zh-patch-1.0.4`。
+- Release tag 采用可读命名，以当前版本为例：`alpha-1.0.78`、`russia-tools-0.0.0`、`ru-zh-patch-1.0.5`。
 
 ## 兼容窗口
 

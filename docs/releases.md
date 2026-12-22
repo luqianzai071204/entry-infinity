@@ -9,19 +9,18 @@
 ## 客户端发布包（cygnus）
 
 - 客户端源码、版本号与渠道规则在 `cygnus` 仓库维护。
-- APK/补丁通过 `cygnus` 的 GitHub Releases 发布，并在每个 Release 中附 `SHA256SUMS`。
-- 历史归档包迁入 Releases 时沿用原包名标签：
+- **当前状态**：GitHub Releases 尚未启用；本仓库与 `cygnus` 目前是私有展示副本，请勿把发布说明当作已可下载。
+- **预定发布边界**：启用后，GitHub Releases 只承载 Cygnus alpha 系列 APK；`beta` / `gamma` / `omega` / России tools 与数据补丁是否公开另行决定。
+- 每个 Release 附 `SHA256SUMS`；数据补丁单独标注适用范围，不伪装成完整 APK。
+- 当前版本口径见 [docs/contracts/channel-contract.md](contracts/channel-contract.md)，实际构建以 `cygnus` 的渠道版本文件为准。
 
-| Release tag | 内容 |
-|---|---|
-| `alpha-1.0.77` | Cygnus 正式主包 |
-| `beta-73` | beta 测试包 |
-| `gamma-75` | gamma 个人特化包 |
-| `omega-66` | Omega 学习基础包 |
-| `russia-tools-1.0.2` | России tools 独立工具包 |
-| `ru-zh-patch-1.0.4` | 俄语-中文补丁 |
-
-> 以上是已归档的历史包名；新版本以对应的 `cygnus` Releases 页面为准。源码里的版本号可能领先于已发布包，发布前以构建与校验脚本的结果为准。
+| 渠道 | 2026-12-22 版本 | 说明 |
+|---|---|---|
+| `alpha` | `alpha1.0.78` / vc `1000078` | 正式发布主包 |
+| `beta` | `1.1.0-beta.0` / vc `2000076` | 快速迭代测试包 |
+| `gamma` | `1.0.0-gamma.75` / vc `5000075` | 个人特化包 |
+| `omega` | `0.0.0-omega.0` / vc `4000079` | Omega 学习基础包 |
+| `russiantools` | `0.0.0-russiantools.0` / vc `6000001` | России tools 独立工具包 |
 
 ## 校验约定
 
