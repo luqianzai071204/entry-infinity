@@ -76,4 +76,4 @@ entry-infinity/
 ## 资料与许可
 
 - 文档中的模块名与图为本仓库原创整理；第三方工具/组件名称归各自项目所有。
-- 本仓库暂未选择统一的开源许可证；如果后续需要复用，请先看 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与仓库内说明。
+- 本仓库文档与示意图采用 [MIT License](LICENSE)；第三方名称与组件归各自项目所有，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
