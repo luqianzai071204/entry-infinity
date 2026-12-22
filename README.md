@@ -1,0 +1,79 @@
+# Entry Infinity
+
+面向个人知识工作与执行的模块化系统。它把三条平时散落在脚本和聊天里的能力拆成可独立描述、可逐步实现的层：
+
+- **Vega**：档案组织与检索。把原始资料整理成可追溯的片段、索引与引用。
+- **Polaris**：动作门禁。所有对外/写入/执行动作先经过能力范围与授权检查。
+- **Klio**：过程账本。记录一次请求从准入、执行到结果的完整链路，支持复盘与审计。
+
+Cygnus 是这套系统当前的 Android 客户端实现，单独维护在 [cygnus](https://github.com/luqianzai071204/cygnus)。
+
+> **定位说明**：这不是又一个“装完就能用的第二大脑”产品，也不试图在通用 Local RAG 上和高星项目拼功能。这个仓库展示的是：在一个个人系统里，**检索结果、动作授权、过程记录** 如何被放进同一套边界，而不是三套互不相干的脚本。  
+> 当前仍处于个人迭代阶段，接口和文档会随实现收口；稳定能力以 `specs/` 与 `docs/contracts/` 中的已落地约定为准。
+
+## 三条主线
+
+```mermaid
+flowchart LR
+    U["用户 / Cygnus"] --> P["Polaris<br/>准入与执行门禁"]
+    P -->|授权后的查询| V["Vega<br/>档案与检索"]
+    P -->|授权后的动作| T["工具 / 运行环境"]
+    V --> K[("Klio<br/>过程账本")]
+    T --> K
+    P --> K
+    K -->|审计 / 复盘| P
+```
+
+- **为什么不是只做检索**：检索只能回答“找什么”；个人系统真正容易失控的是“谁允许它动什么”和“动完之后留下了什么”。
+- **为什么不是只做日志**：没有检索层的档案组织，日志只是一堆不可复用的文本；没有门禁的日志只是事后解释，不能阻止动作发生。
+- **为什么拆成多个模块**：Vega、Polaris、Klio 各自可以独立演进；客户端只依赖稳定契约，不复制内部实现。
+
+## 模块速览
+
+| 模块 | 一句话职责 | 关键不变量 |
+|---|---|---|
+| **Vega** | 把资料变成可检索、可引用的档案层 | 每个可检索片段都能回到原始来源与定位 |
+| **Polaris** | 在动作发生前做能力范围与授权判断 | 默认拒绝；放行必须留下决定与原因 |
+| **Klio** | 记录请求、授权、执行与结果的过程账本 | 追加写；关键事件可校验、可复盘 |
+| **Cygnus** | Android 客户端与发布渠道 | 端侧能力与云端入口解耦，发布物独立归档 |
+
+详细职责与依赖方向见 [docs/modules.md](docs/modules.md)，整体边界与数据流见 [docs/architecture.md](docs/architecture.md)。
+
+## 从哪里开始看
+
+1. **先看图和边界**：[diagrams/system-overview.md](diagrams/system-overview.md)
+2. **再看三套机制**：[diagrams/vega-retrieval.md](diagrams/vega-retrieval.md)、[diagrams/polaris-gate.md](diagrams/polaris-gate.md)、[diagrams/klio-ledger.md](diagrams/klio-ledger.md)
+3. **需要实现细节**：读 [specs/](specs/README.md) 与 [docs/contracts/](docs/contracts/README.md)
+4. **想看决策取舍**：读 [docs/adr/](docs/adr/README.md)
+5. **想看客户端**：转到 [cygnus](https://github.com/luqianzai071204/cygnus)
+
+## 仓库结构
+
+```text
+entry-infinity/
+├── README.md
+├── SECURITY.md
+├── THIRD_PARTY_NOTICES.md
+├── docs/
+│   ├── architecture.md       # 系统边界、数据流与部署假设
+│   ├── modules.md            # 模块职责与依赖方向
+│   ├── roadmap.md            # 当前阶段与下一步
+│   ├── releases.md           # 平台文档与客户端发布的关系
+│   ├── contracts/            # 脱敏后的跨模块/客户端契约
+│   └── adr/                  # 架构决策记录
+├── diagrams/                 # Mermaid 图与说明
+└── specs/                    # Vega / Polaris / Klio 的最小规格
+```
+
+## 明确不在这个仓库里的东西
+
+- 内部项目笔记、会议纪要、个人资料库原文；
+- 真实服务器地址、内网拓扑、部署凭据和访问令牌；
+- 客户端 APK/AAB 产物、签名证书与构建缓存。
+
+需要发布包时，走 `cygnus` 仓库的 GitHub Releases；需要接入自己的环境时，按 [docs/contracts/](docs/contracts/README.md) 中的占位配置替换，不要从示例里寻找生产地址。
+
+## 资料与许可
+
+- 文档中的模块名与图为本仓库原创整理；第三方工具/组件名称归各自项目所有。
+- 本仓库暂未选择统一的开源许可证；如果后续需要复用，请先看 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与仓库内说明。
