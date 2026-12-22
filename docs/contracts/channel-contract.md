@@ -25,7 +25,7 @@
 - 预定的 GitHub Release 只面向 Cygnus alpha 系列；`beta` / `gamma` / `omega` / России tools 与数据补丁是否公开另行决定。
 - 数据补丁与完整 APK 分开标注适用范围，不伪装成完整包。
 - 发布前用 `cygnus` 的校验脚本回读 APK 的 `applicationId`、`versionCode`、`versionName`、`label`，必须与版本文件一致。
-- Release tag 采用可读命名，以当前版本为例：`alpha-1.0.78`、`russia-tools-0.0.0`、`ru-zh-patch-1.0.5`。
+- Release tag 采用可读命名，以当前版本为例：`alpha-1.0.79`、`ru-zh-patch-1.0.5`。
 
 ## 兼容窗口
 

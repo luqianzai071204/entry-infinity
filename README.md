@@ -6,7 +6,7 @@
 - **Polaris**：动作门禁。所有对外/写入/执行动作先经过能力范围与授权检查。
 - **Klio**：过程账本。记录一次请求从准入、执行到结果的完整链路，支持复盘与审计。
 
-Cygnus 是这套系统当前的 Android 客户端实现，单独维护在 [cygnus](https://github.com/luqianzai071204/cygnus)。
+Cygnus 是这套系统当前的 Android 客户端实现，目前以脱敏的私有仓库维护；公开说明与跨仓库契约只保留在本总项目中。
 
 > **定位说明**：这不是又一个“装完就能用的第二大脑”产品，也不试图在通用 Local RAG 上和高星项目拼功能。这个仓库展示的是：在一个个人系统里，**检索结果、动作授权、过程记录** 如何被放进同一套边界，而不是三套互不相干的脚本。  
 > 当前处于个人迭代阶段；接口和文档会随实现收口，稳定能力以 `specs/` 与 `docs/contracts/` 中的已落地约定为准。
@@ -52,7 +52,7 @@ flowchart LR
 2. **再看三套机制**：[diagrams/vega-retrieval.md](diagrams/vega-retrieval.md)、[diagrams/polaris-gate.md](diagrams/polaris-gate.md)、[diagrams/klio-ledger.md](diagrams/klio-ledger.md)
 3. **需要实现细节**：读 [specs/](specs/README.md) 与 [docs/contracts/](docs/contracts/README.md)
 4. **想看决策取舍**：读 [docs/adr/](docs/adr/README.md)
-5. **想看客户端**：转到 [cygnus](https://github.com/luqianzai071204/cygnus)
+5. **想看客户端**：`cygnus` 仓库目前保持私有，待发布节奏稳定后再单独开放；本仓库只保留已脱敏的接口契约与发布边界。
 
 ## 仓库结构
 
@@ -78,7 +78,7 @@ entry-infinity/
 - 真实服务器地址、内网拓扑、部署凭据和访问令牌；
 - 客户端 APK/AAB 产物、签名证书与构建缓存。
 
-需要发布包时，以 `cygnus` 仓库的发布页为准；当前 GitHub Releases 尚未启用，后续如发布将只提供脱敏校验后的安装包与 `SHA256SUMS`。需要接入自己的环境时，按 [docs/contracts/](docs/contracts/README.md) 中的占位配置替换，不要从示例里寻找生产地址。
+需要发布包时，以 `cygnus` 仓库的发布页为准（当前为私有仓库，GitHub Releases 尚未启用）；后续如发布将只提供脱敏校验后的安装包与 `SHA256SUMS`。需要接入自己的环境时，按 [docs/contracts/](docs/contracts/README.md) 中的占位配置替换，不要从示例里寻找生产地址。
 
 ## 资料与许可
 
